@@ -7,6 +7,7 @@ import {
   WHATSAPP_SHOWN,
   waLink,
 } from '../src/data/empreendimentos.js';
+import { buildLongtail, longtailLinksHtml } from './longtail-empreendimentos.mjs';
 
 const WA = (process.env.VITE_WHATSAPP_NUMBER || WHATSAPP_DEFAULT).replace(/\D/g, '');
 const CRECI = (process.env.VITE_CRECI || '').trim();
@@ -615,10 +616,17 @@ ${SPLASH_BODY}
 </html>`;
 }
 
+// 2-B) Cauda longa por empreendimento (preço · localização · lazer · vale a pena · tema regional)
+const LONGTAIL = buildLongtail({
+  EMPREENDIMENTOS, site, active, escapeHtml, waLink, WA, WHATSAPP_SHOWN, SPLASH_BODY, SPLASH_STYLE,
+  AUTHOR_SCHEMA, PROVIDER_SCHEMA, UPDATED_ISO, UPDATED_LABEL, WA_ICON, CRECI, output,
+});
+
 for (const e of EMPREENDIMENTOS) {
   const folder = path.join(output, 'empreendimentos', e.slug);
   fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, 'index.html'), renderEmpreendimentoPage(e));
+  const pageHtml = renderEmpreendimentoPage(e).replace('</main>', `${longtailLinksHtml(LONGTAIL, e, escapeHtml)}</main>`);
+  fs.writeFileSync(path.join(folder, 'index.html'), pageHtml);
 }
 
 // 3) Páginas regionais e Long-Tail SEO + GEO (/explorar/<slug>/index.html)
@@ -1361,6 +1369,10 @@ ${exploreData
   .map((r) => `- [${r[1]}](${site}/explorar/${r[0]}/): ${r[2]}`)
   .join('\n')}
 
+## Perguntas por Empreendimento (preço, localização, lazer, vale a pena e buscas regionais)
+
+${LONGTAIL.map((p) => `- [${p.title}](${site}${p.path}): ${p.description}`).join('\n')}
+
 ## Versão completa para modelos de IA
 - [llms-full.txt](${site}/llms-full.txt): fichas técnicas completas dos 12 empreendimentos, matrículas em cartório, decretos municipais, tempos de deslocamento e perguntas frequentes.
 `;
@@ -1450,6 +1462,7 @@ if (site.startsWith('https://') && site !== 'https://example.com' && active) {
       priority: highPriorityExplore.has(r[0]) ? '0.8' : '0.7',
       freq: 'monthly',
     })),
+    ...LONGTAIL.map((p) => ({ path: p.path, priority: '0.8', freq: 'monthly' })),
     { path: '/privacidade/', priority: '0.5', freq: 'yearly' },
     { path: '/termos/', priority: '0.5', freq: 'yearly' },
     { path: '/cookies/', priority: '0.5', freq: 'yearly' },
@@ -1497,7 +1510,7 @@ if (site.startsWith('https://') && site !== 'https://example.com' && active) {
 }
 
 console.log(
-  `Páginas estáticas geradas: ${EMPREENDIMENTOS.length} empreendimentos + ${exploreData.length} páginas SEO/GEO + llms.txt (${
+  `Páginas estáticas geradas: ${EMPREENDIMENTOS.length} empreendimentos + ${LONGTAIL.length} cauda longa + ${exploreData.length} páginas SEO/GEO + llms.txt (${
     active ? 'modo produção: index,follow' : 'modo demonstrativo: noindex'
   })`
 );
