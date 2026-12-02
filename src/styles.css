@@ -802,3 +802,424 @@ h2 em{letter-spacing:-.045em}
     bottom:82px;
   }
 }
+
+
+/* ==========================================================================
+   EXPANSÃO 7 CIDADES DA GRANDE GOIÂNIA & NAVEGAÇÃO INTUITIVA DE CONDOMÍNIOS
+   ========================================================================== */
+
+.hero-door-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease-out;
+  transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1.035);
+}
+.hero-door-layer.is-visible {
+  opacity: 1;
+}
+
+.hero-city-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  max-width: 540px;
+}
+.hero-city-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #8c948b;
+  margin-right: 4px;
+}
+.hero-city-chip {
+  padding: 6px 11px;
+  background: #ffffff;
+  border: 1px solid #d5d8cd;
+  color: #17382e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.hero-city-chip:hover {
+  background: #17382e;
+  color: #f6f5f0;
+  border-color: #17382e;
+  transform: translateY(-1px);
+}
+
+/* Barra interativa das 7 cidades na busca */
+.city-selector-box {
+  margin-top: 42px;
+  padding: 22px 26px 24px;
+  background: #17382e;
+  color: #f6f5f0;
+  border: 1px solid #285144;
+}
+.city-selector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.city-selector-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #e3bc88;
+  text-transform: uppercase;
+}
+.city-selector-head small {
+  font-size: 12px;
+  color: #c6d4c9;
+}
+.city-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.city-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(227, 188, 136, 0.24);
+  color: #f6f5f0;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.city-pill:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: #e3bc88;
+  transform: translateY(-1px);
+}
+.city-pill.is-active {
+  background: #f6f5f0;
+  color: #17382e;
+  border-color: #e3bc88;
+}
+.city-pill b {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.city-pill-badge {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  background: rgba(227, 188, 136, 0.2);
+  color: #f1dbb5;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.city-pill.is-active .city-pill-badge {
+  background: #17382e;
+  color: #f1dbb5;
+}
+.city-pill-badge.is-consult {
+  background: rgba(255, 255, 255, 0.1);
+  color: #d3dfd6;
+}
+.city-pill.is-active .city-pill-badge.is-consult {
+  background: #b58a5f;
+  color: #ffffff;
+}
+
+.search-panel {
+  margin-top: 18px;
+}
+
+/* Clareza extra nos cards de empreendimento */
+.dev-trust-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #78857b;
+}
+.dev-cartorio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: #f2f0e6;
+  border: 1px solid #dfd8c6;
+  color: #17382e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.dev-cartorio-pill svg {
+  color: #a57852;
+}
+.dev-quick-bullets {
+  list-style: none;
+  padding: 12px 14px;
+  margin: 14px 0 0;
+  background: #faf9f4;
+  border-left: 3px solid #b58a5f;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dev-quick-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #243e33;
+  line-height: 1.4;
+}
+.dev-quick-bullets li svg {
+  flex: 0 0 auto;
+  color: #1fa855;
+}
+.dev-specs small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #768378;
+  line-height: 1.35;
+}
+.dev-price-detail {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #5e6d62;
+}
+
+.listings-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.listings-meta-row .listings-count {
+  margin-top: 0;
+}
+.reset-filter-link {
+  padding: 5px 10px;
+  background: #17382e;
+  color: #f6f5f0;
+  border: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Painel consultivo de cidade quando não há lote listado diretamente */
+.city-consult-wrap {
+  margin-top: 44px;
+}
+.city-consult-card {
+  background: #17382e;
+  color: #f6f5f0;
+  padding: clamp(28px, 4.5vw, 52px);
+  border: 1px solid #2b5446;
+}
+.city-consult-left {
+  max-width: 780px;
+}
+.city-consult-left h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 14px 0 10px;
+  color: #ffffff;
+}
+.city-consult-left h3 em {
+  color: #e3bc88;
+}
+.city-consult-axis {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #e3bc88;
+  margin-bottom: 14px !important;
+}
+.city-consult-left p {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #d2ded5;
+  margin-bottom: 14px;
+}
+.city-consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.btn-wa-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  background: #1fa855;
+  color: #ffffff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.btn-wa-solid:hover {
+  background: #189047;
+}
+.btn-guide-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(227, 188, 136, 0.45);
+  color: #f6f5f0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.btn-reset-ghost {
+  padding: 16px 18px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #dce6df;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.nearby-block {
+  margin-top: 52px;
+}
+.nearby-head h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -0.04em;
+  margin-top: 12px;
+}
+.nearby-head h3 em {
+  color: #a57852;
+}
+
+.categories-city-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.categories-city-copy small {
+  font-size: 11.5px;
+  color: #b7c8bc;
+  letter-spacing: 0.02em;
+}
+
+.listings-city-digest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  background: #ffffff;
+  border: 1px solid #dcded4;
+}
+.listings-city-digest-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17382e;
+  margin-right: 6px;
+}
+.listings-digest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #f6f5f0;
+  border: 1px solid #dadcd2;
+  color: #1c352c;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.listings-digest-chip:hover,
+.listings-digest-chip.is-active {
+  background: #17382e;
+  border-color: #17382e;
+  color: #ffffff;
+}
+.listings-digest-chip em {
+  font-style: normal;
+  font-size: 10px;
+  padding: 1px 6px;
+  background: rgba(181, 138, 95, 0.18);
+  color: #8b633c;
+  font-weight: 800;
+}
+.listings-digest-chip:hover em,
+.listings-digest-chip.is-active em {
+  background: rgba(227, 188, 136, 0.22);
+  color: #f1dbb5;
+}
+
+@media (max-width: 1024px) {
+  .city-pills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .city-selector-box {
+    padding: 18px 16px;
+    margin-top: 28px;
+  }
+  .city-pills-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-city-strip {
+    gap: 5px;
+  }
+  .hero-city-chip {
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+  .city-consult-actions a,
+  .city-consult-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}

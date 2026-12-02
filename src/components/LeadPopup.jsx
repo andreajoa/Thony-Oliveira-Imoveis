@@ -136,7 +136,7 @@ export default function LeadPopup({ forceOpen = false }) {
   const selectedDev = EMPREENDIMENTOS.find((x) => x.slug === interest) || null;
   const waSuccessMessage = selectedDev
     ? `Olá, Thony! Acabei de me cadastrar no site e quero receber informações do ${selectedDev.name}.`
-    : 'Olá, Thony! Acabei de me cadastrar no site e quero receber informações dos empreendimentos disponíveis em Goiânia e Goianira.';
+    : 'Olá, Thony! Acabei de me cadastrar no site e quero receber informações dos empreendimentos disponíveis em Goiânia e Região Metropolitana.';
 
   return (
     <>
@@ -221,13 +221,15 @@ export default function LeadPopup({ forceOpen = false }) {
                 ● CURADORIA IMOBILIÁRIA NO SEU E-MAIL
               </span>
               <h2 id="lead-popup-title">
-                Receba os melhores lotes de Goiânia e Goianira{' '}
-                <em>com fotos, vídeos e tabela real.</em>
+                Receba os melhores condomínios de Goiânia e Região{' '}
+                <em>com fotos, mapas e tabela real.</em>
               </h2>
               <p className="lead-popup-sub">
                 Cadastre seu e-mail para receber <strong>agora mesmo</strong> a apresentação
-                completa do <strong>{featured.shortName}</strong>, além de novas oportunidades
-                selecionadas, mapas de implantação e condições diretas com a urbanizadora.
+                completa do <strong>{featured.shortName}</strong> e comparativos dos nossos{' '}
+                <strong>{EMPREENDIMENTOS.length} empreendimentos</strong> em Goiânia, Goianira,
+                Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de
+                Goiás e Eixo GO-020.
               </p>
 
               {status === 'success' ? (
@@ -241,9 +243,9 @@ export default function LeadPopup({ forceOpen = false }) {
                         do <strong>{selectedDev.name}</strong>
                       </>
                     ) : (
-                      <>dos nossos 4 empreendimentos</>
+                      <>dos nossos {EMPREENDIMENTOS.length} empreendimentos</>
                     )}{' '}
-                    e o comparativo oficial em Goiânia e Goianira.
+                    e o comparativo oficial da Grande Goiânia.
                   </p>
                   <div className="lead-popup-success-actions">
                     <a
@@ -305,7 +307,9 @@ export default function LeadPopup({ forceOpen = false }) {
                           {e.name} — {e.city} ({e.priceHighlight})
                         </option>
                       ))}
-                      <option value="todos">Quero receber todos os 4 empreendimentos</option>
+                      <option value="todos">
+                        Quero receber todos os {EMPREENDIMENTOS.length} empreendimentos
+                      </option>
                     </select>
                   </label>
 

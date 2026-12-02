@@ -1,40 +1,24 @@
-# Thony Oliveira Imóveis — Goiânia & Goianira
+# Thony Oliveira Imóveis — Goiânia & Região Metropolitana
 
-Plataforma editorial e comercial da **Thony Oliveira Imóveis**, estruturada para apresentar loteamentos planejados e condomínios horizontais reais em **Goiânia** e **Goianira (GO-070)**, com páginas estáticas otimizadas para SEO/GEO, galeria oficial e atendimento direto via WhatsApp `(62) 98529-2886`.
+Plataforma editorial e comercial da **Thony Oliveira Imóveis**, estruturada para apresentar condomínios horizontais fechados, chácaras planejadas, áreas comerciais e loteamentos registrados em **Goiânia**, **Goianira**, **Senador Canedo**, **Santo Antônio de Goiás**, **Aparecida de Goiânia**, **Trindade**, **Abadia de Goiás** e **Bela Vista de Goiás (Eixo GO-020)**, com páginas estáticas otimizadas para SEO/GEO long-tail e atendimento direto via WhatsApp `(62) 98529-2886`.
 
-## Empreendimentos em destaque
+## 12 Empreendimentos em comercialização
 
-1. **Residencial Parque Universitário** (`/empreendimentos/parque-universitario-goiania/`) — Goiânia · Região Norte (ao lado da UFG Campus Samambaia) · Landcorp + Ética Urbanismo · 528 lotes (480 res. + 48 com.) a partir de 270 m².
-2. **Condomínio Horizontal Terraví Ipês** (`/empreendimentos/condominio-terravi-ipes-goianira/`) — Goianira · GO-070 · Terrano Urbanismo · 578 lotes (1ª etapa 230 a 482 m²), +115 mil m² de área verde, +30 itens de lazer e Tour Virtual 360° oficial.
-3. **Condomínio Horizontal Pinheiros** (`/empreendimentos/condominio-pinheiros-goianira/`) — Goianira · 800 m da GO-070 · MAC Empreendimentos + VGV Brasil · 109 lotes (287 a 486 m²), lago de +5 mil m² e 19 itens de lazer.
-4. **Residencial Flora Nogueira** (`/empreendimentos/residencial-flora-nogueira-goianira/`) — Goianira · 900 m da GO-070 · MAC Empreendimentos + VGV Brasil · 468 lotes (231 a 502 m²), asfalto/meio-fio/galeria já entregues e +14 mil m² de área verde.
+1. **Condomínio Horizontal Pinheiros** (`/empreendimentos/condominio-pinheiros-goianira/`) — Goianira · 800 m da GO-070 · MAC + +VGV Brasil · Matrícula R-5 45.383 CRI Goianira · 109 lotes (287 a 486 m²) + lago de pesca (+5 mil m²).
+2. **Portal do Sol Noronha — Condomínio Resort** (`/empreendimentos/portal-do-sol-noronha-senador-canedo/`) — Senador Canedo · Av. Progresso / GO-020 · Rizzo Urbanismo + Trinus.Co · Matrícula R-4 57.849 CRI Senador Canedo · 798 lotes (250 a 600 m²), piscina praia, 6 quadras de areia, opção Lote + Casa e Áreas Comerciais (2 a 15 mil m²).
+3. **Gran Lago Condomínio Horizontal** (`/empreendimentos/condominio-gran-lago-go-020/`) — Bela Vista de Goiás · Eixo GO-020 (Av. Padre Pelágio) · Vale do Jordão / Allan Sávio + Takeda Design · Matrícula R-5 27.286 · 480 lotes res. + Mall Comercial, +40 itens de lazer e Tour Virtual 360°.
+4. **Condomínio Villagio Siena** (`/empreendimentos/condominio-villagio-siena-goiania/`) — Goiânia · Região Norte (GO-080) · BrDU Urbanismo · Matrícula R-13 53.156 (2º CRI Goiânia) · 487 lotes (277 a 653 m²), piscina coberta semiolímpica aquecida, Academia Fit4 e 2 portarias.
+5. **Condomínio La Vie D’Or** (`/empreendimentos/condominio-la-vie-dor-senador-canedo/`) — Senador Canedo · Região GO-020 · Teriva + Castel + Grupo Mauá (Arq. Luis Capote) · Matrícula 65.107 · 319 lotes res. (300 a 600 m²) + 11 lotes comerciais, Piscina com Orla e Tour Virtual 360°.
+6. **Condomínio Villagio Vêneto** (`/empreendimentos/condominio-villagio-veneto-goiania/`) — Goiânia · Ao lado do Passeio das Águas e Havan · BrDU Urbanismo · Matrícula 118.835 (2º CRI Goiânia) · 335 lotes (270 m²+) e +201 mil m² de APP/verde.
+7. **Aldeia Santo Antônio — Residencial dos Ipês** (`/empreendimentos/aldeia-santo-antonio-residencial-dos-ipes/`) — Santo Antônio de Goiás · GO-462 (12 min UFG) · Tropical Urbanismo · Matrícula R-4 4.313 · 490 lotes (600 a 1.770 m²), +183 mil m² verde e 8.400 m² de lagos.
+8. **Fazenda Terra Vermelha** (`/empreendimentos/fazenda-terra-vermelha-santo-antonio-de-goias/`) — Santo Antônio de Goiás · GO-462 (14 min UFG) · Grupo Orla + legado Orlando Morais & Gloria Pires · Matrícula R6-786 · 489 lotes de campo (1.000 a 1.472 m²).
+9. **Condomínio Gran Reserva Itália** (`/empreendimentos/gran-reserva-italia-santo-antonio-de-goias/`) — Santo Antônio de Goiás · GO-462 · Rizzo Urbanismo · Matrícula R-6 nº 78 · 158 lotes amplos (900 a 1.334 m²).
+10. **Residencial Parque Universitário** (`/empreendimentos/parque-universitario-goiania/`) — Goiânia · Colado à UFG Campus Samambaia · Landcorp + Ética Urbanismo · Matrícula R-12 70.380 (2º CRI Goiânia) · 528 lotes (480 res. + 48 com.).
+11. **Condomínio Horizontal Terraví Ipês** (`/empreendimentos/condominio-terravi-ipes-goianira/`) — Goianira · GO-070 · Terrano Urbanismo · Matrícula R-4 50.510 · 578 lotes (230 a 482 m²), +115 mil m² de verde, +30 itens de lazer e Tour Virtual 360°.
+12. **Residencial Flora Nogueira** (`/empreendimentos/residencial-flora-nogueira-goianira/`) — Goianira · 900 m da GO-070 · MAC + +VGV Brasil · Matrícula R-4 50.000 · 468 lotes (231 a 502 m²) com asfalto, meio-fio e galeria já entregues.
 
-## O que funciona
+## Arquitetura & Deploy NexaCloud
 
-- **Home editorial + busca funcional:** filtros por modalidade, região e perfil sobre o catálogo real (`src/data/empreendimentos.js`) + tabela comparativa lado a lado.
-- **4 Landing Pages estáticas dedicadas (`/empreendimentos/<slug>/`):** galeria curada com lightbox, mapa de implantação ampliável, Tour 360° no Terraví Ipês, tempos de deslocamento, ficha jurídica (decretos e matrícula no CRI), FAQ, Schema JSON-LD (`RealEstateListing`, `BreadcrumbList`, `FAQPage`) e CTAs contextuais para o WhatsApp do Thony.
-- **Experiências cinematográficas `ScrollFilm`:** *Do Terreno ao Lar* (`HouseBuild`) e *Visita Imersiva* (`HouseTour`) em canvas 2D leve com mosaicos WebP 2×2 (identificadas como simulações ilustrativas).
-- **33 páginas regionais de busca (`/explorar/<slug>/`) + `llms.txt` / `llms-full.txt`:** HTML estático completo conectado aos empreendimentos reais cobrindo Goiás, Goiânia, Goianira e Região Metropolitana + `sitemap.xml` e `robots.txt`.
-- **Pop-up de Captura com Vídeo em Loop (`src/components/LeadPopup.jsx`):**
-  - Exibe vídeo curto em loop (`/email/popup-loop.mp4`) com fallback automático para imagem oficial.
-  - **Regra fixa de destaque automático (`getPopupFeaturedEmpreendimento` em `src/data/empreendimentos.js`):** sempre que um novo imóvel é adicionado ao array `EMPREENDIMENTOS` (com `addedAt` mais recente ou `featuredInPopup: true`), ele assume automaticamente o destaque do Pop-up.
-- **Sequência de 20 E-mails de 5 em 5 dias (`src/data/emailCampaigns.js` + Cloudflare Worker `thony-oliveira-email`):**
-  - Disparo imediato do E-mail #01 no cadastro + Cron diário (`0 12 * * *`) enviando os E-mails #02 a #20 de 5 em 5 dias (Dia 0 ao Dia 95) via **Resend** (primário) e **Brevo** (CRM + failover + 20 templates sincronizados), com GIFs em loop (`/email/loop-*.gif`), paleta editorial oficial e rodapé completo com links para `/privacidade/`, `/termos/`, `/cookies/` e `/descadastrar/`.
-
-## Desenvolvimento e build
-
-```bash
-npm install
-npm run dev
-# http://localhost:5173
-
-npm run build
-# gera dist/ (SPA + 4 páginas de empreendimentos + 19 páginas SEO + sitemap.xml)
-```
-
-## Deploy na NexaCloud
-
-Publicado em **https://thonyoliveiraimoveis.online** (com `www.thonyoliveiraimoveis.online` e redirecionamento automático de `thony-oliveira-imoveis.nexaclouds.online`) via `.github/workflows/nexacloud.yml`.
-- Respeita os limites da NexaCloud (25 MB/arquivo, 95 MB totais e < 490 arquivos por deploy).
-- Não redirecione todas as rotas para `/index.html`, pois existem páginas estáticas reais em `/empreendimentos/.../index.html` e `/explorar/.../index.html`.
-- Variáveis opcionais em `.env.example` (`VITE_WHATSAPP_NUMBER`, `VITE_CRECI`, `SITE_URL`, `VITE_DEMO_MODE`).
+- Publicado na nuvem em **https://thonyoliveiraimoveis.online** via GitHub Actions (`.github/workflows/nexacloud.yml`).
+- Gera HTML estático indexável em `/empreendimentos/<slug>/index.html` (12 fichas) e `/explorar/<slug>/index.html` (42 hubs SEO/GEO long-tail), além de `llms.txt`, `llms-full.txt`, `sitemap.xml` e `robots.txt`.
+- Respeita rigorosamente os limites da NexaCloud (< 25 MB por arquivo, < 95 MB totais e < 490 arquivos no diretório `dist/`).

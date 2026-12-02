@@ -1,9 +1,9 @@
-// Catálogo real de empreendimentos — fonte única para a Home (React), Pop-up de captura,
-// páginas estáticas (SEO/GEO) e cadência de 20 e-mails (envio de 5 em 5 dias via Resend + Brevo).
+// Catálogo real de empreendimentos e cidades atendidas — fonte única para a Home (React),
+// Pop-up de captura, páginas estáticas (SEO/GEO) e cadência de 20 e-mails (Resend + Brevo).
 //
 // REGRA FIXA DO POP-UP ("IMÓVEL NOVO EM DESTAQUE"):
 // Sempre que um novo empreendimento for adicionado ao array EMPREENDIMENTOS:
-// 1) Defina `addedAt` com a data ISO atual (ex.: '2026-11-25') e/ou `featuredInPopup: true`.
+// 1) Defina `addedAt` com a data ISO atual (ex.: '2026-12-02T12:00:00Z') e/ou `featuredInPopup: true`.
 // 2) A função `getPopupFeaturedEmpreendimento()` seleciona automaticamente o imóvel mais recente
 //    (ou o que estiver marcado com `featuredInPopup: true`) como destaque principal do Pop-up
 //    (com vídeo curto em loop e fallback automático para a foto de capa).
@@ -11,6 +11,90 @@
 export const WHATSAPP_DEFAULT = '5562985292886';
 export const WHATSAPP_SHOWN = '(62) 98529-2886';
 export const EMAIL_API_BASE = 'https://thony-oliveira-email.andrealmeidashop.workers.dev';
+
+// As 8 cidades estratégicas atendidas pela Thony Oliveira Imóveis na Grande Goiânia / RMG
+export const CIDADES_ATENDIDAS = [
+  {
+    name: 'Goiânia',
+    shortLabel: 'Goiânia',
+    axis: 'Capital · Região Norte (Passeio das Águas, GO-080 & UFG)',
+    guideSlug: 'imoveis-em-goiania',
+    coords: { lat: -16.6038, lng: -49.2665 },
+    highlight:
+      'Condomínios horizontais de alto padrão da linha Villagio (ao lado do Passeio das Águas e na GO-080) e loteamento aberto residencial/comercial colado ao Campus Samambaia da UFG.',
+    nearbyIds: ['villagio-siena', 'villagio-veneto', 'parque-universitario'],
+  },
+  {
+    name: 'Goianira',
+    shortLabel: 'Goianira',
+    axis: 'Eixo Duplicado GO-070 · Saída Noroeste',
+    guideSlug: 'imoveis-em-goianira',
+    coords: { lat: -16.4961, lng: -49.4264 },
+    highlight:
+      'Corredor de maior crescimento da RMG (+36,2% MTE): condomínios fechados com lago privativo ou clube completo e loteamento aberto com asfalto pronto a 15–19 min do Portal Shopping.',
+    nearbyIds: ['condominio-pinheiros', 'terravi-ipes', 'flora-nogueira'],
+  },
+  {
+    name: 'Senador Canedo',
+    shortLabel: 'Senador Canedo',
+    axis: 'Região dos Condomínios · Av. Progresso & Eixo GO-020',
+    guideSlug: 'imoveis-em-senador-canedo',
+    coords: { lat: -16.7083, lng: -49.0917 },
+    highlight:
+      'Polo consolidado de condomínios horizontais de alto padrão na Av. Progresso e Região da GO-020, a 8–15 min do Alpha Mall e Shopping Flamboyant, com piscinas tipo praia/orla, Lote + Casa e áreas comerciais.',
+    nearbyIds: ['portal-do-sol-noronha', 'la-vie-dor', 'gran-lago'],
+  },
+  {
+    name: 'Santo Antônio de Goiás',
+    shortLabel: 'Santo Antônio de Goiás',
+    axis: 'Eixo Norte · GO-462 (Em Duplicação), Embrapa & 12–18 min UFG',
+    guideSlug: 'condominios-e-lotes-em-santo-antonio-de-goias',
+    coords: { lat: -16.4839, lng: -49.3106 },
+    highlight:
+      'Novo cinturão verde de alto padrão ao norte de Goiânia (GO-462): condomínios fechados de terrenos amplos (600 a 1.770 m²), lagos e fazenda histórica a 12–18 min da UFG e 20–25 min do Passeio das Águas.',
+    nearbyIds: ['aldeia-santo-antonio', 'terra-vermelha', 'gran-reserva-italia'],
+  },
+  {
+    name: 'Aparecida de Goiânia',
+    shortLabel: 'Aparecida de Goiânia',
+    axis: 'Eixo Sul · BR-153, GO-020, GO-040 & Polos Empresariais',
+    guideSlug: 'imoveis-em-aparecida-de-goiania',
+    coords: { lat: -16.8198, lng: -49.2469 },
+    highlight:
+      '2º maior PIB da Grande Goiânia, integrada diretamente ao corredor de condomínios da GO-020 Sul / Av. Padre Pelágio, Setor Sul, Jardim Goiás, Flamboyant e Anel Viário.',
+    nearbyIds: ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
+  },
+  {
+    name: 'Trindade',
+    shortLabel: 'Trindade',
+    axis: 'Eixo Oeste · Rodovia dos Romeiros (GO-060) & Conexão GO-070',
+    guideSlug: 'imoveis-em-trindade-goias',
+    coords: { lat: -16.6494, lng: -49.4889 },
+    highlight:
+      'Vetor oeste consolidado da Região Metropolitana, com alta procura por condomínios fechados familiares, terrenos amplos e rápido acesso ao HUGOL, Portal Shopping e eixo GO-070.',
+    nearbyIds: ['condominio-pinheiros', 'terravi-ipes', 'flora-nogueira'],
+  },
+  {
+    name: 'Abadia de Goiás',
+    shortLabel: 'Abadia de Goiás',
+    axis: 'Eixo Sudoeste · GO-040, BR-060 & Anel Viário',
+    guideSlug: 'condominios-e-lotes-em-abadia-de-goias',
+    coords: { lat: -16.7572, lng: -49.4383 },
+    highlight:
+      'Um dos municípios que mais crescem proporcionalmente no Brasil (Censo IBGE), conectado à saída sudoeste de Goiânia, Shopping Plaza D’Oro, Garavelo e Anel Viário.',
+    nearbyIds: ['gran-lago', 'condominio-pinheiros', 'flora-nogueira'],
+  },
+  {
+    name: 'Bela Vista de Goiás',
+    shortLabel: 'Bela Vista · GO-020',
+    axis: 'Corredor Nobre GO-020 Sul · Av. Padre Pelágio',
+    guideSlug: 'condominios-eixo-go-020-goiania',
+    coords: { lat: -16.8325, lng: -49.1562 },
+    highlight:
+      'Expansão sul do eixo de alto padrão da GO-020 (região de valorização histórica de +93% no m²), abrigando condomínios horizontais com lago, mall comercial e +40 itens de lazer.',
+    nearbyIds: ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
+  },
+];
 
 export const EMPREENDIMENTOS = [
   {
@@ -27,6 +111,9 @@ export const EMPREENDIMENTOS = [
     badge: '★ EM DESTAQUE · APENAS 109 LOTES · COM LAGO',
     modality: 'Condomínio Fechado',
     usage: 'Residencial · Acesso Controlado',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Goianira · Matrícula R-5 45.383',
     city: 'Goianira',
     region: 'Goianira · 800 m da GO-070',
     regionFilter: 'Goianira · Eixo GO-070',
@@ -35,6 +122,11 @@ export const EMPREENDIMENTOS = [
     tagline: 'Naturalmente exclusivo: apenas 109 lotes e lago de pesca com mais de 5 mil m².',
     shortDescription:
       'Condomínio fechado intimista em Goianira com apenas 109 terrenos de 287 a 486 m², lago de +5 mil m², fire place, piscina e parcelas a partir de R$ 654,19*.',
+    quickBullets: [
+      'Apenas 109 lotes amplos (287 a 486 m²)',
+      'Lago natural de +5 mil m² com 2 chalés de pesca',
+      '800 m da GO-070 · 16 min do HUGOL',
+    ],
     summary: [
       'O Condomínio Horizontal Pinheiros é um empreendimento da MAC Empreendimentos (47 anos de história) com gestão comercial da +VGV Brasil, localizado a apenas 800 metros da GO-070, em Goianira, ao lado do consolidado Rosa de Leiria.',
       'Com apenas 109 terrenos de 287 m² a 486 m² em uma gleba de quase 90 mil m², oferece a exclusividade rara de um condomínio boutique, abraçado por quase 30 mil m² somados de área verde/APP e um lago natural de mais de 5 mil m² para pesca e contemplação.',
@@ -127,8 +219,10 @@ export const EMPREENDIMENTOS = [
       { time: '800 m', place: 'Rodovia GO-070' },
     ],
     legal: {
-      incorporadoras: 'MAC Empreendimentos (SPE Loteamento Residencial Pinheiros Ltda) · Gestão +VGV Brasil',
-      registro: 'Decretos Municipais nº 122/2025 e 148/2025 (Goianira-GO) · Registro R-5 da matrícula nº 45.383 no CRI de Goianira.',
+      incorporadoras:
+        'MAC Empreendimentos (SPE Loteamento Residencial Pinheiros Ltda) · Gestão +VGV Brasil',
+      registro:
+        'Decretos Municipais nº 122/2025 e 148/2025 (Goianira-GO) · Registro R-5 da matrícula nº 45.383 no CRI de Goianira.',
       entrega: 'Prazo contratual de entrega das obras: até 13/05/2029.',
       address: 'Rua Adoniram Barbosa, Goianira – GO · CEP 75.368-203',
       disclaimer:
@@ -158,6 +252,1263 @@ export const EMPREENDIMENTOS = [
   },
 
   {
+    id: 'portal-do-sol-noronha',
+    slug: 'portal-do-sol-noronha-senador-canedo',
+    addedAt: '2026-12-02T12:00:00Z',
+    featuredInPopup: true,
+    emailLoopGif: '/email/loop-noronha.gif',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Novo no portfólio em Senador Canedo (8 min do Alpha Mall e 15 min do Flamboyant): condomínio resort com piscina praia, 6 quadras de areia, lotes de 250 a 600 m² e parcelas a partir de R$ 809,30*.',
+    name: 'Portal do Sol Noronha — Condomínio Resort',
+    shortName: 'Portal do Sol Noronha',
+    badge: '★ NOVO · CONDOMÍNIO RESORT · SENADOR CANEDO',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial Resort · Lote + Casa · Área Comercial',
+    hasCommercial: true,
+    hasHouseOption: true,
+    cartorioTag: 'CRI Senador Canedo · Matrícula R-4 57.849',
+    city: 'Senador Canedo',
+    region: 'Senador Canedo · 8 min do Alpha Mall',
+    regionFilter: 'Senador Canedo · Av. Progresso / GO-020',
+    locationLine:
+      'Av. Progresso (Região dos Condomínios Horizontais), Senador Canedo – GO · 8 min do Alpha Mall e 15 min do Flamboyant',
+    developers: 'Rizzo Urbanismo e Trinus.Co',
+    tagline:
+      'Condomínio resort a 15 minutos do Flamboyant: piscina tipo praia, 3 ilhas de lazer e o maior complexo de quadras de areia do Centro-Oeste.',
+    shortDescription:
+      'Condomínio fechado resort em Senador Canedo com lotes de 250 a 600 m², piscina praia, 6 quadras de areia, opção Lote + Casa, áreas comerciais na Av. Progresso e parcelas a partir de R$ 809,30*.',
+    quickBullets: [
+      'Lotes de 250 a 600 m² + opção Lote + Casa (5 plantas)',
+      'Piscina tipo praia, Casa Baco e 6 quadras de areia',
+      '8 min do Alpha Mall · 15 min do Shopping Flamboyant',
+    ],
+    summary: [
+      'Assinado pela parceria entre Rizzo Urbanismo e Trinus.Co — com projeto urbanístico em formato de borboleta por Maísa Calaça e arquitetura/paisagismo das áreas comuns por José Natal — o Portal do Sol Noronha inaugura a linha Condomínios Resort na região mais valorizada de Senador Canedo, na Avenida Progresso, a apenas 5 minutos do Centro de Senador Canedo, 8 minutos do Alpha Mall e 15 minutos do Shopping Flamboyant (eixo GO-020 e futura ligação pela Av. dos Vinhedos).',
+      'Distribuído em 29 quadras (798 lotes residenciais de 250 m² a 600 m²) e cercado por 39.877,63 m² de áreas verdes e comuns integradas ao cerrado nativo, o projeto traz 3 ilhas de lazer surpreendentes: piscina adulto tipo praia com gazebos, piscina infantil com banho de chuva, o maior complexo de quadras de areia em condomínios do Centro-Oeste (6 quadras), campo de futebol, Espaço Resenha, Espaço Food Park, Casa Baco, fogo de chão, orquidário, praça sensorial, portaria 24h com coworking e grab and go, além de 9 pontos de recarga para veículos elétricos.',
+      'Além dos lotes residenciais (1ª e 2ª etapas com obras avançadas), oferece duas frentes exclusivas: a modalidade opcional Lote + Casa de Alto Padrão (5 projetos de 125 m² a 190 m² com 3 ou 4 suítes e piscina aquecida) e Áreas Comerciais externas na Av. Progresso de 2.000 m² a 15.000 m² ideais para supermercados, escolas, street mall, clínicas e academias.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 809,30*',
+    priceDetail:
+      'Lotes de 250 a 600 m² · Entrada facilitada em até 10x sem juros* ou 8% de desconto à vista',
+    priceLegal:
+      '*Ref. Tabela de Vendas Outubro/2026 (Qd. 28, Lote 09, 251,36 m²: plano SACOC 240 parcelas mensais de R$ 809,30 + 20 balões semestrais, ou R$ 1.040,75 sem balão, juros 6,167% a.a. + IPCA anual; m² a partir de R$ 1.002,17). Condição promocional de entrada sujeita à vigência e disponibilidade.',
+    metrics: [
+      { label: 'LOTES RESIDENCIAIS', value: '250–600 m²', sub: '798 lotes em 29 quadras' },
+      { label: 'LAZER RESORT', value: '3 Ilhas', sub: 'piscina praia + 6 quadras de areia' },
+      { label: 'LOCALIZAÇÃO NOBRE', value: '8 min', sub: 'Alpha Mall · 15 min Flamboyant' },
+      { label: 'CONDIÇÃO', value: 'R$ 809,30*', sub: 'parcelas a partir · Tabela Out/26' },
+    ],
+    compare: {
+      perfil: 'Condomínio resort próximo ao Alpha Mall / Flamboyant (+ Lote & Casa / Comercial)',
+      lotes: '798 lotes (29 quadras)',
+      metragem: '250 a 600 m² (+ áreas com. 2 a 15 mil m²)',
+      diferencial: 'Piscina praia, 6 quadras de areia, Casa Baco e 15 min do Flamboyant',
+      condicao: 'Parcelas a partir de R$ 809,30*',
+    },
+    tags: [
+      'Condomínio Fechado',
+      'Condomínio Resort',
+      'Senador Canedo',
+      'Lote + Casa',
+      'Lote Comercial',
+      'Obras Avançadas',
+    ],
+    goals: ['Moradia', 'Investimento', 'Obras Avançadas', 'Lote Comercial', 'Lote + Casa'],
+    cover: '/empreendimentos/portal-do-sol-noronha/01-portaria.webp',
+    coverAlt:
+      'Portaria 24h com coworking e controle de acesso do Portal do Sol Noronha Condomínio Resort em Senador Canedo',
+    implantationImage: '/empreendimentos/portal-do-sol-noronha/10-implantacao.webp',
+    implantationNote:
+      'Implantação oficial em formato de borboleta (Arq. Maísa Calaça): 29 quadras, 798 lotes de 250 a 600 m², 3 ilhas de lazer descentralizadas, 39,8 mil m² de verde e frente comercial na Av. Progresso.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/01-portaria.webp',
+        title: 'Portaria 24h com Coworking e Grab & Go',
+        caption: 'Arquitetura contemporânea de linhas retas na Av. Progresso, em Senador Canedo.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp',
+        title: 'Piscina adulto tipo praia com gazebos',
+        caption: 'Inspiração nos destinos paradisíacos com borda suave de areia e bangalôs.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/03-quadras-areia.webp',
+        title: '6 Quadras de Areia — maior complexo do Centro-Oeste',
+        caption: 'Estrutura profissional para beach tennis, futevôlei e vôlei de praia integrada ao Espaço Resenha.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/04-banho-de-chuva.webp',
+        title: 'Piscina infantil com Banho de Chuva',
+        caption: 'Parque aquático infantil seguro, integrado ao platô lúdico e playground interativo.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/05-salao-festas.webp',
+        title: 'Salão de Festas panorâmico',
+        caption: 'Forro amadeirado e esquadrias piso-teto abertas para os jardins do condomínio.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/06-casa-baco.webp',
+        title: 'Casa Baco e Espaço Gourmet',
+        caption: 'Ambiente sofisticado na ilha de relaxamento para vinhos, jantares e confraternizações.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/07-fogo-de-chao.webp',
+        title: 'Praça Fogo de Chão ao entardecer',
+        caption: 'Arquibancada rebaixada junto ao orquidário, praça sensorial e trilha do bosque.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/08-academia.webp',
+        title: 'Academia com vista para o verde',
+        caption: 'Espaço fitness envidraçado somado a trilha ecológica, horta e iluminação 100% LED.',
+      },
+      {
+        src: '/empreendimentos/portal-do-sol-noronha/09-areas-comerciais-av-progresso.webp',
+        title: 'Áreas Comerciais na Av. Progresso (2.000 a 15.000 m²)',
+        caption: 'Glebas comerciais externas na região dos condomínios, a 8 min do Alpha Mall e 5 min do Centro.',
+      },
+    ],
+    amenities: [
+      'Portaria 24h com controle de acesso, Coworking e espaço Grab & Go',
+      '3 Ilhas de Lazer distribuídas estrategicamente para valorizar todas as quadras',
+      'Piscina adulto tipo praia com gazebos + Piscina infantil com Banho de Chuva',
+      'Maior complexo de quadras de areia em condomínios do Centro-Oeste (6 quadras)',
+      'Campo de futebol, Quadra poliesportiva, Quiosque churrasqueira e Espaço Resenha',
+      'Salão de Festas, Espaço Gourmet, 2 Praças de Eventos ao ar livre e Espaço Food Park',
+      'Casa Baco, Fogo de Chão, Orquidário, Praça Sensorial, Espaço Zen e Espaço Ecumênico',
+      'Academia panorâmica, Playground Interativo, Platô Lúdico, Horta e Trilha no Bosque',
+      '9 pontos de recarga para veículos elétricos + 39.877 m² de áreas verdes/comuns',
+      'Opção independente Lote + Casa (5 modelos de 125 a 190 m², 3 ou 4 suítes)',
+      'Áreas Comerciais externas na Av. Progresso (2.000 a 15.000 m² para street mall, escolas e mercados)',
+    ],
+    distances: [
+      { time: '5 min', place: 'Centro de Senador Canedo' },
+      { time: '8 min', place: 'Alpha Mall (Alphaville / GO-020)' },
+      { time: '12 min', place: 'Centro Cultural Oscar Niemeyer' },
+      { time: '15 min', place: 'Shopping Flamboyant e Jardim Goiás' },
+      { time: 'Frente', place: 'Avenida Progresso (Região dos Condomínios)' },
+      { time: 'Novo acesso', place: 'Av. dos Vinhedos e Viaduto GO-020' },
+      { time: 'Conexão', place: 'Rodovias GO-020, GO-536 e GO-403' },
+      { time: '20 min', place: 'Setor Marista / Bueno (Goiânia)' },
+    ],
+    legal: {
+      incorporadoras:
+        'Rizzo Urbanismo (Leonardo Rizzo Participações Imobiliárias Ltda — CJ 2863) e Trinus.Co · Vendedora: Jardim Canedo IV Empreendimento Imobiliário Ltda (CNPJ 33.828.303/0001-56).',
+      registro:
+        'Aprovado pelo Decreto Municipal nº 1.740/2023 (24/08/2023 — Prefeitura de Senador Canedo/GO) · Registrado sob R-4 da Matrícula nº 57.849 (21/02/2024) no CRI de Senador Canedo – GO.',
+      entrega:
+        'Obras em ritmo acelerado (muro, portaria e drenagem avançados; previsão contratual 1ª etapa dez/2026 e condições vigentes para 2ª etapa).',
+      address:
+        'Avenida Progresso, Reserva Jardim Canedo — Condomínio A, Senador Canedo – GO · CEP 75.250-150',
+      disclaimer:
+        'Perspectivas artísticas ilustrativas (áreas comuns entregues conforme memorial descritivo). A modalidade Lote + Casa é contratada de forma opcional e independente junto à construtora parceira.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Portal do Sol Noronha Condomínio Resort (Senador Canedo) no site e quero receber a tabela atualizada (parcelas a partir de R$ 809,30*) e agendar visita.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital de 45 páginas, o mapa de quadras livres e as opções de Lote, Lote + Casa e Áreas Comerciais do Portal do Sol Noronha?',
+    seoTitle:
+      'Portal do Sol Noronha Senador Canedo | Condomínio Resort a 15 min do Flamboyant',
+    seoDescription:
+      'Condomínio fechado Portal do Sol Noronha em Senador Canedo (Av. Progresso / eixo GO-020, 8 min do Alpha Mall e 15 min do Flamboyant): lotes de 250 a 600 m², piscina praia, 6 quadras de areia, opção Lote + Casa, áreas comerciais e parcelas a partir de R$ 809,30*.',
+    faqs: [
+      [
+        'Onde fica o Portal do Sol Noronha e qual a distância até Goiânia e o Shopping Flamboyant?',
+        'Fica na Avenida Progresso, na região nobre dos condomínios horizontais de Senador Canedo (Reserva Jardim Canedo), a apenas 5 minutos do Centro de Senador Canedo, 8 minutos do Alpha Mall e cerca de 15 minutos do Shopping Flamboyant e Jardim Goiás pelo eixo da GO-020 e Av. dos Vinhedos.',
+      ],
+      [
+        'Quais são as metragens e condições de pagamento do Portal do Sol Noronha?',
+        'Os lotes residenciais vão de 250 m² a 600 m² (798 unidades em 29 quadras). Na Tabela Outubro/2026 há unidades com parcelas referenciais a partir de R$ 809,30* no plano com balões semestrais (ou R$ 1.040,75* sem balão), desconto de 8% à vista, Plano Investidor em 24x e campanhas com entrada facilitada em até 10x sem juros.',
+      ],
+      [
+        'Como funciona a opção Lote + Casa e as Áreas Comerciais na Av. Progresso?',
+        'Você pode adquirir apenas o lote residencial, contratar opcionalmente o pacote Lote + Casa de alto padrão (5 plantas assinadas de 125 m² a 190 m²: Leblon, Copacabana, Maragogi, Jericoacoara e Paraty, com 3 ou 4 suítes e piscina aquecida) ou investir nas Áreas Comerciais externas de 2.000 m² a 15.000 m² na Av. Progresso.',
+      ],
+      [
+        'O Portal do Sol Noronha possui decreto e matrícula registrada em cartório?',
+        'Sim. Projeto aprovado pelo Decreto Municipal nº 1.740/2023 da Prefeitura de Senador Canedo e devidamente registrado sob o R-4 da Matrícula nº 57.849 no Cartório de Registro de Imóveis de Senador Canedo – GO, com realização da Rizzo Urbanismo e Trinus.Co.',
+      ],
+    ],
+  },
+
+  {
+    id: 'gran-lago',
+    slug: 'condominio-gran-lago-go-020',
+    addedAt: '2026-12-02T11:30:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/gran-lago/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'No eixo da GO-020: +40 itens de lazer, lago contemplativo, Mall Comercial, Casa na Árvore, Tour Virtual 360° e parcelas a partir de R$ 499,02*.',
+    name: 'Gran Lago Condomínio Horizontal',
+    shortName: 'Gran Lago',
+    badge: '★ NOVO · EIXO GO-020 · +40 ITENS + TOUR 360°',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial + Mall Comercial',
+    hasCommercial: true,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Bela Vista · Matrícula R-5 27.286',
+    city: 'Bela Vista de Goiás',
+    region: 'Eixo GO-020 · Av. Padre Pelágio',
+    regionFilter: 'Bela Vista · Eixo GO-020',
+    locationLine:
+      'Av. Padre Pelágio · Corredor GO-020 (Bela Vista de Goiás – GO, vetor sul da Grande Goiânia)',
+    developers: 'Vale do Jordão Empreendimentos · Arq. Allan Sávio & Takeda Design',
+    tagline:
+      'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
+    shortDescription:
+      'Condomínio horizontal fechado no eixo da GO-020 com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 499,02*.',
+    quickBullets: [
+      '480 lotes (301 a 562 m²) + Mall Comercial na entrada',
+      '+40 itens de lazer: lago, Casa na Árvore, Wine & Beer Lounge',
+      'Tour Virtual 360° · Parcelas a partir de R$ 499,02*',
+    ],
+    summary: [
+      'Inserido no corredor de expansão da GO-020 — eixo que registrou valorização média de aproximadamente 93% nos condomínios horizontais entre 2019 e 2024 — o Gran Lago Condomínio Horizontal soma arquitetura autoral de Allan Sávio (All Design) ao paisagismo biofílico da Takeda Design (39 anos de referência nacional).',
+      'Em uma gleba de 286.229 m² com alamedas amplas (como a Alameda Serra Gaúcha com canteiro central arborizado), reúne 483 unidades (480 lotes residenciais de 301 m² a 562 m² e Mall Comercial integrado à portaria com reconhecimento facial) e mais de 40 equipamentos de lazer, esporte e contemplação.',
+      'Entre os diferenciais estão o Lago contemplativo, Casa na Árvore, área de Camping, Wine Lounge, Beer Lounge, 3 BBQ Lounges, Espaço Gourmet, Piscina e Academia, Health Care, Pump Track, Bike Station, quadras de Beach Tennis, Tênis, Poliesportiva, Campo Society, Praça de Eventos com palco e carregador para carro elétrico — com parcelas iniciais a partir de R$ 499,02* na Tabela Gradiente Nov/2026.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 499,02*',
+    priceDetail:
+      'Lotes de 301 a 562 m² · Tabela Nov/2026 (Gradiente 300x, Price ou Plano Construtor)',
+    priceLegal:
+      '*Ref. Tabela de Preço Gran Lago 11/2026 — Plano Gradiente 8% de entrada + 300 meses com 25 balões anuais (Qd. 02, Lotes 16 a 20, 306,11 m², valor total R$ 336.417,95: mensais iniciais de R$ 499,02 + balões, ou R$ 1.031,68 sem balão; disponível também Plano Construtor c/ mensais de R$ 1.500). Sujeito à vigência e disponibilidade.',
+    metrics: [
+      { label: 'TOTAL DE LOTES', value: '480 res.', sub: '301 a 562 m² + Mall Comercial' },
+      { label: 'LAZER BIOFÍLICO', value: '+40 itens', sub: 'lago, wine lounge e casa na árvore' },
+      { label: 'EXPERIÊNCIA', value: 'Tour 360°', sub: 'Allan Sávio + Takeda Design' },
+      { label: 'CONDIÇÃO', value: 'R$ 499,02*', sub: 'parcelas a partir · Tabela Nov/26' },
+    ],
+    compare: {
+      perfil: 'Lago, +40 itens biofílicos, Mall Comercial e menor parcela em condomínio do eixo GO-020',
+      lotes: '480 lotes res. + Mall',
+      metragem: '301 a 562 m²',
+      diferencial: 'Lago, Casa na Árvore, Wine/Beer Lounge, Pump Track e Tour 360°',
+      condicao: 'Parcelas a partir de R$ 499,02*',
+    },
+    tags: ['Condomínio Fechado', 'Tour 360°', 'Eixo GO-020', 'Lote Comercial', 'Lago', 'Parcela Acessível'],
+    goals: ['Moradia', 'Investimento', 'Tour 360°', 'Lote Comercial'],
+    cover: '/empreendimentos/gran-lago/01-portaria.webp',
+    coverAlt:
+      'Portaria monumental em brises amadeirados do Gran Lago Condomínio Horizontal no eixo da GO-020',
+    implantationImage: '/empreendimentos/gran-lago/09-implantacao.webp',
+    implantationNote:
+      'Mapa oficial (bolotário) do Gran Lago com 18 quadras residenciais, Mall Comercial junto à portaria e 42 pontos numerados de lazer até o complexo do lago ao norte.',
+    tour360Url: 'https://condominiogranlago.com.br/tour360/index.htm',
+    gallery: [
+      {
+        src: '/empreendimentos/gran-lago/01-portaria.webp',
+        title: 'Portaria com reconhecimento facial e biometria',
+        caption: 'Pórtico escultural assinado por Allan Sávio com monitoramento por câmeras.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/02-lago.webp',
+        title: 'Lago contemplativo e paisagismo biofílico',
+        caption: 'Assinatura Takeda Design integrando espelho d’água, decks, Wine Lounge e natureza.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/03-piscina-academia.webp',
+        title: 'Complexo de Piscina, Academia e Health Care',
+        caption: 'Lazer de clube voltado para o verde para saúde e bem-estar diário.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/04-aerea.webp',
+        title: 'Vista aérea geral (286 mil m²)',
+        caption: 'Alamedas duplas arborizadas conectando todas as quadras às praças temáticas.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/05-mall-comercial.webp',
+        title: 'Mall Comercial integrado à entrada',
+        caption: 'Conveniência diária na porta de casa sem comprometer a privacidade interna.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/06-espaco-gourmet.webp',
+        title: 'Espaço Gourmet, Wine Lounge e Beer Lounge',
+        caption: 'Ambientes gastronômicos exclusivos somados a 3 estações de BBQ Lounge.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/07-casa-na-arvore.webp',
+        title: 'Casa na Árvore e área de Camping',
+        caption: 'Infância livre em contato real com as árvores, Play Aventura e Praça dos Aromas.',
+      },
+      {
+        src: '/empreendimentos/gran-lago/08-esportes.webp',
+        title: 'Complexo esportivo completo + Pump Track',
+        caption: 'Quadras de tênis, beach tennis, campo society, poliesportiva e pista de pump track.',
+      },
+    ],
+    amenities: [
+      'Portaria com controle de acesso facial/biométrico e Mall Comercial integrado',
+      'Lago contemplativo com decks, Camping e Casa na Árvore',
+      'Wine Lounge, Beer Lounge, Espaço Gourmet e 3 BBQ Lounges',
+      'Piscina adulto e infantil, Academia equipada e espaço Health Care',
+      'Quadras de Beach Tennis, Quadra de Tênis, Campo Society e Poliesportiva',
+      'Pump Track, Bike Station, calibrador de pneus e Estar de Slackline',
+      'Praça de Eventos com palco, Praça de Ativações e Chafariz iluminado',
+      'Praça dos Aromas, Alimentador de pássaros, Estar Leitura e Contemplação',
+      'Pet Square, Estar Pet, Play Aventura e múltiplos Playgrounds',
+      'Carregador para carro elétrico + Paisagismo Biofílico Takeda Design',
+    ],
+    distances: [
+      { time: 'Eixo nobre', place: 'Corredor de expansão da GO-020' },
+      { time: 'Local', place: 'Av. Padre Pelágio — Bela Vista de Goiás' },
+      { time: 'Conexão rápida', place: 'Senador Canedo e Aparecida de Goiânia' },
+      { time: 'Acesso direto', place: 'Polo Alphaville / Jardim Goiás / Shopping Flamboyant' },
+    ],
+    legal: {
+      incorporadoras:
+        'Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) · Arquitetura Allan Sávio (All Design) · Paisagismo Takeda Design.',
+      registro:
+        'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis de Bela Vista de Goiás – GO.',
+      entrega: 'Consulte cronograma atualizado de obras e condições dos planos Gradiente, Price e Construtor.',
+      address: 'Avenida Padre Pelágio, Bela Vista de Goiás – GO (Eixo GO-020)',
+      disclaimer:
+        'Perspectivas artísticas ilustrativas. Equipamentos de lazer e paisagismo entregues conforme Memorial Descritivo registrado.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Gran Lago Condomínio Horizontal (GO-020, parcelas a partir de R$ 499,02*) no site e quero receber a tabela atualizada e agendar visita.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Memorial, o mapa de lotes disponíveis e as tabelas Gradiente / Plano Construtor do Gran Lago?',
+    seoTitle:
+      'Gran Lago Condomínio Horizontal GO-020 | +40 Itens de Lazer e Parcelas R$ 499*',
+    seoDescription:
+      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio / Bela Vista de Goiás): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 499,02*.',
+    faqs: [
+      [
+        'Onde fica o Condomínio Gran Lago e qual é o registro em cartório?',
+        'Fica na Avenida Padre Pelágio, no município de Bela Vista de Goiás, integrado ao vetor de condomínios horizontais da GO-020 na Grande Goiânia. É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286 no CRI de Bela Vista de Goiás.',
+      ],
+      [
+        'Como funcionam as parcelas a partir de R$ 499,02* no Gran Lago?',
+        'Na Tabela Gradiente Nov/2026 (entrada de 8% + parcelamento em 300 meses com 25 balões anuais), há lotes residenciais de 306,11 m² com mensais iniciais de R$ 499,02* (ou R$ 1.031,68* no plano sem balão), além de Tabela Price e Plano Construtor.',
+      ],
+      [
+        'O Gran Lago possui Tour Virtual 360° e área comercial?',
+        'Sim! Você pode explorar o Tour Virtual 360° oficial diretamente nesta página e conhecer o Mall Comercial posicionado junto à portaria, além dos mais de 40 itens de lazer.',
+      ],
+    ],
+  },
+
+  {
+    id: 'villagio-siena',
+    slug: 'condominio-villagio-siena-goiania',
+    addedAt: '2026-12-02T11:15:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/villagio-siena/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Lançamento BrDU na Região Norte de Goiânia (GO-080): piscina coberta aquecida com raias semiolímpicas, 2 portarias faciais e lotes de 277 a 653 m².',
+    name: 'Condomínio Villagio Siena',
+    shortName: 'Villagio Siena',
+    badge: '★ NOVO · GOIÂNIA CAPITAL · PISCINA COBERTA AQUECIDA',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial Alto Padrão · 2 Portarias',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: '2º CRI Goiânia · Matrícula R-13 53.156',
+    city: 'Goiânia',
+    region: 'Goiânia · Região Norte (GO-080)',
+    regionFilter: 'Goiânia · Região dos Villagios',
+    locationLine: 'Rodovia GO-080 (Região dos Villagios — Fazenda Planície), Goiânia – GO',
+    developers: 'BrDU Urbanismo',
+    tagline:
+      'Dentro de Goiânia, às margens do novo Parque dos Villagios: piscina coberta semiolímpica aquecida, 2 portarias e 27 itens de lazer.',
+    shortDescription:
+      'Condomínio fechado da BrDU Urbanismo na Região Norte de Goiânia com 487 terrenos de 277 a 653 m², piscina coberta aquecida, academia Fit4, 2 quadras de tênis em saibro e parcelas a partir de R$ 823,68*.',
+    quickBullets: [
+      '487 lotes em Goiânia (277,61 a 653,31 m² · 16 quadras)',
+      'Piscina coberta aquecida semiolímpica + Academia Fit4',
+      '2 Portarias (Sole & Cielo), Feirinha 610 m² e 2,2 km de ciclofaixa',
+    ],
+    summary: [
+      'Desenvolvido pela BrDU Urbanismo (+15 anos e +8 milhões de m² urbanizados em 9 estados) com assinaturas de Luiz Fernando Teixeira, Renato Cunha, Sérgio Matia, Grupo Quatro e paisagismo de Yara Hasegawa, o Villagio Siena nasce às margens do novo Parque da Região dos Villagios, no eixo da GO-080 na Região Norte de Goiânia.',
+      'Em uma gleba de 372.769 m² (além de mais de 43 mil m² somados de APPs no Parque), distribui 487 lotes residenciais de 277,61 m² a 653,31 m² em 16 quadras protegidas por duas portarias independentes com reconhecimento facial (Portaria Sole e Portaria Cielo), CFTV perimetral e frota própria entregue à associação (1 veículo e 2 motos de ronda).',
+      'O lazer de resort impressiona: piscina coberta aquecida com raias semiolímpicas (125 m² de lâmina d’água), piscinas sociais adulto e infantil descobertas, Espaço Wellness, Academia completa de 115 m² assinada pela Fit4, Salão de Festas para 100 pessoas com acesso externo independente, 2 Espaços Gourmet com forno de pizza e cervejeira, 2 quadras de tênis de saibro, 2 quadras de areia, campo society, pista de skate, 2,2 km de pista de caminhada e ciclorrota, Espaço Feirinha de 610 m², Mini Mercado e 2 estações de recarga elétrica.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 823,68*',
+    priceDetail:
+      'Lotes de 277 a 653 m² em Goiânia · Entrada de 8% + planos em até 360x',
+    priceLegal:
+      '*Ref. Tabela Completa Villagio Siena (Qd. 16, Lote 06, 284,43 m², valor de venda R$ 355.537,50: entrada 8% + 360 mensais de R$ 823,68 + 30 intermediárias anuais, ou 240 mensais de R$ 913,40 + 20 anuais; disponível também parcelamento linear sem balão em 120x a 360x). Sujeito à disponibilidade.',
+    metrics: [
+      { label: 'LOTES EM GOIÂNIA', value: '277–653 m²', sub: '487 lotes em 16 quadras' },
+      { label: 'PISCINAS', value: 'Coberta + Sol', sub: 'raia semiolímpica aquecida' },
+      { label: 'MOBILIDADE INTERNA', value: '+2,2 km', sub: 'ciclofaixa, caminhada e boulevards' },
+      { label: 'CONDIÇÃO', value: 'R$ 823,68*', sub: 'parcelas a partir · BrDU' },
+    ],
+    compare: {
+      perfil: 'Alto padrão dentro de Goiânia com piscina coberta aquecida e 2 portarias',
+      lotes: '487 lotes (16 quadras)',
+      metragem: '277,61 a 653,31 m²',
+      diferencial: 'Piscina coberta semiolímpica aquecida, Academia Fit4 e 2 quadras saibro',
+      condicao: 'Parcelas a partir de R$ 823,68*',
+    },
+    tags: ['Condomínio Fechado', 'Goiânia Capital', 'Alto Padrão', 'Piscina Aquecida', 'Moradia'],
+    goals: ['Moradia', 'Investimento'],
+    cover: '/empreendimentos/villagio-siena/01-portaria.webp',
+    coverAlt:
+      'Portaria contemporânea com totens faciais do Condomínio Villagio Siena na Região Norte de Goiânia',
+    implantationImage: '/empreendimentos/villagio-siena/08-implantacao.webp',
+    implantationNote:
+      'Implantação oficial das 16 quadras do Villagio Siena com 27 equipamentos numerados, destacando as Portarias Sole e Cielo, os boulevards de pedestres e o complexo aquático.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/villagio-siena/01-portaria.webp',
+        title: 'Duas Portarias (Sole e Cielo) com Totens Faciais',
+        caption: 'Segurança planejada pela New Line com CFTV perimetral e veículos de ronda.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/02-area-clube.webp',
+        title: 'Complexo de Clube e Lazer Resort',
+        caption: 'Arquitetura autoral cercada pelo paisagismo de Yara Hasegawa em Goiânia.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/04-piscina-coberta.webp',
+        title: 'Piscina Coberta Aquecida com Raias Semiolímpicas',
+        caption: '125 m² de lâmina d’água aquecida para treinar em qualquer estação do ano.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/03-piscina-descoberta.webp',
+        title: 'Piscinas Adulto e Infantil + Espaço Wellness',
+        caption: 'Solarium panorâmico integrado à Academia assinada pela Fit4.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/05-feirinha-gastronomica.webp',
+        title: 'Espaço Feirinha (610 m²) e Mini Mercado',
+        caption: 'Gastronomia, convivência entre vizinhos e conveniência dentro do condomínio.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/06-quadra-areia.webp',
+        title: '2 Quadras de Tênis em Saibro, Areia e Campo Society',
+        caption: 'Estrutura esportiva completa somada a quadra poliesportiva e pista de skate.',
+      },
+      {
+        src: '/empreendimentos/villagio-siena/07-espaco-gourmet.webp',
+        title: '2 Espaços Gourmet equipados + Salão de Festas',
+        caption: 'Entregues com churrasqueira, forno de pizza, cervejeira e acesso independente.',
+      },
+    ],
+    amenities: [
+      '2 Portarias com totens faciais (Sole e Cielo) + CFTV + 1 carro e 2 motos de ronda',
+      'Piscina coberta e aquecida com raias semiolímpicas (125 m²)',
+      'Piscinas sociais adulto e infantil descobertas + Espaço Wellness',
+      'Academia completa de 115 m² assinada pela Fit4 com estacionamento próprio',
+      'Salão de Festas para 100 pessoas com acesso externo independente e porte-cochère',
+      '2 Espaços Gourmet completos (churrasqueira, forno de pizza, cervejeira e fogão)',
+      '2 Quadras de Tênis de saibro, 2 Quadras de Areia, Campo Society e Poliesportiva',
+      'Pista de Caminhada (2.238 m), Ciclorrota (2.200 m), Pista de Skate e Boulevards',
+      'Espaço Feirinha (610 m²), Mini Mercado e Pomar frutífero',
+      '2 Parques Infantis com piso emborrachado e brinquedos PCD + Brinquedoteca + Salão de Jogos',
+      '2 Estações de conveniência automotiva com carregador elétrico e calibrador + Pet Place',
+    ],
+    distances: [
+      { time: 'Em Goiânia', place: 'Rodovia GO-080 · Região dos Villagios' },
+      { time: 'Ao lado', place: 'Novo Parque dos Villagios (+43 mil m² de APPs)' },
+      { time: 'Próximo', place: 'UFG Campus Samambaia e Clube Kaikan' },
+      { time: 'Rápido acesso', place: 'Av. Perimetral Norte e Shopping Passeio das Águas' },
+    ],
+    legal: {
+      incorporadoras:
+        'BrDU Urbanismo — BRDU SPE GYN03 LTDA (CNPJ 29.664.267/0001-65).',
+      registro:
+        'Aprovado pelo Decreto Municipal nº 127/2026 da Prefeitura de Goiânia · Registro de Incorporação sob o R-13 da Matrícula nº 53.156 no 2º Registro de Imóveis de Goiânia – GO.',
+      entrega: 'Lançamento Setembro/2026 · Entrega contratual prevista: Setembro/2030.',
+      address: 'Gleba nº 02, Rodovia GO-080, Fazenda Planície, Goiânia – GO',
+      disclaimer:
+        'Perspectivas artísticas ilustrativas. Áreas comuns entregues conforme Memorial Descritivo registrado.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Condomínio Villagio Siena (Goiânia · GO-080) no site e quero receber a tabela atualizada (parcelas a partir de R$ 823,68*) e o Book Digital.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital, o resumo técnico e o mapa de lotes disponíveis do Villagio Siena em Goiânia?',
+    seoTitle:
+      'Condomínio Villagio Siena Goiânia | Lotes na GO-080 com Piscina Coberta Aquecida',
+    seoDescription:
+      'Condomínio fechado Villagio Siena da BrDU na Região Norte de Goiânia (GO-080): 487 lotes de 277 a 653 m², piscina coberta semiolímpica aquecida, academia Fit4, 2 portarias e parcelas a partir de R$ 823,68*.',
+    faqs: [
+      [
+        'Onde fica o Villagio Siena e qual é o registro em cartório?',
+        'Fica dentro do município de Goiânia, na Rodovia GO-080 (Região dos Villagios — Fazenda Planície), na Região Norte da capital. Possui Decreto Municipal nº 127/2026 e Registro de Incorporação R-13 na matrícula nº 53.156 do 2º CRI de Goiânia.',
+      ],
+      [
+        'Quais são os grandes diferenciais de lazer do Villagio Siena?',
+        'Além de duas portarias com reconhecimento facial (Sole e Cielo), traz piscina coberta e aquecida com raias semiolímpicas, piscinas adulto e infantil descobertas, academia assinada pela Fit4, 2 quadras de tênis em saibro, espaço feirinha de 610 m², mini mercado, carregador elétrico e mais de 2,2 km de ciclorrota e pista de caminhada.',
+      ],
+      [
+        'Qual o tamanho dos terrenos e o prazo de entrega do Villagio Siena?',
+        'Os 487 terrenos têm metragens de 277,61 m² a 653,31 m² distribuídos em 16 quadras, com previsão contratual de entrega para setembro de 2030 e parcelas referenciais a partir de R$ 823,68* (com balões anuais) na tabela vigente.',
+      ],
+    ],
+  },
+
+  {
+    id: 'la-vie-dor',
+    slug: 'condominio-la-vie-dor-senador-canedo',
+    addedAt: '2026-12-02T11:00:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/la-vie-dor/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Arquitetura assinada por Luis Capote na região da GO-020 (Senador Canedo): Piscina com Orla, Wellness Club, lotes de 300 a 600 m², lotes comerciais e Tour 360°.',
+    name: 'Condomínio La Vie D’Or',
+    shortName: 'La Vie D’Or',
+    badge: '★ NOVO · ARQUITETURA LUIS CAPOTE · TOUR 360°',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial (300–600 m²) + Comercial',
+    hasCommercial: true,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Senador Canedo · Matrícula 65.107',
+    city: 'Senador Canedo',
+    region: 'Senador Canedo · Região da GO-020',
+    regionFilter: 'Senador Canedo · Região GO-020',
+    locationLine:
+      'Av. Pedro Miranda, Fazenda Vargem Bonita — Região da GO-020, Senador Canedo – GO',
+    developers: 'Teriva Urbanismo, Castel Incorporadora e Grupo Mauá',
+    tagline:
+      'Esplêndido à primeira vista: arquitetura de Luis Capote, Piscina com Orla inédita, Empório D’Or e Tour Virtual 360° na região da GO-020.',
+    shortDescription:
+      'Condomínio fechado de alto padrão na região da GO-020 em Senador Canedo com 319 lotes residenciais (300 a 600 m²), 11 lotes comerciais (650 a 1.000 m²), Piscina com Orla, Lap Pool e UltraTour 360°.',
+    quickBullets: [
+      '319 lotes residenciais (300–600 m² · frente mín. 12 m) + 11 comerciais',
+      'Arquitetura autoral de Luis Capote (premiado no Plateau D’Or)',
+      'Piscina com Orla, Bar da Praia, Lap Pool e Tour Virtual 360°',
+    ],
+    summary: [
+      'Unindo a solidez de 41 anos da Castel Incorporadora, os 26 anos em infraestrutura e sustentabilidade do Grupo Mauá e a expertise nacional da Teriva Urbanismo, o La Vie D’Or eleva o padrão arquitetônico na região da GO-020 em Senador Canedo.',
+      'Com projeto assinado pelo arquiteto Luis Capote (Capote Marcondes Longo — duas vezes presente na Bienal de Arquitetura de Veneza e vencedor do Prêmio AsBEA-Saint Gobain 2024 pelo clube do Plateau D’Or), oferece uma implantação exclusiva de apenas 319 lotes residenciais de 300 m² a 600 m² (frente mínima de 12 m e regras construtivas sem muro frontal, valorizando jardins abertos) mais 11 lotes comerciais externos de 650 m² a 1.000 m².',
+      'O clube reúne Piscina com Orla e Bar da Praia, Lap Pool (raia de natação), Grand Salon, Gourmet Grill, Wellness Club, Espaço Calistenia, Tennis Court, Beach Arena, Quadra Central, Green Field, Play Lounge, Kids Club, Jardim da Mata, Jardim Pet e Empório D’Or — tudo disponível para visita interativa no UltraTour 360°.',
+    ],
+    priceHighlight: 'Lotes 300 a 600 m² · Consulte tabela*',
+    priceDetail:
+      '319 lotes residenciais + 11 comerciais (650–1.000 m²) · Condições especiais de lançamento',
+    priceLegal:
+      '*Consulte no WhatsApp o espelho de quadras atualizado e a tabela comercial vigente da Teriva Castel 140 SPE Ltda (OKA Gestão / Castel).',
+    metrics: [
+      { label: 'BAIXA DENSIDADE', value: '319 lotes', sub: 'residenciais de 300 a 600 m²' },
+      { label: 'FRENTE COMERCIAL', value: '11 lotes', sub: '650 a 1.000 m² na Av. Pedro Miranda' },
+      { label: 'ARQUITETURA', value: 'Luis Capote', sub: 'Piscina com Orla + Wellness Club' },
+      { label: 'IMERSÃO DIGITAL', value: 'Tour 360°', sub: 'UltraTour oficial disponível' },
+    ],
+    compare: {
+      perfil: 'Design autoral (Linha D’Or / Luis Capote), baixa densidade e Piscina com Orla',
+      lotes: '319 res. + 11 com.',
+      metragem: '300 a 600 m² (com. 650–1.000 m²)',
+      diferencial: 'Piscina com Orla, Lap Pool, Empório D’Or, sem muro frontal e Tour 360°',
+      condicao: 'Lotes 300 m²+ · Consulte tabela*',
+    },
+    tags: ['Condomínio Fechado', 'Tour 360°', 'Alto Padrão', 'Senador Canedo', 'Lote Comercial'],
+    goals: ['Moradia', 'Investimento', 'Tour 360°', 'Lote Comercial'],
+    cover: '/empreendimentos/la-vie-dor/01-portaria.webp',
+    coverAlt:
+      'Pórtico escultural em madeira e concreto aparente do Condomínio La Vie D’Or na região da GO-020 em Senador Canedo',
+    implantationImage: '/empreendimentos/la-vie-dor/08-implantacao.webp',
+    implantationNote:
+      'Implantação oficial dos 319 lotes residenciais (300 a 600 m²), 11 lotes comerciais externos (650 a 1.000 m²) e 15 setores de lazer liderados pela Piscina com Orla.',
+    tour360Url: 'https://tour.ultratour.com.br/teriva/la-vie-dor/index.html',
+    gallery: [
+      {
+        src: '/empreendimentos/la-vie-dor/01-portaria.webp',
+        title: 'Pórtico de Entrada assinado por Luis Capote',
+        caption: 'Vão livre monumental em concreto aparente e forro ripado na Av. Pedro Miranda.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/02-aerea-clube.webp',
+        title: 'Vista aérea do Clube e Piscina com Orla',
+        caption: 'Integração orgânica entre Bar da Praia, Grand Salon, Lap Pool e Wellness Club.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/03-piscina-orla.webp',
+        title: 'Piscina com Orla — inédita na região',
+        caption: 'Transição suave estilo praia privativa com espreguiçadeiras dentro d’água.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/04-bar-da-praia.webp',
+        title: 'Bar da Praia e Play Lounge',
+        caption: 'Ponto de encontro panorâmico voltado para a lâmina d’água ao pôr do sol.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/05-beach-arena.webp',
+        title: 'Beach Arena, Tennis Court e Green Field',
+        caption: 'Quadras de areia, tênis e futebol cercadas por paisagismo tropical denso.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/06-gourmet-grill.webp',
+        title: 'Gourmet Grill e Grand Salon',
+        caption: 'Arquitetura contemporânea em tons terrosos para recepções memoráveis.',
+      },
+      {
+        src: '/empreendimentos/la-vie-dor/07-fotomontagem.webp',
+        title: 'Inserção regional no vetor da GO-020',
+        caption: 'Localizado na Av. Pedro Miranda (Fazenda Vargem Bonita), em Senador Canedo.',
+      },
+    ],
+    amenities: [
+      'Pórtico de Entrada monumental com controle de acesso 24h',
+      'Piscina com Orla, Bar da Praia e Lap Pool (raia de natação)',
+      'Grand Salon (salão de festas) e Gourmet Grill',
+      'Wellness Club (academia completa) e Espaço Calistenia',
+      'Tennis Court, Beach Arena, Quadra Central poliesportiva e Green Field',
+      'Play Lounge, Kids Club e Playgrounds externos',
+      'Empório D’Or para conveniência diária dos moradores',
+      'Jardim da Mata e Jardim Pet',
+      'Padrão construtivo alto padrão (frente mínima 12 m, recuo frontal ajardinado sem muros)',
+      '11 lotes comerciais externos de 650 m² a 1.000 m²',
+    ],
+    distances: [
+      { time: 'Região nobre', place: 'Vetor de expansão da GO-020' },
+      { time: 'Frente', place: 'Avenida Pedro Miranda — Senador Canedo' },
+      { time: 'Rápido acesso', place: 'Polo Alphaville, Plateau D’Or e Shopping Flamboyant' },
+      { time: 'Conveniência', place: 'Centro de Senador Canedo e Jardim Goiás' },
+    ],
+    legal: {
+      incorporadoras:
+        'Teriva Urbanismo, Castel Incorporadora (41 anos) e Grupo Mauá (26 anos) · Loteadora: Teriva Castel 140 Empreendimento Imobiliário SPE Ltda (CNPJ 47.789.208/0001-03).',
+      registro:
+        'Aprovado pelos órgãos competentes e registrado na Matrícula nº 65.107 (2.65.107) do Cartório de Registro de Imóveis da Comarca de Senador Canedo – GO.',
+      entrega: 'Consulte o cronograma atualizado de obras e condições comerciais vigentes.',
+      address: 'Avenida Pedro Miranda, S/N, Fazenda Vargem Bonita, Região da GO-020, Senador Canedo – GO',
+      disclaimer:
+        'Imagens e maquetes ilustrativas. Áreas comuns entregues conforme Memorial Descritivo e Regulamento Construtivo da Associação.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Condomínio La Vie D’Or (Região da GO-020 · Senador Canedo) no site e quero receber a tabela de preços e disponibilidade.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital, o guia de regras construtivas e a tabela dos lotes residenciais e comerciais do La Vie D’Or?',
+    seoTitle:
+      'Condomínio La Vie D’Or Senador Canedo GO-020 | Lotes 300 a 600 m² e Tour 360°',
+    seoDescription:
+      'Condomínio fechado La Vie D’Or na região da GO-020 em Senador Canedo (Teriva, Castel e Grupo Mauá, arq. Luis Capote): 319 lotes de 300 a 600 m², 11 lotes comerciais, Piscina com Orla e Tour 360°.',
+    faqs: [
+      [
+        'Quem assina o projeto e a realização do Condomínio La Vie D’Or?',
+        'É uma realização conjunta da Teriva Urbanismo, Castel Incorporadora (41 anos) e Grupo Mauá (26 anos), com arquitetura assinada por Luis Capote — mesmo autor premiado do clube do Plateau D’Or em Goiânia.',
+      ],
+      [
+        'Quantos lotes tem o La Vie D’Or e quais são as metragens?',
+        'São 319 lotes residenciais de 300 m² a 600 m² (com frente mínima de 12 metros e exigência de jardim frontal aberto sem muros) mais 11 lotes comerciais externos de 650 m² a 1.000 m², registrados na matrícula nº 65.107 do CRI de Senador Canedo.',
+      ],
+      [
+        'É possível visitar o La Vie D’Or em 360° pelo celular ou computador?',
+        'Sim! Basta clicar no botão Tour Virtual 360° nesta página para navegar pelo pórtico, Piscina com Orla, Bar da Praia, Gourmet Grill e quadras esportivas.',
+      ],
+    ],
+  },
+
+  {
+    id: 'villagio-veneto',
+    slug: 'condominio-villagio-veneto-goiania',
+    addedAt: '2026-12-02T10:45:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/villagio-veneto/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Condomínio fechado dentro de Goiânia, ao lado do Shopping Passeio das Águas e Havan, com +201 mil m² de APP e áreas verdes preservadas.',
+    name: 'Condomínio Villagio Vêneto',
+    shortName: 'Villagio Vêneto',
+    badge: '★ NOVO · GOIÂNIA · AO LADO DO PASSEIO DAS ÁGUAS',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial · Segurança 24h na Capital',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: '2º CRI Goiânia · Matrícula 118.835',
+    city: 'Goiânia',
+    region: 'Goiânia · Ao lado do Passeio das Águas',
+    regionFilter: 'Goiânia · Passeio das Águas / Norte',
+    locationLine:
+      'Região Norte de Goiânia (acesso pelas Av. Goiás Norte e Perimetral Norte, ao lado do Shopping Passeio das Águas e Havan)',
+    developers: 'BrDU Urbanismo',
+    tagline:
+      'Morar em condomínio fechado dentro de Goiânia, ao lado do Shopping Passeio das Águas, abraçado por mais de 200 mil m² de verde.',
+    shortDescription:
+      'Condomínio fechado BrDU na Região Norte de Goiânia, colado ao eixo do Passeio das Águas Shopping e Havan, com 335 lotes residenciais (270 m²+), piscina semiolímpica e parcelas a partir de R$ 1.061,77*.',
+    quickBullets: [
+      'Localização rara em Goiânia: ao lado do Passeio das Águas e Havan',
+      'Apenas 335 lotes residenciais + 201 mil m² de APP e áreas verdes',
+      'Piscina semiolímpica, sauna, tênis saibro e 2 quadras de areia',
+    ],
+    summary: [
+      'Sucesso de vendas da Linha Villagio (após Villagio Toscana e Villagio Azzure), o Condomínio Villagio Vêneto entrega um privilégio raríssimo no mercado atual: morar em um condomínio horizontal fechado dentro de Goiânia, literalmente ao lado do Shopping Passeio das Águas, Havan, Atacadão e Dia a Dia, com acesso imediato pelas avenidas Goiás Norte e Perimetral Norte e a poucos minutos da UFG.',
+      'Implantado em uma gleba extraordinária de 412.766,22 m², preserva 156.076,97 m² de Área de Preservação Permanente (APP do Rio Meia Ponte) somados a 45.726,64 m² de áreas verdes e praças — mais de 201 mil m² de natureza envolvendo apenas 335 lotes residenciais a partir de 270 m² (unidades disponíveis na tabela de 283,50 m² a +512 m²).',
+      'Conta com portaria monumental 24h (social e de serviços), boulevard central arborizado, ponte cênica de acesso, piscina com raia semiolímpica, sauna, academia, salão de festas, espaço gourmet, brinquedoteca, quadra de tênis em piso de saibro e 2 quadras de areia.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 1.061,77*',
+    priceDetail:
+      'Lotes disponíveis de 283,50 a +512 m² ao lado do Passeio das Águas · Entrada 8%',
+    priceLegal:
+      '*Ref. Tabela Lotes Disponíveis Villagio Vêneto (Qd. 12, Lote 14, 283,50 m², valor R$ 458.306,10: entrada 8% + 360 mensais de R$ 1.061,77 + 30 anuais, ou 240 mensais de R$ 1.177,42 + 20 anuais; campanhas promocionais BrDU a partir de R$ 1.890 mensais conforme plano). Sujeito à disponibilidade.',
+    metrics: [
+      { label: 'BAIXA DENSIDADE', value: '335 lotes', sub: '270 m²+ dentro de Goiânia' },
+      { label: 'NATUREZA NA CAPITAL', value: '+201 mil m²', sub: 'APP preservada + áreas verdes' },
+      { label: 'LOCALIZAÇÃO', value: 'Ao lado', sub: 'Passeio das Águas e Havan' },
+      { label: 'CONDIÇÃO', value: 'R$ 1.061,77*', sub: 'parcelas a partir · BrDU' },
+    ],
+    compare: {
+      perfil: 'Condomínio fechado urbano colado ao Shopping Passeio das Águas em Goiânia',
+      lotes: '335 lotes residenciais',
+      metragem: 'A partir de 270 m² (disp. 283–512 m²+)',
+      diferencial: 'Ao lado do Passeio das Águas/Havan + 201 mil m² de mata preservada',
+      condicao: 'Parcelas a partir de R$ 1.061,77*',
+    },
+    tags: ['Condomínio Fechado', 'Goiânia Capital', 'Passeio das Águas', 'Alto Padrão', 'Moradia'],
+    goals: ['Moradia', 'Investimento'],
+    cover: '/empreendimentos/villagio-veneto/01-portaria.webp',
+    coverAlt:
+      'Portaria de alto padrão do Condomínio Villagio Vêneto ao lado do Shopping Passeio das Águas em Goiânia',
+    implantationImage: '/empreendimentos/villagio-veneto/08-implantacao.webp',
+    implantationNote:
+      'Mapa ilustrado de localização e inserção urbana do Villagio Vêneto entre o Shopping Passeio das Águas, Havan, Av. Goiás Norte, Av. Perimetral Norte e o Campus da UFG.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/villagio-veneto/01-portaria.webp',
+        title: 'Portaria 24h com controle social e de serviços',
+        caption: 'Chegada imponente cercada por paisagismo tropical na Região Norte de Goiânia.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/02-piscina.webp',
+        title: 'Piscina com raia semiolímpica e solarium',
+        caption: 'Lazer aquático completo integrado à sauna, academia e áreas de convivência.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/03-aerea-quadras.webp',
+        title: 'Quadra de Tênis em Saibro e 2 Quadras de Areia',
+        caption: 'Esporte iluminado cercado pelas áreas verdes do condomínio.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/04-boulevard.webp',
+        title: 'Boulevard central e calçadas padrão de 3 metros',
+        caption: 'Traçado viário orgânico com frentes abertas sem muro frontal e jardins integrados.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/05-espaco-gourmet.webp',
+        title: 'Espaço Gourmet, Salão de Festas e Brinquedoteca',
+        caption: 'Ambientes sofisticados equipados para receber amigos e família.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/06-ponte.webp',
+        title: 'Acesso sobre a área verde preservada',
+        caption: 'Travessia cercada por mais de 156 mil m² de APP nativa do Rio Meia Ponte.',
+      },
+      {
+        src: '/empreendimentos/villagio-veneto/07-fotomontagem.webp',
+        title: 'Fotomontagem aérea real em Goiânia',
+        caption: 'Vista da gleba de 412 mil m² conectada à malha consolidada da Região Norte.',
+      },
+    ],
+    amenities: [
+      'Portaria com segurança 24h e acesso de serviços independente',
+      'Mais de 201 mil m² somados de APP preservada (156 mil m²) e áreas verdes (45,7 mil m²)',
+      'Piscina com raia semiolímpica, piscina infantil e sauna',
+      'Complexo de Academia equipado (QE02)',
+      'Salão de Festas, Espaço Gourmet e Brinquedoteca equipada',
+      'Quadra de Tênis em piso de saibro iluminada + 2 Quadras de Areia (beach tennis/futevôlei)',
+      'Boulevard central arborizado e calçadas acessíveis de 3,00 m',
+      'Padrão construtivo unifamiliar (mín. 120 m² construídos, sem fechamento frontal)',
+    ],
+    distances: [
+      { time: 'Ao lado', place: 'Shopping Passeio das Águas e Havan' },
+      { time: 'Próximo', place: 'Atacadão, Dia a Dia Atacadista e Terminal Hailé Pinheiro' },
+      { time: 'Acesso imediato', place: 'Av. Goiás Norte e Av. Perimetral Norte' },
+      { time: 'Poucos min', place: 'UFG — Campus Samambaia e Aeroporto Santa Genoveva' },
+    ],
+    legal: {
+      incorporadoras:
+        'BrDU Urbanismo · Proprietária no Memorial: T A J Empreendimentos e Participações Ltda.',
+      registro:
+        'Memorial Descritivo aprovado junto à SEPLANH Goiânia (Processo nº 4.628.907-2 / 6.718.342-8) · Matrícula nº 118.835 do Cartório de Registro de Imóveis da 2ª Circunscrição de Goiânia – GO.',
+      entrega: 'Consulte o espelho atualizado de unidades disponíveis e cronograma da obra.',
+      address: 'Fazenda Retiro · Região Norte (Acesso Av. Goiás Norte / Perimetral Norte), Goiânia – GO',
+      disclaimer:
+        'Perspectivas ilustrativas. Normas construtivas e equipamentos regidos pelo Manual do Associado e Memorial Descritivo aprovado.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Quero receber a tabela de lotes disponíveis do Condomínio Villagio Vêneto (ao lado do Passeio das Águas em Goiânia) e agendar visita.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar a tabela atualizada, o mapa e o Manual do Cliente do Villagio Vêneto?',
+    seoTitle:
+      'Condomínio Villagio Vêneto Goiânia | Lotes ao lado do Passeio das Águas',
+    seoDescription:
+      'Condomínio fechado Villagio Vêneto (BrDU) na Região Norte de Goiânia, ao lado do Shopping Passeio das Águas e Havan: 335 lotes a partir de 270 m², +201 mil m² de verde e parcelas a partir de R$ 1.061,77*.',
+    faqs: [
+      [
+        'Onde fica exatamente o Condomínio Villagio Vêneto em Goiânia?',
+        'Fica na Região Norte de Goiânia, ao lado do polo do Shopping Passeio das Águas, Havan, Atacadão e Dia a Dia, com acesso rápido pelas avenidas Goiás Norte e Perimetral Norte e proximidade com o Campus Samambaia da UFG.',
+      ],
+      [
+        'Quantos lotes possui o Villagio Vêneto e qual é a matrícula em cartório?',
+        'São apenas 335 lotes residenciais a partir de 270 m² inseridos em uma gleba de 412.766 m² (com mais de 201 mil m² de APP e áreas verdes), vinculados à matrícula nº 118.835 do 2º CRI de Goiânia.',
+      ],
+      [
+        'Quais são as condições de pagamento dos lotes disponíveis no Villagio Vêneto?',
+        'Na tabela de lotes disponíveis há unidades a partir de 283,50 m² com entrada de 8% e parcelas mensais referenciais a partir de R$ 1.061,77* (no plano com balões anuais em 360x) ou planos lineares diretos com a BrDU.',
+      ],
+    ],
+  },
+
+  {
+    id: 'aldeia-santo-antonio',
+    slug: 'aldeia-santo-antonio-residencial-dos-ipes',
+    addedAt: '2026-12-02T10:30:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/aldeia-santo-antonio/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Assinatura Tropical Urbanismo (criadora do Aldeia do Vale) a 12 min da UFG: lotes amplos de 600 a 1.770 m², lagos e +183 mil m² de mata nativa.',
+    name: 'Aldeia Santo Antônio — Residencial dos Ipês',
+    shortName: 'Aldeia Santo Antônio',
+    badge: '★ NOVO · TROPICAL 50 ANOS · LOTES 600 A 1.770 M²',
+    modality: 'Condomínio Fechado',
+    usage: 'Residencial de Campo · Masterplan 4 Condomínios',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Sto. Antônio · Matrícula R-4 4.313',
+    city: 'Santo Antônio de Goiás',
+    region: 'Santo Antônio de Goiás · 12 min da UFG',
+    regionFilter: 'Santo Antônio de Goiás · GO-462',
+    locationLine:
+      'Av. Honório Salas da Cunha / Eixo GO-462, Santo Antônio de Goiás – GO · 3 min Embrapa e 12 min UFG',
+    developers: 'Tropical Urbanismo (50 anos)',
+    tagline:
+      'Da criadora do Aldeia do Vale: terrenos de 600 a 1.770 m², 8.400 m² de lagos e mais de 183 mil m² de mata nativa a 12 minutos da UFG.',
+    shortDescription:
+      '1º condomínio de um masterplan de 4 residenciais da Tropical Urbanismo em Santo Antônio de Goiás: 490 terrenos de 600 a 1.770 m², lagos, 2 complexos de lazer e parcelas a partir de R$ 523,43*.',
+    quickBullets: [
+      'Terrenos generosos de 600 a 1.770 m² (490 lotes)',
+      '+183 mil m² de área verde, 8.400 m² de lagos e drenagem Swales',
+      '3 min da Embrapa · 12 min da UFG · 20 min Passeio das Águas',
+    ],
+    summary: [
+      'Com 50 anos de história e marcos como o Aldeia do Vale, Portal do Sol, Goiânia 2 e Órion Business, a Tropical Urbanismo apresenta o Aldeia Santo Antônio — Residencial dos Ipês: o primeiro condomínio de um masterplan planejado com 4 condomínios do mesmo padrão e área comercial no eixo de duplicação da GO-462.',
+      'Implantado em 767.360,62 m² com urbanismo biofílico (incluindo *swales*, sistema ecológico de drenagem natural que infiltra a água da chuva no solo), reúne 490 terrenos amplos de 600 m² a 1.770 m², abraçados por mais de 183.000 m² de matas nativas e 8.400 m² de espelhos d’água/lagos — a apenas 3 minutos da Embrapa, 5 minutos do centro de Santo Antônio de Goiás e 12 minutos do Campus Samambaia da UFG.',
+      'Oferece dois grandes complexos de lazer cercados de verde (Lazer I e Lazer II): piscina adulto e infantil, academia, espaço gourmet, salão de festas, fire place, 3 churrasqueiras, quadra de tênis, 2 quadras de areia, campo society, quadra poliesportiva, horta comunitária, área para feira multiuso, área para tendas, playgrounds e pet place.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 523,43*',
+    priceDetail:
+      'Terrenos de 600 a 1.770 m² · Entrada 8% + fluxo 36x e saldo Gradiente 204x',
+    priceLegal:
+      '*Ref. Tabela 1ª Etapa Aldeia Santo Antônio — Plano Gradiente (Qd. 28, Lote 02, 634,45 m², valor R$ 320.657,37: entrada 8%, fluxo inicial 36x de R$ 721,48 c/ 3 balões e saldo 204x Gradiente c/ mensais iniciais de R$ 523,43 + 16 balões, ou R$ 1.163,17 linear). Sujeito à disponibilidade.',
+    metrics: [
+      { label: 'METRAGEM GENEROSA', value: '600–1.770 m²', sub: '490 lotes em 767 mil m²' },
+      { label: 'VERDE E LAGOS', value: '+183 mil m²', sub: '+ 8.400 m² de área de lagos' },
+      { label: 'CONEXÃO UFG', value: '12 min', sub: 'Campus Samambaia · GO-462' },
+      { label: 'CONDIÇÃO', value: 'R$ 523,43*', sub: 'saldo Gradiente · Tropical 50 anos' },
+    ],
+    compare: {
+      perfil: 'Terrenos de 600 a 1.770 m² com grife Aldeia (Tropical Urbanismo) e lagos',
+      lotes: '490 lotes (Masterplan 4 cond.)',
+      metragem: '600 a 1.770 m²',
+      diferencial: '+183 mil m² verde, 8.400 m² de lagos, Swales e 12 min da UFG',
+      condicao: 'Parcelas a partir de R$ 523,43*',
+    },
+    tags: ['Condomínio Fechado', 'Santo Antônio de Goiás', 'Lotes Grandes', 'Lago', 'Moradia'],
+    goals: ['Moradia', 'Investimento'],
+    cover: '/empreendimentos/aldeia-santo-antonio/01-portaria.webp',
+    coverAlt:
+      'Portaria ao pôr do sol cercada por ipês amarelos do Aldeia Santo Antônio Residencial dos Ipês',
+    implantationImage: '/empreendimentos/aldeia-santo-antonio/08-implantacao.webp',
+    implantationNote:
+      'Implantação oficial dos 490 terrenos de 600 a 1.770 m² com dois complexos de lazer, corredoras verdes de swales e 8.400 m² de lagos na borda leste.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/01-portaria.webp',
+        title: 'Portaria dupla com controle de acesso social e serviços',
+        caption: 'Arquitetura acolhedora na Av. Honório Salas da Cunha emoldurada por ipês.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/02-lazer-geral.webp',
+        title: 'Dois Complexos de Lazer cercados de mata nativa',
+        caption: 'Integração orgânica com mais de 183 mil m² de verde e 8.400 m² de lagos.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/03-piscina.webp',
+        title: 'Piscina adulto e infantil com vista para o bosque',
+        caption: 'Deck contemplativo conectado à academia, vestiários e espaço gourmet.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/04-gourmet.webp',
+        title: 'Espaço Gourmet, Salão de Festas e 3 Churrasqueiras',
+        caption: 'Ambientes planejados para reunir família e vizinhos com conforto.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/05-fireplace.webp',
+        title: 'Fire Place para noites de clima ameno',
+        caption: 'O microclima serrano de Santo Antônio de Goiás valorizado ao ar livre.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/06-quadra-tenis.webp',
+        title: 'Tênis, 2 Quadras de Areia, Society e Poliesportiva',
+        caption: 'Esporte completo todos os dias dentro do condomínio.',
+      },
+      {
+        src: '/empreendimentos/aldeia-santo-antonio/07-drone.webp',
+        title: 'Vista aérea real da região e conexão com Goiânia',
+        caption: 'Eixo da GO-462 em duplicação: a 3 min da Embrapa e 12 min da UFG.',
+      },
+    ],
+    amenities: [
+      'Portaria com controle de acesso 24h (2 pistas sociais de entrada/saída + serviço)',
+      'Mais de 183.000 m² de área verde e matas nativas + 8.400 m² de lagos',
+      'Swales: sistema sustentável de drenagem natural das águas pluviais',
+      '2 Complexos de Lazer (Lazer I e Lazer II) entregues equipados e mobiliados',
+      'Piscina adulto e infantil, Academia e Espaço Gourmet',
+      'Salão de Festas, Fire Place e 3 Churrasqueiras',
+      'Quadra de Tênis, 2 Quadras de Areia, Campo Society e Quadra Poliesportiva',
+      'Horta Comunitária, Área para Feira Multiuso e Área para Tendas',
+      '2 Playgrounds e Pet Place',
+    ],
+    distances: [
+      { time: '3 min', place: 'Embrapa Arroz e Feijão' },
+      { time: '5 min', place: 'Centro de Santo Antônio de Goiás (mercados, padarias e farmácias)' },
+      { time: '12 min', place: 'UFG — Campus Samambaia (Goiânia)' },
+      { time: '18 min', place: 'Atacadão Dia a Dia' },
+      { time: '20 min', place: 'Shopping Passeio das Águas e Havan' },
+      { time: '16 km', place: 'Trecho em duplicação e restauração da GO-462' },
+    ],
+    legal: {
+      incorporadoras:
+        'Tropical Urbanismo (50 anos) · SPE Primavera / Aldeia Santo Antônio Empreendimentos Imobiliários Ltda (CNPJ 41.340.635/0001-15).',
+      registro:
+        'Aprovado pela Prefeitura de Santo Antônio de Goiás (Decretos Municipais nº 017/2024 e 117/2024) · Registrado sob o R-4 da Matrícula nº 4.313 no Cartório de Registro de Imóveis Felipe Vieira — Santo Antônio de Goiás – GO.',
+      entrega: 'Consulte o cronograma das etapas de lazer e infraestrutura no Memorial Descritivo.',
+      address: 'Av. Honório Salas da Cunha, Fazenda Estância Cristiane, Santo Antônio de Goiás – GO',
+      disclaimer:
+        'Perspectivas ilustrativas. Áreas comuns entregues equipadas e decoradas conforme Memorial Descritivo registrado.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Aldeia Santo Antônio — Residencial dos Ipês (lotes de 600 a 1.770 m² a 12 min da UFG) no site e quero receber a tabela e o Book Digital.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital da Tropical Urbanismo, o memorial e a tabela Gradiente/Price do Aldeia Santo Antônio?',
+    seoTitle:
+      'Aldeia Santo Antônio Residencial dos Ipês | Lotes 600 a 1.770 m² a 12 min da UFG',
+    seoDescription:
+      'Condomínio fechado Aldeia Santo Antônio (Tropical Urbanismo) em Santo Antônio de Goiás, a 12 min da UFG pela GO-462: 490 terrenos de 600 a 1.770 m², +183 mil m² verde, lagos e parcelas a partir de R$ 523,43*.',
+    faqs: [
+      [
+        'O que é o Masterplan do Aldeia Santo Antônio?',
+        'É um desenvolvimento urbano planejado pela Tropical Urbanismo (mesma criadora do Aldeia do Vale) que agrupa 4 condomínios horizontais de alto padrão mais Mall Comercial no eixo da GO-462, valorizando todo o entorno.',
+      ],
+      [
+        'Qual é o tamanho dos lotes e a distância até Goiânia?',
+        'Os lotes do Residencial dos Ipês variam de 600 m² a 1.770 m², ficando a apenas 3 minutos da Embrapa, 12 minutos do Campus Samambaia da UFG e 20 minutos do Shopping Passeio das Águas.',
+      ],
+      [
+        'O Aldeia Santo Antônio já possui registro em cartório?',
+        'Sim. Está aprovado pela Prefeitura de Santo Antônio de Goiás e registrado sob o R-4 da matrícula nº 4.313 no Cartório de Registro de Imóveis de Santo Antônio de Goiás.',
+      ],
+    ],
+  },
+
+  {
+    id: 'terra-vermelha',
+    slug: 'fazenda-terra-vermelha-santo-antonio-de-goias',
+    addedAt: '2026-12-02T10:15:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/terra-vermelha/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'A fazenda histórica de Gloria Pires e Orlando Morais com o Grupo Orla: lotes a partir de 1.000 m², Clube de Campo e parcelas a partir de R$ 547,82*.',
+    name: 'Fazenda Terra Vermelha — Condomínio de Campo',
+    shortName: 'Fazenda Terra Vermelha',
+    badge: '★ NOVO · LOTES A PARTIR DE 1.000 M² · GRUPO ORLA',
+    modality: 'Condomínio Fechado',
+    usage: 'Condomínio de Campo · 1.000 a 1.472 m²',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Sto. Antônio · Matrícula R6-786',
+    city: 'Santo Antônio de Goiás',
+    region: 'Santo Antônio de Goiás · 14 min da UFG',
+    regionFilter: 'Santo Antônio de Goiás · GO-462',
+    locationLine:
+      'Acesso direto pela GO-462, Santo Antônio de Goiás – GO · 3 min da cidade, 14 min da UFG e 30 min do Flamboyant',
+    developers: 'Grupo Orla (Orla Urbanismo) · Legado Gloria Pires e Orlando Morais',
+    tagline:
+      'A fazenda das memórias de Orlando Morais e Gloria Pires transformada em condomínio fechado com lotes a partir de 1.000 m².',
+    shortDescription:
+      'Condomínio fechado de campo assinado pelo Grupo Orla em Santo Antônio de Goiás: 489 terrenos a partir de 1.000 m², Clube de Campo com piscina, lago ornamental, Rua Verde com pomar e parcelas a partir de R$ 547,82*.',
+    quickBullets: [
+      '489 lotes de campo a partir de 1.000 m² (até 1.472 m²)',
+      'Fazenda histórica de Orlando Morais e Gloria Pires + Grupo Orla',
+      '14 min da UFG · 23 min do Aeroporto · Parcelas a partir de R$ 547,82*',
+    ],
+    summary: [
+      'Antiga fazenda da família de Orlando Morais e refúgio onde ele e Gloria Pires construíram décadas de memórias no coração de Goiás, a Fazenda Terra Vermelha abre suas porteiras para novos vizinhos em uma realização do Grupo Orla (Orla 2 SPE Ltda), com arquitetura do Clube de Campo assinada por Luiz Fernando Teixeira.',
+      'Com acesso pavimentado direto pela GO-462 — a apenas 3 minutos de Santo Antônio de Goiás, 11 minutos de Nova Veneza, 14 minutos da UFG Campus Samambaia, 23 minutos do Aeroporto Internacional de Goiânia e 30 minutos do Shopping Flamboyant — entrega o equilíbrio raro entre casa de campo no Cerrado e rotina urbana prática.',
+      'São 489 lotes generosos a partir de 1.000 m² (1.049 m² a 1.472 m² na tabela), cercados por muro/gradil, ruas pavimentadas, lagos ornamentais, Rua Verde com pomar frutífero (jabuticaba, limão e laranja), horta coletiva e Clube de Campo completo com piscina, sauna, lounge social, academia, mercado, quadra de tênis, beach tennis, campo de futebol, brinquedoteca e pet place — com parcelas a partir de R$ 547,82*.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 547,82*',
+    priceDetail:
+      'Terrenos de 1.049 a 1.472 m² (a partir de R$ 240/m²) · Planos até 300x ou 24x sem correção',
+    priceLegal:
+      '*Ref. Tabela V01 Fazenda Terra Vermelha (Qd. 01, Lote 6A, 1.049 m², R$ 240/m², valor R$ 252.139,91: entrada + 275 mensais de R$ 547,82 c/ 25 balões anuais, ou 300 mensais de R$ 772,56 sem balão, juros 6% a.a. + IPCA anual; opção de até 24 fixas sem correção). Consulte vigência e unidades.',
+    metrics: [
+      { label: 'ESPAÇO DE CAMPO', value: '1.000 m²+', sub: '489 lotes (1.049 a 1.472 m²)' },
+      { label: 'VALOR DO M²', value: 'R$ 240/m²*', sub: 'a partir · altíssimo custo-benefício' },
+      { label: 'ROTA RÁPIDA', value: '14 min', sub: 'UFG · 30 min Shopping Flamboyant' },
+      { label: 'CONDIÇÃO', value: 'R$ 547,82*', sub: 'parcelas a partir · Grupo Orla' },
+    ],
+    compare: {
+      perfil: 'Casa de campo autêntica em lotes de 1.000 m²+ a 14 min da UFG',
+      lotes: '489 lotes',
+      metragem: 'A partir de 1.000 m² (1.049 a 1.472 m²)',
+      diferencial: 'Legado Orlando Morais & Gloria Pires, Clube de Campo, lagos e Rua Verde',
+      condicao: 'Parcelas a partir de R$ 547,82*',
+    },
+    tags: ['Condomínio Fechado', 'Santo Antônio de Goiás', 'Chácara em Condomínio', 'Lotes 1000m²', 'Lago'],
+    goals: ['Moradia', 'Investimento'],
+    cover: '/empreendimentos/terra-vermelha/01-portaria.webp',
+    coverAlt:
+      'Portaria em tons terrosos e madeira da Fazenda Terra Vermelha em Santo Antônio de Goiás',
+    implantationImage: '/empreendimentos/terra-vermelha/08-implantacao.webp',
+    implantationNote:
+      'Masterplan oficial da Fazenda Terra Vermelha destacando os 489 lotes de 1.000 m²+, os lagos ornamentais, o corredor central de mata nativa e o Clube de Campo ao sul.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/terra-vermelha/01-portaria.webp',
+        title: 'Portaria fechada com identidade goiana contemporânea',
+        caption: 'Acesso direto pavimentado pela GO-462 com perímetro cercado por muro e gradil.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/02-clube-piscina.webp',
+        title: 'Clube de Campo assinado por Luiz Fernando Teixeira',
+        caption: 'Ampla piscina integrada ao verde do Cerrado, sauna e lounge social.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/03-deck-solarium.webp',
+        title: 'Deck de madeira e solarium à beira d’água',
+        caption: 'Refúgio diário para desacelerar a poucos minutos de Goiânia.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/04-quadras-lazer.webp',
+        title: 'Quadras de Beach Tennis, Tênis e Playground',
+        caption: 'Esporte e lazer completo para todas as gerações da família.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/05-campo-casarao.webp',
+        title: 'Campo de Futebol e arquitetura de fazenda',
+        caption: 'Preservação da memória afetiva goiana com infraestrutura moderna.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/06-academia.webp',
+        title: 'Academia panorâmica voltada para os jardins',
+        caption: 'Saúde e bem-estar somados a mercado interno, brinquedoteca e pet place.',
+      },
+      {
+        src: '/empreendimentos/terra-vermelha/07-drone-cerrado.webp',
+        title: 'Vista real de drone com Goiânia no horizonte',
+        caption: 'Apenas 14 minutos da UFG e 30 minutos do Shopping Flamboyant.',
+      },
+    ],
+    amenities: [
+      'Condomínio fechado cercado por muro e gradil com controle de acesso',
+      'Terrenos amplos a partir de 1.000 m² (1.049 m² a 1.472 m²)',
+      'Clube de Campo assinado pelo arquiteto Luiz Fernando Teixeira',
+      'Ampla Piscina com deck de madeira, Sauna e Lounge Social',
+      'Lago ornamental, trilhas e áreas verdes preservadas do Cerrado',
+      'Rua Verde com árvores frutíferas (jabuticaba, limão e laranja) + Horta Coletiva',
+      'Quadra de Tênis, Quadras de Beach Tennis e Campo de Futebol',
+      'Academia equipada, Mercado interno, Brinquedoteca, Playground e Pet Place',
+      'Infraestrutura completa: ruas pavimentadas, meio-fio, drenagem pluvial, água e energia',
+    ],
+    distances: [
+      { time: '3 min', place: 'Santo Antônio de Goiás' },
+      { time: '7 min', place: 'Residencial Paraíso Tropical' },
+      { time: '11 min', place: 'Nova Veneza (polo gastronômico italiano)' },
+      { time: '14 min', place: 'UFG — Campus Samambaia' },
+      { time: '23 min', place: 'Aeroporto Internacional de Goiânia' },
+      { time: '30 min', place: 'Shopping Flamboyant' },
+      { time: 'Acesso direto', place: 'Rodovia GO-462 pavimentada' },
+    ],
+    legal: {
+      incorporadoras:
+        'Grupo Orla — Orla 2 SPE Ltda (CNPJ 22.524.159/0001-48) · Coordenação Haut Imóveis (CJ 39.175).',
+      registro:
+        'Aprovado pela Prefeitura Municipal de Santo Antônio de Goiás conforme Decreto nº 025/2023 (14/02/2023) · Registrado sob a Matrícula R6-786 (04/09/2023) no CRI de Santo Antônio de Goiás – GO (Comarca de Goianira) · Licença Ambiental SEMAD.',
+      entrega: 'Consulte o cronograma físico das etapas e lotes disponíveis na Tabela V01.',
+      address: 'Rodovia GO-462, Fazenda Terra Vermelha, Santo Antônio de Goiás – GO',
+      disclaimer:
+        'Perspectivas ilustrativas. O Clube da Fazenda e a infraestrutura serão entregues conforme Memorial Descritivo contratual.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Me encantei pela Fazenda Terra Vermelha (lotes de 1.000 m²+ com parcelas a partir de R$ 547,82*) e quero receber o Book e a tabela atualizada.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book completo de 41 páginas e a tabela de unidades de 1.000 m²+ da Fazenda Terra Vermelha?',
+    seoTitle:
+      'Fazenda Terra Vermelha Santo Antônio de Goiás | Lotes 1.000 m²+ a 14 min da UFG',
+    seoDescription:
+      'Condomínio fechado Fazenda Terra Vermelha (Grupo Orla, fazenda de Orlando Morais e Gloria Pires) na GO-462 em Santo Antônio de Goiás: 489 lotes a partir de 1.000 m², Clube de Campo e parcelas a partir de R$ 547,82*.',
+    faqs: [
+      [
+        'Qual é a história da Fazenda Terra Vermelha com Orlando Morais e Gloria Pires?',
+        'O empreendimento nasce na propriedade histórica da família de Orlando Morais e Gloria Pires em Santo Antônio de Goiás, desenvolvida em parceria com o Grupo Orla para preservar a essência do Cerrado em lotes de campo a partir de 1.000 m².',
+      ],
+      [
+        'A Fazenda Terra Vermelha tem registro em cartório e licença ambiental?',
+        'Sim! Possui aprovação pelo Decreto Municipal nº 025/2023 de Santo Antônio de Goiás, registro de incorporação sob a matrícula R6-786 no CRI de Santo Antônio de Goiás e Licença de Instalação emitida pela SEMAD-GO.',
+      ],
+      [
+        'Quanto custa um lote de 1.000 m² na Fazenda Terra Vermelha?',
+        'Na tabela referencial há lotes de 1.049 m² a partir de R$ 240/m², com parcelas mensais iniciais a partir de R$ 547,82* no plano com balões anuais (ou R$ 772,56* sem balão em 300x), além de plano em até 24 parcelas fixas sem correção.',
+      ],
+    ],
+  },
+
+  {
+    id: 'gran-reserva-italia',
+    slug: 'gran-reserva-italia-santo-antonio-de-goias',
+    addedAt: '2026-12-02T10:00:00Z',
+    featuredInPopup: false,
+    emailLoopGif: '/empreendimentos/gran-reserva-italia/01-portaria.webp',
+    popupVideo: '/email/popup-loop.mp4',
+    popupHook:
+      'Rizzo Urbanismo na GO-462 (3 min de Santo Antônio de Goiás e 18 min da UFG): terrenos amplos de 900 a 1.300 m² com parcelas a partir de R$ 523,37*.',
+    name: 'Condomínio Gran Reserva Itália',
+    shortName: 'Gran Reserva Itália',
+    badge: '★ NOVO · RIZZO URBANISMO · LOTES 900 A 1.300 M²',
+    modality: 'Condomínio Fechado',
+    usage: 'Condomínio de Lazer · Lotes Amplos',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'Registro RI · R-6 Matrícula nº 78',
+    city: 'Santo Antônio de Goiás',
+    region: 'Santo Antônio de Goiás · GO-462',
+    regionFilter: 'Santo Antônio de Goiás · GO-462',
+    locationLine:
+      'Rodovia GO-462, a 3 min de Santo Antônio de Goiás, 12 min de Nova Veneza e 18 min do Campus II da UFG',
+    developers: 'Rizzo Urbanismo (+80 empreendimentos)',
+    tagline:
+      'Mais espaço para o que realmente importa: apenas 158 lotes amplos de 900 a 1.300 m² com lazer integrado à mata na GO-462.',
+    shortDescription:
+      'Condomínio fechado de lazer planejado da Rizzo Urbanismo na GO-462 (Santo Antônio de Goiás), com terrenos de 812 / 900 m² a 1.334 m², Córrego Barroso preservado e parcelas a partir de R$ 523,37*.',
+    quickBullets: [
+      'Exclusivo: apenas 158 lotes amplos (900 m² a 1.300 m²+)',
+      'Realização Rizzo Urbanismo às margens da GO-462',
+      '3 min de Sto. Antônio · 18 min UFG · Parcelas a partir de R$ 523,37*',
+    ],
+    summary: [
+      'Desenvolvido pela tradicional Rizzo Urbanismo (+80 empreendimentos entregues), o Gran Reserva Itália foi concebido para famílias que sonham com quintal amplo para piscina, pomar, casa na árvore, espaço gourmet e fogão a lenha, sem abrir mão da segurança de portaria e da proximidade de Goiânia.',
+      'Localizado diretamente às margens da GO-462 (prevista para duplicação) — a 3 minutos de Santo Antônio de Goiás, 12 minutos da gastronomia italiana de Nova Veneza, 18 minutos do Campus II da UFG e 25 minutos do Shopping Passeio das Águas — conta com baixa densidade (apenas 158 unidades em 6 quadras) e terrenos que vão de 812 m² / 900 m² até 1.334 m².',
+      'Na borda oeste, preserva a mata ciliar exuberante do Córrego Barroso, integrando área de lazer com quadra poliesportiva, quadras de areia para beach tennis e futevôlei, playground colorido em piso emborrachado, estação de ginástica ao ar livre e praça de convivência com pergolados.',
+    ],
+    priceHighlight: 'Parcelas a partir de R$ 523,37*',
+    priceDetail:
+      'Terrenos de 812 / 900 m² a 1.334 m² (m² médio R$ 240,99) · Tabela Out/2026',
+    priceLegal:
+      '*Ref. Tabela 01 Gran Reserva Itália 01/10/2026 — Rizzo Urbanismo (Qd. 05, Lote 17A, 812,98 m², valor R$ 201.619,04: sinal 11% + 240 mensais Gradiente de R$ 523,37 c/ 40 balões semestrais, ou R$ 747,67 sem balão; lotes de 900 m²+ a partir de R$ 532,63* c/ balão). Sujeito à disponibilidade.',
+    metrics: [
+      { label: 'BAIXA DENSIDADE', value: '158 lotes', sub: 'exclusividade em 6 quadras' },
+      { label: 'METRAGEM AMPLA', value: '900–1.300 m²', sub: 'unidades de 812 a 1.334 m²' },
+      { label: 'LOCALIZAÇÃO', value: '18 min UFG', sub: '3 min Sto. Antônio · 12 min N. Veneza' },
+      { label: 'CONDIÇÃO', value: 'R$ 523,37*', sub: 'parcelas a partir · Rizzo Urbanismo' },
+    ],
+    compare: {
+      perfil: 'Terrenos de 900 a 1.300 m² com menor ticket total e assinatura Rizzo Urbanismo',
+      lotes: 'Apenas 158 lotes',
+      metragem: '812 / 900 a 1.334 m²',
+      diferencial: 'Quintais gigantes na GO-462, mata do Córrego Barroso e 12 min de Nova Veneza',
+      condicao: 'Parcelas a partir de R$ 523,37*',
+    },
+    tags: ['Condomínio Fechado', 'Santo Antônio de Goiás', 'Lotes Grandes', 'Parcela Acessível', 'Investimento'],
+    goals: ['Moradia', 'Investimento'],
+    cover: '/empreendimentos/gran-reserva-italia/01-portaria.webp',
+    coverAlt:
+      'Pórtico de entrada do Condomínio Gran Reserva Itália na rodovia GO-462 em Santo Antônio de Goiás',
+    implantationImage: '/empreendimentos/gran-reserva-italia/09-implantacao.webp',
+    implantationNote:
+      'Implantação oficial das 6 quadras (158 lotes de 812 a 1.334 m²) entre a rodovia GO-462 ao leste e a mata nativa preservada do Córrego Barroso ao oeste.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/gran-reserva-italia/01-portaria.webp',
+        title: 'Portaria com controle de acesso na GO-462',
+        caption: 'Chegada direta pelo asfalto a apenas 3 minutos de Santo Antônio de Goiás.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/02-aerea-lazer-total.webp',
+        title: 'Complexo de lazer integrado à mata do Córrego Barroso',
+        caption: 'Quadra poliesportiva, areia, playground, academia ao ar livre e quiosques.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/03-aerea-lazer.webp',
+        title: 'Praça de convivência com pergolados floridos',
+        caption: 'Espaço arborizado para encontros de fim de semana em família.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/05-quadra-areia.webp',
+        title: 'Quadras de Areia iluminadas',
+        caption: 'Beach tennis, futevôlei e vôlei cercados pelo verde.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/06-estacao-ginastica.webp',
+        title: 'Estação de Ginástica ao ar livre',
+        caption: 'Equipamentos ergonômicos com estacionamento de apoio no lazer.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/07-playground.webp',
+        title: 'Playground infantil em piso emborrachado',
+        caption: 'Segurança e diversão ao ar livre para as crianças.',
+      },
+      {
+        src: '/empreendimentos/gran-reserva-italia/08-fotomontagem.webp',
+        title: 'Fotomontagem aérea real da gleba na GO-462',
+        caption: 'Apenas 158 terrenos amplos a 18 min da UFG e 25 min do Passeio das Águas.',
+      },
+    ],
+    amenities: [
+      'Portaria com controle de acesso direto às margens da GO-462',
+      'Apenas 158 lotes amplos (de 812 m² / 900 m² até 1.334 m²)',
+      'Mata nativa preservada às margens do Córrego Barroso',
+      'Quadra Poliesportiva iluminada',
+      'Quadras de Areia para beach tennis e futevôlei',
+      'Praça de convivência com pergolados e mesas ao ar livre',
+      'Playground infantil completo sobre piso emborrachado',
+      'Estação de Ginástica ao ar livre e estacionamento no lazer',
+    ],
+    distances: [
+      { time: 'Ao lado', place: 'Rodovia GO-462 (eixo de futura duplicação)' },
+      { time: '3 min', place: 'Santo Antônio de Goiás' },
+      { time: '12 min', place: 'Nova Veneza' },
+      { time: '18 min', place: 'Campus II da UFG (Samambaia)' },
+      { time: '25 min', place: 'Shopping Passeio das Águas e Havan' },
+    ],
+    legal: {
+      incorporadoras:
+        'Rizzo Urbanismo — Leonardo Rizzo Participações Imobiliárias Ltda (+80 cases no portfólio).',
+      registro:
+        'Registro de Incorporação (RI) sob o R-6 da Matrícula nº 78 no Cartório de Registro de Imóveis competente da comarca.',
+      entrega: 'Consulte o cronograma físico e as unidades livres da Tabela 01 Outubro/2026.',
+      address: 'Rodovia GO-462, Santo Antônio de Goiás – GO',
+      disclaimer:
+        'Imagens meramente ilustrativas. Áreas comuns entregues conforme Memorial Descritivo e contrato.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Condomínio Gran Reserva Itália (lotes de 900 a 1.300 m² na GO-462, parcelas a partir de R$ 523,37*) e quero receber a tabela da Rizzo Urbanismo.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital e a Tabela Outubro/2026 dos 158 lotes do Gran Reserva Itália?',
+    seoTitle:
+      'Gran Reserva Itália Santo Antônio de Goiás | Lotes 900 a 1.300 m² Rizzo Urbanismo',
+    seoDescription:
+      'Condomínio fechado Gran Reserva Itália (Rizzo Urbanismo) na GO-462, a 3 min de Santo Antônio de Goiás e 18 min da UFG: lotes amplos de 900 a 1.300 m² com parcelas a partir de R$ 523,37*.',
+    faqs: [
+      [
+        'Qual é o diferencial de tamanho dos lotes no Gran Reserva Itália?',
+        'Diferente dos loteamentos convencionais de 250 m², o Gran Reserva Itália oferece apenas 158 lotes amplos entre 812 m² / 900 m² e 1.334 m², ideais para construir casa espaçosa com lazer privativo, pomar e jardim.',
+      ],
+      [
+        'Quanto tempo leva do Gran Reserva Itália até Goiânia e Nova Veneza?',
+        'Pelo acesso asfaltado da GO-462 são apenas 3 minutos até Santo Antônio de Goiás, 12 minutos até Nova Veneza, 18 minutos até o Campus II da UFG e cerca de 25 minutos até o Shopping Passeio das Águas.',
+      ],
+      [
+        'Qual é a incorporadora e o registro do Gran Reserva Itália?',
+        'É uma realização da Rizzo Urbanismo (+80 empreendimentos), com Registro de Incorporação sob o R-6 da matrícula nº 78 e parcelas referenciais a partir de R$ 523,37* na Tabela Outubro/2026.',
+      ],
+    ],
+  },
+
+  {
     id: 'parque-universitario',
     slug: 'parque-universitario-goiania',
     addedAt: '2026-11-21T10:00:00Z',
@@ -168,26 +1519,34 @@ export const EMPREENDIMENTOS = [
       'Lançamento em Goiânia ao lado da UFG: lotes residenciais e comerciais a partir de 270 m² com +48 mil m² de natureza e lazer a partir de R$ 990/m².',
     name: 'Residencial Parque Universitário',
     shortName: 'Parque Universitário',
-    badge: 'LANÇAMENTO · GOIÂNIA',
+    badge: 'LANÇAMENTO · GOIÂNIA CAPITAL · COLADO À UFG',
     modality: 'Loteamento Aberto',
     usage: 'Residencial e Comercial',
+    hasCommercial: true,
+    hasHouseOption: false,
+    cartorioTag: '2º CRI Goiânia · Matrícula R-12 70.380',
     city: 'Goiânia',
-    region: 'Região Norte · Ao lado da UFG',
+    region: 'Goiânia · Ao lado da UFG',
     regionFilter: 'Goiânia · Região Norte (UFG)',
     locationLine: 'Região Norte de Goiânia · Vizinho à UFG Campus Samambaia',
     developers: 'Landcorp Participações e Ética Urbanismo',
     tagline: 'Ao lado da UFG, em uma das regiões mais valorizadas de Goiânia.',
     shortDescription:
-      'Loteamento planejado na capital com 528 lotes residenciais e comerciais a partir de 270 m² e mais de 48 mil m² de natureza e lazer.',
+      'Loteamento planejado na capital com 528 lotes residenciais e comerciais a partir de 270 m², registro no 2º CRI de Goiânia e mais de 48 mil m² de natureza e lazer.',
+    quickBullets: [
+      '480 lotes residenciais + 48 comerciais (270 m²+)',
+      'Colado ao Campus Samambaia da UFG em Goiânia',
+      'Decreto 108/2026 · 9 min Passeio das Águas',
+    ],
     summary: [
       'O Residencial Parque Universitário está localizado na região Norte de Goiânia, literalmente vizinho à Universidade Federal de Goiás (UFG — Campus Samambaia), com acesso facilitado pela Av. Esperança, Alameda Flamboyant e Perimetral Norte.',
-      'Desenvolvido pela Landcorp Participações e pela Ética Urbanismo, o empreendimento reúne 528 lotes (480 residenciais e 48 comerciais) em uma área de 153,8 mil m², preservando mais de 48 mil m² de área verde e lazer ao ar livre.',
-      'Por estar inserido em uma região já adensada, cosmopolita e impulsionada pela comunidade acadêmica da UFG, reúne alto potencial de valorização e liquidez tanto para moradia quanto para renda e comércio local.',
+      'Desenvolvido pela Landcorp Participações e pela Ética Urbanismo (Norte Empreendimentos Imobiliários Ltda), o empreendimento reúne 528 lotes (480 residenciais e 48 comerciais) em uma área de 153,8 mil m², preservando mais de 48 mil m² de área verde e lazer ao ar livre.',
+      'Aprovado pelo Decreto Municipal nº 108/2026 da Prefeitura de Goiânia e registrado sob o R-12 da matrícula nº 70.380 no 2º CRI de Goiânia, reúne altíssimo potencial de valorização e liquidez tanto para moradia quanto para renda estudantil e comércio local.',
     ],
     priceHighlight: 'A partir de R$ 990/m²',
-    priceDetail: 'Lotes a partir de 270 m² · Condições especiais à vista e parcelamento direto',
+    priceDetail: 'Lotes a partir de 270 m² · Parcelamento direto em até 240x + balões anuais',
     priceLegal:
-      'Valores e disponibilidade sujeitos à tabela vigente da incorporadora no momento da consulta.',
+      'Ref. Tabela Price 0,6% a.m. (Nov/2026). Valores e disponibilidade sujeitos à tabela vigente da incorporadora no momento da consulta.',
     metrics: [
       { label: 'TOTAL DE LOTES', value: '528', sub: '480 res. + 48 com.' },
       { label: 'METRAGEM', value: '270 m²+', sub: 'residenciais e comerciais' },
@@ -195,14 +1554,14 @@ export const EMPREENDIMENTOS = [
       { label: 'CONDIÇÃO', value: 'R$ 990/m²', sub: 'a partir · consulte tabela' },
     ],
     compare: {
-      perfil: 'Capital, UFG e alta liquidez (morar ou investir)',
+      perfil: 'Capital, UFG e alta liquidez sem taxa de condomínio (morar ou investir)',
       lotes: '528 (480 res. + 48 com.)',
       metragem: 'A partir de 270 m²',
-      diferencial: 'Ao lado da UFG + 48 mil m² de verde',
+      diferencial: 'Ao lado da UFG + 48 lotes comerciais + 48 mil m² verde',
       condicao: 'A partir de R$ 990/m²',
     },
     tags: ['Investimento', 'Moradia', 'Lote Comercial', 'Goiânia Capital'],
-    goals: ['Investimento', 'Moradia'],
+    goals: ['Investimento', 'Moradia', 'Lote Comercial'],
     cover: '/empreendimentos/parque-universitario/01-aerea-ufg.webp',
     coverAlt:
       'Vista aérea panorâmica do Residencial Parque Universitário em Goiânia, ao lado do Campus Samambaia da UFG',
@@ -275,8 +1634,10 @@ export const EMPREENDIMENTOS = [
       { time: '15 min', place: 'BR-153 e Araguaia Shopping' },
     ],
     legal: {
-      incorporadoras: 'Landcorp Participações e Ética Urbanismo (Grupo Ética — 34 anos de mercado)',
-      registro: 'Documentação urbanística e comercial disponível na consulta com o corretor.',
+      incorporadoras:
+        'Landcorp Participações e Ética Urbanismo (Grupo Ética — 34 anos) · Vendedora: Norte Empreendimentos Imobiliários Ltda (CNPJ 39.830.975/0001-82).',
+      registro:
+        'Aprovado pela Prefeitura de Goiânia conforme Decreto nº 108 de 06/07/2026 · Registrado sob R-08 e R-12 da Matrícula nº 70.380 no Cartório de Registro de Imóveis da 2ª Circunscrição de Goiânia – GO.',
       entrega: 'Consulte o cronograma atualizado de obras e espelho de unidades disponíveis.',
       address: 'Região Norte · Av. Esperança / Alameda Flamboyant, Goiânia – GO',
       disclaimer:
@@ -288,11 +1649,11 @@ export const EMPREENDIMENTOS = [
       'Olá, Thony! Pode me enviar a apresentação completa e o mapa de lotes disponíveis do Residencial Parque Universitário?',
     seoTitle: 'Residencial Parque Universitário Goiânia | Lotes ao lado da UFG',
     seoDescription:
-      'Terrenos residenciais e comerciais a partir de 270 m² ao lado da UFG Campus Samambaia em Goiânia. 528 lotes, +48 mil m² de natureza e lazer a partir de R$ 990/m².',
+      'Terrenos residenciais e comerciais a partir de 270 m² ao lado da UFG Campus Samambaia em Goiânia (Decreto 108/2026, 2º CRI Goiânia 70.380). 528 lotes e +48 mil m² de verde a partir de R$ 990/m².',
     faqs: [
       [
-        'Onde fica exatamente o Residencial Parque Universitário?',
-        'Na Região Norte de Goiânia, vizinho ao Campus Samambaia da UFG, com acesso pela Av. Esperança e Alameda Flamboyant, a cerca de 6 minutos da Perimetral Norte e 9 minutos do Passeio das Águas Shopping.',
+        'Onde fica exatamente o Residencial Parque Universitário e qual é o registro?',
+        'Fica na Região Norte de Goiânia, vizinho ao Campus Samambaia da UFG, aprovado pelo Decreto Municipal nº 108/2026 e registrado sob o R-12 da matrícula nº 70.380 no 2º CRI de Goiânia.',
       ],
       [
         'O Parque Universitário tem lotes comerciais além de residenciais?',
@@ -300,7 +1661,7 @@ export const EMPREENDIMENTOS = [
       ],
       [
         'Qual é o valor de referência e como consultar os lotes disponíveis?',
-        'Os terrenos partem de R$ 990 o metro quadrado (conforme tabela e unidade). Fale direto com Thony no WhatsApp para receber o espelho atualizado de unidades e simular pagamento à vista ou parcelado.',
+        'Os terrenos partem de R$ 990 o metro quadrado (conforme tabela e unidade), com planos diretos de entrada facilitada e até 240 parcelas mensais + balões anuais.',
       ],
     ],
   },
@@ -319,6 +1680,9 @@ export const EMPREENDIMENTOS = [
     badge: 'CONDOMÍNIO CLUBE · TOUR 360°',
     modality: 'Condomínio Fechado',
     usage: 'Residencial · Acesso Controlado',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Goianira · Matrícula R-4 50.510',
     city: 'Goianira',
     region: 'Goianira · Eixo GO-070',
     regionFilter: 'Goianira · Eixo GO-070',
@@ -327,6 +1691,11 @@ export const EMPREENDIMENTOS = [
     tagline: 'Mais de 30 itens de lazer, 115 mil m² de área verde e portaria inteligente.',
     shortDescription:
       'Condomínio fechado completo em Goianira com 578 lotes (230 a 482 m²), parque aquático com borda infinita, Arena Gamer, carregador elétrico e Tour 360°.',
+    quickBullets: [
+      '+30 itens de lazer + piscina borda infinita',
+      '+115 mil m² de área verde e 5 pomares',
+      'Tour Virtual 360° · 15 min do Portal Shopping',
+    ],
     summary: [
       'O Condomínio Horizontal Terraví Ipês, realização da Terrano Urbanismo, traz para o eixo de valorização da GO-070 em Goianira o padrão de condomínio clube completo: são mais de 30 itens de lazer centralizados e mais de 115 mil m² de área verde — o equivalente a 16 campos de futebol.',
       'Projetado com portaria inteligente 24 horas, piscina com borda infinita, parque aquático infantil, academia equipada, Arena Gamer, espaço para minimercado, carregador para carro elétrico, 5 pomares e trilha ecológica, une segurança, natureza e conveniência no dia a dia.',
@@ -335,7 +1704,7 @@ export const EMPREENDIMENTOS = [
     priceHighlight: 'Parcelas a partir de R$ 697,76*',
     priceDetail: 'Lotes 230 a 482 m² · Tabela Black Nov/26 (Gradiente, Price ou 36x fixas)',
     priceLegal:
-      '*Ref. Tabela Black Terraví Gradiente (validade 01/11 a 01/12/2026), plano balão 0,59% + IPCA. Consulte unidade e vigência no WhatsApp.',
+      '*Ref. Tabela Black Terraví Gradiente, plano balão 0,59% + IPCA. Consulte unidade e vigência atualizada no WhatsApp.',
     metrics: [
       { label: 'TOTAL DE LOTES', value: '578', sub: 'em 24 quadras (2 etapas)' },
       { label: 'METRAGEM (1ª ETAPA)', value: '230–482 m²', sub: 'entrega prevista jul/2029' },
@@ -343,7 +1712,7 @@ export const EMPREENDIMENTOS = [
       { label: 'CLUBE PRIVATIVO', value: '+30 itens', sub: 'com Tour Virtual 360°' },
     ],
     compare: {
-      perfil: 'Condomínio clube completo para família e lazer resort',
+      perfil: 'Condomínio clube completo para família e lazer resort em Goianira',
       lotes: '578 lotes (2 etapas)',
       metragem: '230 a 482 m²',
       diferencial: '+30 itens de lazer, 115 mil m² verde e Tour 360°',
@@ -431,14 +1800,16 @@ export const EMPREENDIMENTOS = [
     ],
     legal: {
       incorporadoras: 'Terrano Urbanismo · SPE Goianira Empreendimentos Imobiliários Ltda',
-      registro: 'Decreto Municipal nº 170/2025 (Goianira-GO) · Registro R-4 da matrícula nº 50.510 no CRI de Goianira.',
+      registro:
+        'Decreto Municipal nº 170/2025 (Goianira-GO) · Registro R-4 da matrícula nº 50.510 no CRI de Goianira.',
       entrega: 'Previsão de entrega da 1ª etapa: Julho/2029.',
-      address: 'Continuação da Rua PL 26 (Loteamento Residencial Planalto), Goianira – GO · CEP 75.373-899',
+      address:
+        'Continuação da Rua PL 26 (Loteamento Residencial Planalto), Goianira – GO · CEP 75.373-899',
       disclaimer:
         'Imagens e perspectivas ilustrativas. Áreas comuns entregues conforme Memorial Descritivo e Enxoval das Áreas de Lazer. Tabela sujeita à vigência e disponibilidade.',
     },
     whatsappMessage:
-      'Olá, Thony! Vi o Condomínio Terraví Ipês (Goianira) no site e quero receber a Tabela Black atualizada e o Book Digital.',
+      'Olá, Thony! Vi o Condomínio Terraví Ipês (Goianira) no site e quero receber a Tabela atualizada e o Book Digital.',
     bookWhatsappMessage:
       'Olá, Thony! Pode me enviar o Book Digital (53 páginas) e a tabela de lotes disponíveis do Condomínio Terraví Ipês?',
     seoTitle: 'Condomínio Horizontal Terraví Ipês Goianira | Lotes com +30 Itens de Lazer',
@@ -473,7 +1844,10 @@ export const EMPREENDIMENTOS = [
     shortName: 'Flora Nogueira',
     badge: 'OBRAS ENTREGUES · LOTEAMENTO ABERTO',
     modality: 'Loteamento Aberto',
-    usage: 'Residencial · Obras Avançadas',
+    usage: 'Residencial · Sem Taxa de Condomínio',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Goianira · Matrícula R-4 50.000',
     city: 'Goianira',
     region: 'Goianira · 900 m da GO-070',
     regionFilter: 'Goianira · Eixo GO-070',
@@ -482,6 +1856,11 @@ export const EMPREENDIMENTOS = [
     tagline: 'Um lugar para ver a vida florescer — com asfalto, meio-fio e galeria já entregues.',
     shortDescription:
       'Loteamento aberto em Goianira com 468 lotes de 231 a 502 m² (11 m de frente), obras avançadas, 14 mil m² de área verde e parcelas a partir de R$ 481,76*.',
+    quickBullets: [
+      'Asfalto, meio-fio e galeria pluvial já entregues',
+      'Sem taxa de condomínio · 11 m de frente (231–502 m²)',
+      'Parcelas a partir de R$ 481,76* · 900 m da GO-070',
+    ],
     summary: [
       'O Residencial Flora Nogueira é um lançamento da MAC Empreendimentos com gestão comercial da +VGV Brasil, localizado a 900 metros da GO-070 em Goianira, ao lado do Residencial Triunfo e cercado por bairros consolidados como Limoeiro, Vila Isabel e Florença, além dos condomínios Pinheiros e Rosa de Leiria.',
       'São 468 terrenos (Etapas 1 e 2) a partir de 231 m² com 11 metros de frente (até 502 m²), já com asfalto, meio-fio e galeria pluvial entregues — além de energia elétrica, iluminação pública, água potável e câmeras de segurança no parque.',
@@ -498,7 +1877,7 @@ export const EMPREENDIMENTOS = [
       { label: 'ÁREA VERDE', value: '+14 mil m²', sub: 'parque linear e praça equipada' },
     ],
     compare: {
-      perfil: 'Parcela mais acessível + infraestrutura já adiantada',
+      perfil: 'Parcela mais acessível sem condomínio + infraestrutura já adiantada',
       lotes: '468 lotes (Etapas 1 e 2)',
       metragem: '231 a 502 m² (11 m frente)',
       diferencial: 'Asfalto/meio-fio/galeria entregues + 14 mil m² verde',
@@ -562,7 +1941,8 @@ export const EMPREENDIMENTOS = [
     ],
     legal: {
       incorporadoras: 'MAC Empreendimentos · Gestão comercial +VGV Brasil',
-      registro: 'Decretos Municipais nº 118/2025 e 147/2025 (Goianira-GO) · Registro R-4 da matrícula nº 50.000 no CRI de Goianira.',
+      registro:
+        'Decretos Municipais nº 118/2025 e 147/2025 (Goianira-GO) · Registro R-4 da matrícula nº 50.000 no CRI de Goianira.',
       entrega: 'Obras avançadas — asfalto, meio-fio e galeria pluvial já executados.',
       address: 'Região do Limoeiro / ao lado do Residencial Triunfo, a 900 m da GO-070, Goianira – GO',
       disclaimer:
@@ -600,7 +1980,7 @@ export function waLink(message, number = WHATSAPP_DEFAULT) {
 /**
  * REGRA AUTOMÁTICA DO POP-UP:
  * Retorna sempre o imóvel mais recente adicionado ao catálogo (ou marcado com `featuredInPopup: true`).
- * Quando um novo imóvel é adicionado ao final de EMPREENDIMENTOS ou com `addedAt` mais novo,
+ * Quando um novo imóvel é adicionado a EMPREENDIMENTOS com `addedAt` mais novo,
  * ele assume automaticamente o destaque do Pop-up sem precisar alterar componentes visuais.
  */
 export function getPopupFeaturedEmpreendimento(list = EMPREENDIMENTOS) {

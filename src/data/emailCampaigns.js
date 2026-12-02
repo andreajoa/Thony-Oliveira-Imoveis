@@ -21,22 +21,26 @@ export const EMAIL_SEQUENCE = [
   {
     step: 1,
     dayOffset: 0,
-    devId: 'condominio-pinheiros',
-    kicker: 'EM DESTAQUE · PARCELAS A PARTIR DE R$ 654,19*',
-    subject: 'Em destaque: Condomínio Pinheiros com parcelas a partir de R$ 654,19* (+ 3 oportunidades em Goiânia e Goianira)',
-    preheader: 'Apenas 109 lotes com lago de pesca a 800 m da GO-070 e parcelas a partir de R$ 654,19*.',
-    hookTitle: 'Condomínio fechado com lago de pesca e parcelas a partir de R$ 654,19*.',
+    devId: 'portal-do-sol-noronha',
+    kicker: 'NOVO NO PORTFÓLIO · SENADOR CANEDO · 15 MIN DO FLAMBOYANT',
+    subject:
+      'Portfólio atualizado: 12 condomínios e loteamentos registrados na Grande Goiânia (destaque Portal do Sol Noronha)',
+    preheader:
+      'Compare opções em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020.',
+    hookTitle:
+      'Condomínio resort a 8 minutos do Alpha Mall e 15 minutos do Flamboyant, além de mais 11 oportunidades registradas.',
     hookLead:
-      'Separamos para você o grande destaque atual do nosso portfólio — o Condomínio Horizontal Pinheiros — além das outras 3 oportunidades registradas em cartório em Goiânia e Goianira.',
+      'Ampliamos a curadoria oficial da Thony Oliveira Imóveis para 12 empreendimentos registrados em cartório em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás.',
     bullets: [
-      '★ Destaque atual: Condomínio Horizontal Pinheiros (Goianira · 800 m da GO-070) — apenas 109 lotes (287 a 486 m²), lago de pesca de +5 mil m² e parcelas a partir de R$ 654,19*.',
-      'Residencial Parque Universitário (Goiânia · ao lado da UFG) — lotes residenciais e comerciais a partir de 270 m² e R$ 990/m².',
-      'Condomínio Horizontal Terraví Ipês (Goianira · GO-070) — +30 itens de lazer, 115 mil m² de verde, Tour 360° e parcelas a partir de R$ 697,76*.',
-      'Residencial Flora Nogueira (Goianira · 900 m da GO-070) — asfalto e drenagem já entregues, sem condomínio e parcelas a partir de R$ 481,76*.',
+      '★ Senador Canedo & Eixo GO-020: Portal do Sol Noronha (a partir de R$ 809,30*), La Vie D’Or (arq. Luis Capote + Tour 360°) e Gran Lago (+40 itens + Tour 360°, a partir de R$ 499,02*).',
+      '★ Goiânia Capital: Villagio Siena (piscina coberta aquecida, a partir de R$ 823,68*), Villagio Vêneto (ao lado do Passeio das Águas, a partir de R$ 1.061,77*) e Parque Universitário (UFG, R$ 990/m²).',
+      '★ Santo Antônio de Goiás (GO-462): Aldeia Santo Antônio (600–1.770 m², R$ 523,43*), Fazenda Terra Vermelha (1.000 m²+, R$ 547,82*) e Gran Reserva Itália (900–1.300 m², R$ 523,37*).',
+      '★ Goianira (GO-070): Condomínio Pinheiros (109 lotes c/ lago, R$ 654,19*), Terraví Ipês (Tour 360°, R$ 697,76*) e Flora Nogueira (asfalto entregue, R$ 481,76*).',
     ],
-    ctaLabel: 'VER O CONDOMÍNIO PINHEIROS E RECEBER TABELA NO WHATSAPP',
-    secondaryImg: '/empreendimentos/condominio-pinheiros/02-lago-pista.webp',
-    secondaryCaption: 'Lago natural de mais de 5 mil m², deck e pista de caminhada no Condomínio Horizontal Pinheiros.',
+    ctaLabel: 'VER O PORTAL DO SOL NORONHA E RECEBER TABELA NO WHATSAPP',
+    secondaryImg: '/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp',
+    secondaryCaption:
+      'Piscina adulto tipo praia com gazebos no Portal do Sol Noronha Condomínio Resort, em Senador Canedo.',
   },
   {
     step: 2,
@@ -538,7 +542,7 @@ export function renderEmailHtml({
                       <span style="display:inline-block;background-color:#214a3e;border:1px solid #b58a5f;color:#e3bc88;font-family:Georgia,serif;font-size:18px;padding:6px 10px;margin-right:10px;vertical-align:middle;">T·O</span>
                       <span style="vertical-align:middle;display:inline-block;">
                         <strong style="display:block;font-family:'Manrope',Arial,sans-serif;font-size:14px;letter-spacing:0.08em;color:#ffffff;">THONY OLIVEIRA</strong>
-                        <span style="display:block;font-family:'DM Sans',Arial,sans-serif;font-size:9.5px;letter-spacing:0.18em;color:#c9d3cb;">IMÓVEIS · GOIÂNIA &amp; GOIANIRA · GO</span>
+                        <span style="display:block;font-family:'DM Sans',Arial,sans-serif;font-size:9.5px;letter-spacing:0.18em;color:#c9d3cb;">IMÓVEIS · GOIÂNIA &amp; REGIÃO METROPOLITANA</span>
                       </span>
                     </a>
                   </td>
@@ -676,10 +680,10 @@ export function renderEmailHtml({
           <tr>
             <td class="pad-main" style="padding:26px 32px;background-color:#f0eee4;border-top:1px solid #dfe2d7;border-bottom:1px solid #dfe2d7;">
               <div style="font-family:'Manrope',Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:0.16em;color:#9f734b;text-transform:uppercase;margin-bottom:6px;">
-                PORTFÓLIO OFICIAL · GOIÂNIA &amp; GOIANIRA
+                PORTFÓLIO OFICIAL · GOIÂNIA &amp; REGIÃO METROPOLITANA
               </div>
               <div style="font-family:Georgia,serif;font-size:20px;font-weight:600;color:#17382e;margin-bottom:14px;">
-                Compare os 4 empreendimentos disponíveis agora
+                Compare os ${EMPREENDIMENTOS.length} empreendimentos disponíveis agora
               </div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border:1px solid #dfe2d7;">
                 ${otherDevsHtml}
@@ -690,7 +694,7 @@ export function renderEmailHtml({
           <!-- COMPLETE LEGAL FOOTER -->
           <tr>
             <td class="pad-main" style="padding:28px 32px;background-color:#17382e;color:#cbd5cd;font-family:'DM Sans',Arial,sans-serif;font-size:11.5px;line-height:1.7;">
-              <strong style="color:#ffffff;font-family:'Manrope',Arial,sans-serif;font-size:13px;letter-spacing:0.06em;">THONY OLIVEIRA IMÓVEIS · GOIÂNIA &amp; GOIANIRA, GOIÁS</strong><br>
+              <strong style="color:#ffffff;font-family:'Manrope',Arial,sans-serif;font-size:13px;letter-spacing:0.06em;">THONY OLIVEIRA IMÓVEIS · GOIÂNIA &amp; REGIÃO METROPOLITANA, GOIÁS</strong><br>
               Av. Nossa Senhora das Graças, Qd 11 Lote 25 — Residencial Monte Pascoal 2, Goiânia – GO, CEP 74494-564<br>
               Atendimento consultivo direto · WhatsApp: <a href="${waUrl}" style="color:#e3bc88;text-decoration:underline;">${WHATSAPP_SHOWN}</a> · Site oficial: <a href="${SITE_ORIGIN}/" style="color:#e3bc88;text-decoration:underline;">thonyoliveiraimoveis.online</a><br><br>
               <span style="color:#9eb0a3;font-size:11px;">
