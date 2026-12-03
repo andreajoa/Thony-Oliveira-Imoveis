@@ -456,7 +456,7 @@ export const EMPREENDIMENTOS = [
     regionFilter: 'Eixo GO-020',
     locationLine:
       'Av. Padre Pelágio · No Eixo da GO-020, a 8 min do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant',
-    developers: 'Vale do Jordão Empreendimentos · Arq. Allan Sávio & Takeda Design',
+    developers: 'Urbanizamos Incorporadora',
     tagline:
       'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
     shortDescription:
@@ -561,7 +561,7 @@ export const EMPREENDIMENTOS = [
     ],
     legal: {
       incorporadoras:
-        'Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) · Arquitetura Allan Sávio (All Design) · Paisagismo Takeda Design.',
+        'Urbanizamos Incorporadora · Arquitetura Allan Sávio (All Design) · Paisagismo Takeda Design.',
       registro:
         'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis competente.',
       entrega: 'Consulte cronograma atualizado de obras e condições dos planos Gradiente, Price e Construtor.',
@@ -580,7 +580,7 @@ export const EMPREENDIMENTOS = [
     faqs: [
       [
         'Onde fica o Condomínio Gran Lago e qual é o registro em cartório?',
-        'Fica na Avenida Padre Pelágio, no Eixo da GO-020, vetor de condomínios horizontais da Grande Goiânia, a 8 minutos do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant (o maior de Goiás, na BR-153). É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286.',
+        'Fica na Avenida Padre Pelágio, no Eixo da GO-020, vetor de condomínios horizontais da Grande Goiânia, a 8 minutos do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant (o maior de Goiás, na BR-153). É realizado pela Urbanizamos Incorporadora e registrado sob o R-5 da matrícula nº 27.286.',
       ],
       [
         'Como funcionam as parcelas a partir de R$ 785,73* no Gran Lago?',
