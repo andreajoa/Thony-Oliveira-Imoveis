@@ -837,7 +837,7 @@ const exploreData = [
     'imoveis-em-hidrolandia-e-eixo-go-020',
     'Condomínios Horizontais no Eixo da GO-020 e Hidrolândia',
     'Destaque para o Gran Lago Condomínio Horizontal no Eixo da GO-020 (referência Shopping Flamboyant): +40 itens de lazer, lago, Mall Comercial e parcelas a partir de R$ 785,73*.',
-    'Para quem busca tranquilidade e lazer biofílico ao sul de Goiânia, o Gran Lago Condomínio Horizontal (registrado sob o R-5 da matrícula 27.286, na Av. Padre Pelágio / Eixo da GO-020, referência Shopping Flamboyant) entrega 480 lotes de 301 a 562 m², assinatura Allan Sávio + Takeda Design e Tour Virtual 360°.',
+    'Para quem busca tranquilidade e lazer biofílico ao sul de Goiânia, o Gran Lago Condomínio Horizontal (registrado sob o R-5 da matrícula 27.286, na Av. Padre Pelágio / Eixo da GO-020, com referências no Shopping Flamboyant e no Centro Cultural Oscar Niemeyer) entrega 480 lotes de 301 a 562 m², assinatura Allan Sávio + Takeda Design e Tour Virtual 360°.',
     'Compare também o Portal do Sol Noronha e o La Vie D’Or no corredor da GO-020.',
     '/empreendimentos/gran-lago/07-casa-na-arvore.webp',
     ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
