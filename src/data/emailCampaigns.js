@@ -32,7 +32,7 @@ export const EMAIL_SEQUENCE = [
     hookLead:
       'Ampliamos a curadoria oficial da Thony Oliveira Imóveis para 12 empreendimentos registrados em cartório em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás.',
     bullets: [
-      '★ Senador Canedo & Eixo GO-020: Portal do Sol Noronha (a partir de R$ 809,30*), La Vie D’Or (arq. Luis Capote + Tour 360°) e Gran Lago (+40 itens + Tour 360°, a partir de R$ 499,02*).',
+      '★ Senador Canedo & Eixo GO-020: Portal do Sol Noronha (a partir de R$ 809,30*), La Vie D’Or (arq. Luis Capote + Tour 360°) e Gran Lago (+40 itens + Tour 360°, a partir de R$ 785,73*).',
       '★ Goiânia Capital: Villagio Siena (piscina coberta aquecida, a partir de R$ 823,68*), Villagio Vêneto (ao lado do Passeio das Águas, a partir de R$ 1.061,77*) e Parque Universitário (UFG, R$ 990/m²).',
       '★ Santo Antônio de Goiás (GO-462): Aldeia Santo Antônio (600–1.770 m², R$ 523,43*), Fazenda Terra Vermelha (1.000 m²+, R$ 547,82*) e Gran Reserva Itália (900–1.300 m², R$ 523,37*).',
       '★ Goianira (GO-070): Condomínio Pinheiros (109 lotes c/ lago, R$ 654,19*), Terraví Ipês (Tour 360°, R$ 697,76*) e Flora Nogueira (asfalto entregue, R$ 481,76*).',

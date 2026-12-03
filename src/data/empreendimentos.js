@@ -440,7 +440,7 @@ export const EMPREENDIMENTOS = [
     emailLoopGif: '/empreendimentos/gran-lago/01-portaria.webp',
     popupVideo: '/email/popup-loop.mp4',
     popupHook:
-      'No eixo da GO-020: +40 itens de lazer, lago contemplativo, Mall Comercial, Casa na Árvore, Tour Virtual 360° e parcelas a partir de R$ 499,02*.',
+      'No eixo da GO-020: +40 itens de lazer, lago contemplativo, Mall Comercial, Casa na Árvore, Tour Virtual 360° e parcelas a partir de R$ 785,73*.',
     name: 'Gran Lago Condomínio Horizontal',
     shortName: 'Gran Lago',
     badge: '★ NOVO · EIXO GO-020 · +40 ITENS + TOUR 360°',
@@ -458,34 +458,34 @@ export const EMPREENDIMENTOS = [
     tagline:
       'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
     shortDescription:
-      'Condomínio horizontal fechado no eixo da GO-020 com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 499,02*.',
+      'Condomínio horizontal fechado no eixo da GO-020 com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
     quickBullets: [
       '480 lotes (301 a 562 m²) + Mall Comercial na entrada',
       '+40 itens de lazer: lago, Casa na Árvore, Wine & Beer Lounge',
-      'Tour Virtual 360° · Parcelas a partir de R$ 499,02*',
+      'Tour Virtual 360° · Parcelas a partir de R$ 785,73*',
     ],
     summary: [
       'Inserido no corredor de expansão da GO-020 — eixo que registrou valorização média de aproximadamente 93% nos condomínios horizontais entre 2019 e 2024 — o Gran Lago Condomínio Horizontal soma arquitetura autoral de Allan Sávio (All Design) ao paisagismo biofílico da Takeda Design (39 anos de referência nacional).',
       'Em uma gleba de 286.229 m² com alamedas amplas (como a Alameda Serra Gaúcha com canteiro central arborizado), reúne 483 unidades (480 lotes residenciais de 301 m² a 562 m² e Mall Comercial integrado à portaria com reconhecimento facial) e mais de 40 equipamentos de lazer, esporte e contemplação.',
-      'Entre os diferenciais estão o Lago contemplativo, Casa na Árvore, área de Camping, Wine Lounge, Beer Lounge, 3 BBQ Lounges, Espaço Gourmet, Piscina e Academia, Health Care, Pump Track, Bike Station, quadras de Beach Tennis, Tênis, Poliesportiva, Campo Society, Praça de Eventos com palco e carregador para carro elétrico — com parcelas iniciais a partir de R$ 499,02* na Tabela Gradiente Nov/2026.',
+      'Entre os diferenciais estão o Lago contemplativo, Casa na Árvore, área de Camping, Wine Lounge, Beer Lounge, 3 BBQ Lounges, Espaço Gourmet, Piscina e Academia, Health Care, Pump Track, Bike Station, quadras de Beach Tennis, Tênis, Poliesportiva, Campo Society, Praça de Eventos com palco e carregador para carro elétrico — com parcelas iniciais a partir de R$ 785,73* na Tabela Gradiente Nov/2026.',
     ],
-    priceHighlight: 'Parcelas a partir de R$ 499,02*',
+    priceHighlight: 'Parcelas a partir de R$ 785,73*',
     priceDetail:
-      'Lotes de 301 a 562 m² · Tabela Nov/2026 (Gradiente 300x, Price ou Plano Construtor)',
+      'Lotes de 301 a 562 m² · Tabela Dez/2026 (Gradiente 300x, Price ou Plano Construtor)',
     priceLegal:
-      '*Ref. Tabela de Preço Gran Lago 11/2026 — Plano Gradiente 8% de entrada + 300 meses com 25 balões anuais (Qd. 02, Lotes 16 a 20, 306,11 m², valor total R$ 336.417,95: mensais iniciais de R$ 499,02 + balões, ou R$ 1.031,68 sem balão; disponível também Plano Construtor c/ mensais de R$ 1.500). Sujeito à vigência e disponibilidade.',
+      '*Ref. Tabela de Preço Gran Lago — valor atualizado em 03/12/2026: parcelas a partir de R$ 785,73. Planos Gradiente, Price e Plano Construtor; entrada, lote e prazo conforme simulação enviada pelo Thony. Sujeito à vigência e disponibilidade.',
     metrics: [
       { label: 'TOTAL DE LOTES', value: '480 res.', sub: '301 a 562 m² + Mall Comercial' },
       { label: 'LAZER BIOFÍLICO', value: '+40 itens', sub: 'lago, wine lounge e casa na árvore' },
       { label: 'EXPERIÊNCIA', value: 'Tour 360°', sub: 'Allan Sávio + Takeda Design' },
-      { label: 'CONDIÇÃO', value: 'R$ 499,02*', sub: 'parcelas a partir · Tabela Nov/26' },
+      { label: 'CONDIÇÃO', value: 'R$ 785,73*', sub: 'parcelas a partir · Tabela Dez/26' },
     ],
     compare: {
       perfil: 'Lago, +40 itens biofílicos, Mall Comercial e menor parcela em condomínio do eixo GO-020',
       lotes: '480 lotes res. + Mall',
       metragem: '301 a 562 m²',
       diferencial: 'Lago, Casa na Árvore, Wine/Beer Lounge, Pump Track e Tour 360°',
-      condicao: 'Parcelas a partir de R$ 499,02*',
+      condicao: 'Parcelas a partir de R$ 785,73*',
     },
     tags: ['Condomínio Fechado', 'Tour 360°', 'Eixo GO-020', 'Lote Comercial', 'Lago', 'Parcela Acessível'],
     goals: ['Moradia', 'Investimento', 'Tour 360°', 'Lote Comercial'],
@@ -567,21 +567,21 @@ export const EMPREENDIMENTOS = [
         'Perspectivas artísticas ilustrativas. Equipamentos de lazer e paisagismo entregues conforme Memorial Descritivo registrado.',
     },
     whatsappMessage:
-      'Olá, Thony! Vi o Gran Lago Condomínio Horizontal (GO-020, parcelas a partir de R$ 499,02*) no site e quero receber a tabela atualizada e agendar visita.',
+      'Olá, Thony! Vi o Gran Lago Condomínio Horizontal (GO-020, parcelas a partir de R$ 785,73*) no site e quero receber a tabela atualizada e agendar visita.',
     bookWhatsappMessage:
       'Olá, Thony! Pode me enviar o Memorial, o mapa de lotes disponíveis e as tabelas Gradiente / Plano Construtor do Gran Lago?',
     seoTitle:
       'Gran Lago Condomínio Horizontal GO-020 | +40 Itens de Lazer e Parcelas R$ 499*',
     seoDescription:
-      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio / Bela Vista de Goiás): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 499,02*.',
+      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio / Bela Vista de Goiás): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 785,73*.',
     faqs: [
       [
         'Onde fica o Condomínio Gran Lago e qual é o registro em cartório?',
         'Fica na Avenida Padre Pelágio, no município de Bela Vista de Goiás, integrado ao vetor de condomínios horizontais da GO-020 na Grande Goiânia. É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286 no CRI de Bela Vista de Goiás.',
       ],
       [
-        'Como funcionam as parcelas a partir de R$ 499,02* no Gran Lago?',
-        'Na Tabela Gradiente Nov/2026 (entrada de 8% + parcelamento em 300 meses com 25 balões anuais), há lotes residenciais de 306,11 m² com mensais iniciais de R$ 499,02* (ou R$ 1.031,68* no plano sem balão), além de Tabela Price e Plano Construtor.',
+        'Como funcionam as parcelas a partir de R$ 785,73* no Gran Lago?',
+        'Pela tabela atualizada em dezembro de 2026, as parcelas começam em R$ 785,73*. Há planos Gradiente, Price e Plano Construtor; o Thony envia pelo WhatsApp a simulação com entrada, prazo e o lote escolhido.',
       ],
       [
         'O Gran Lago possui Tour Virtual 360° e área comercial?',
