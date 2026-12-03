@@ -458,7 +458,7 @@ export const EMPREENDIMENTOS = [
       'Av. Padre Pelágio · No Eixo da GO-020, a 8 min do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant',
     developers: 'Urbanizamos Incorporadora',
     tagline:
-      'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
+      'Mais de 40 experiências de lazer com lago, paisagismo biofílico, Mall Comercial e Tour 360° no eixo da GO-020.',
     shortDescription:
       'Na região mais valorizada de Goiânia, no Eixo da GO-020, o Gran Lago é referência em condomínio horizontal fechado: a 8 min do Oscar Niemeyer e do Shopping Flamboyant, com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
     quickBullets: [
@@ -467,7 +467,7 @@ export const EMPREENDIMENTOS = [
       'Tour Virtual 360° · Parcelas a partir de R$ 785,73*',
     ],
     summary: [
-      'Inserido no corredor de expansão da GO-020 — eixo que registrou valorização média de aproximadamente 93% nos condomínios horizontais entre 2019 e 2024 — o Gran Lago Condomínio Horizontal soma arquitetura autoral de Allan Sávio (All Design) ao paisagismo biofílico da Takeda Design (39 anos de referência nacional).',
+      'Inserido no corredor de expansão da GO-020 — eixo que registrou valorização média de aproximadamente 93% nos condomínios horizontais entre 2019 e 2024 — o Gran Lago Condomínio Horizontal, realizado pela Urbanizamos Incorporadora, une lago contemplativo, paisagismo biofílico e Mall Comercial na entrada.',
       'Em uma gleba de 286.229 m² com alamedas amplas (como a Alameda Serra Gaúcha com canteiro central arborizado), reúne 483 unidades (480 lotes residenciais de 301 m² a 562 m² e Mall Comercial integrado à portaria com reconhecimento facial) e mais de 40 equipamentos de lazer, esporte e contemplação.',
       'Entre os diferenciais estão o Lago contemplativo, Casa na Árvore, área de Camping, Wine Lounge, Beer Lounge, 3 BBQ Lounges, Espaço Gourmet, Piscina e Academia, Health Care, Pump Track, Bike Station, quadras de Beach Tennis, Tênis, Poliesportiva, Campo Society, Praça de Eventos com palco e carregador para carro elétrico — com parcelas iniciais a partir de R$ 785,73* na Tabela Gradiente Nov/2026.',
     ],
@@ -479,7 +479,7 @@ export const EMPREENDIMENTOS = [
     metrics: [
       { label: 'TOTAL DE LOTES', value: '480 res.', sub: '301 a 562 m² + Mall Comercial' },
       { label: 'LAZER BIOFÍLICO', value: '+40 itens', sub: 'lago, wine lounge e casa na árvore' },
-      { label: 'EXPERIÊNCIA', value: 'Tour 360°', sub: 'Allan Sávio + Takeda Design' },
+      { label: 'EXPERIÊNCIA', value: 'Tour 360°', sub: 'visita virtual oficial do condomínio' },
       { label: 'CONDIÇÃO', value: 'R$ 785,73*', sub: 'parcelas a partir · Tabela Dez/26' },
     ],
     compare: {
@@ -502,12 +502,12 @@ export const EMPREENDIMENTOS = [
       {
         src: '/empreendimentos/gran-lago/01-portaria.webp',
         title: 'Portaria com reconhecimento facial e biometria',
-        caption: 'Pórtico escultural assinado por Allan Sávio com monitoramento por câmeras.',
+        caption: 'Pórtico escultural com monitoramento por câmeras.',
       },
       {
         src: '/empreendimentos/gran-lago/02-lago.webp',
         title: 'Lago contemplativo e paisagismo biofílico',
-        caption: 'Assinatura Takeda Design integrando espelho d’água, decks, Wine Lounge e natureza.',
+        caption: 'Paisagismo biofílico integrando espelho d’água, decks, Wine Lounge e natureza.',
       },
       {
         src: '/empreendimentos/gran-lago/03-piscina-academia.webp',
@@ -550,7 +550,7 @@ export const EMPREENDIMENTOS = [
       'Praça de Eventos com palco, Praça de Ativações e Chafariz iluminado',
       'Praça dos Aromas, Alimentador de pássaros, Estar Leitura e Contemplação',
       'Pet Square, Estar Pet, Play Aventura e múltiplos Playgrounds',
-      'Carregador para carro elétrico + Paisagismo Biofílico Takeda Design',
+      'Carregador para carro elétrico + Paisagismo Biofílico',
     ],
     distances: [
       { time: 'Eixo nobre', place: 'Corredor de expansão da GO-020' },
@@ -561,7 +561,7 @@ export const EMPREENDIMENTOS = [
     ],
     legal: {
       incorporadoras:
-        'Urbanizamos Incorporadora · Arquitetura Allan Sávio (All Design) · Paisagismo Takeda Design.',
+        'Urbanizamos Incorporadora.',
       registro:
         'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis competente.',
       entrega: 'Consulte cronograma atualizado de obras e condições dos planos Gradiente, Price e Construtor.',
