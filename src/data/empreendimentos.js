@@ -85,9 +85,9 @@ export const CIDADES_ATENDIDAS = [
     nearbyIds: ['gran-lago', 'condominio-pinheiros', 'flora-nogueira'],
   },
   {
-    name: 'Bela Vista de Goiás',
-    shortLabel: 'Bela Vista · GO-020',
-    axis: 'Corredor Nobre GO-020 Sul · Av. Padre Pelágio',
+    name: 'Eixo GO-020',
+    shortLabel: 'Eixo GO-020',
+    axis: 'Corredor Nobre GO-020 · Referência Shopping Flamboyant',
     guideSlug: 'condominios-eixo-go-020-goiania',
     coords: { lat: -16.8325, lng: -49.1562 },
     highlight:
@@ -448,12 +448,14 @@ export const EMPREENDIMENTOS = [
     usage: 'Residencial + Mall Comercial',
     hasCommercial: true,
     hasHouseOption: false,
-    cartorioTag: 'CRI Bela Vista · Matrícula R-5 27.286',
-    city: 'Bela Vista de Goiás',
+    cartorioTag: 'Matrícula R-5 27.286',
+    city: 'Eixo GO-020',
+    cityIn: 'no Eixo da GO-020',
+    locality: 'Região Metropolitana de Goiânia',
     region: 'Eixo GO-020 · Av. Padre Pelágio',
-    regionFilter: 'Bela Vista · Eixo GO-020',
+    regionFilter: 'Eixo GO-020',
     locationLine:
-      'Av. Padre Pelágio · Corredor GO-020 (Bela Vista de Goiás – GO, vetor sul da Grande Goiânia)',
+      'Av. Padre Pelágio · No Eixo da GO-020 (referência: Shopping Flamboyant, Grande Goiânia)',
     developers: 'Vale do Jordão Empreendimentos · Arq. Allan Sávio & Takeda Design',
     tagline:
       'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
@@ -552,7 +554,7 @@ export const EMPREENDIMENTOS = [
     ],
     distances: [
       { time: 'Eixo nobre', place: 'Corredor de expansão da GO-020' },
-      { time: 'Local', place: 'Av. Padre Pelágio — Bela Vista de Goiás' },
+      { time: 'Referência', place: 'Shopping Flamboyant' },
       { time: 'Conexão rápida', place: 'Senador Canedo e Aparecida de Goiânia' },
       { time: 'Acesso direto', place: 'Polo Alphaville / Jardim Goiás / Shopping Flamboyant' },
     ],
@@ -560,9 +562,9 @@ export const EMPREENDIMENTOS = [
       incorporadoras:
         'Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) · Arquitetura Allan Sávio (All Design) · Paisagismo Takeda Design.',
       registro:
-        'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis de Bela Vista de Goiás – GO.',
+        'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis competente.',
       entrega: 'Consulte cronograma atualizado de obras e condições dos planos Gradiente, Price e Construtor.',
-      address: 'Avenida Padre Pelágio, Bela Vista de Goiás – GO (Eixo GO-020)',
+      address: 'Avenida Padre Pelágio, Eixo da GO-020 – GO (referência: Shopping Flamboyant)',
       disclaimer:
         'Perspectivas artísticas ilustrativas. Equipamentos de lazer e paisagismo entregues conforme Memorial Descritivo registrado.',
     },
@@ -571,13 +573,13 @@ export const EMPREENDIMENTOS = [
     bookWhatsappMessage:
       'Olá, Thony! Pode me enviar o Memorial, o mapa de lotes disponíveis e as tabelas Gradiente / Plano Construtor do Gran Lago?',
     seoTitle:
-      'Gran Lago Condomínio Horizontal GO-020 | +40 Itens de Lazer e Parcelas R$ 499*',
+      'Gran Lago Condomínio Horizontal GO-020 | +40 Itens de Lazer e Parcelas R$ 785*',
     seoDescription:
-      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio / Bela Vista de Goiás): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 785,73*.',
+      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio, referência Shopping Flamboyant): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 785,73*.',
     faqs: [
       [
         'Onde fica o Condomínio Gran Lago e qual é o registro em cartório?',
-        'Fica na Avenida Padre Pelágio, no município de Bela Vista de Goiás, integrado ao vetor de condomínios horizontais da GO-020 na Grande Goiânia. É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286 no CRI de Bela Vista de Goiás.',
+        'Fica na Avenida Padre Pelágio, no Eixo da GO-020, vetor de condomínios horizontais da Grande Goiânia, com o Shopping Flamboyant como referência. É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286.',
       ],
       [
         'Como funcionam as parcelas a partir de R$ 785,73* no Gran Lago?',

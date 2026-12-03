@@ -21,8 +21,7 @@ Adicionar como áreas atendidas no perfil:
 8. Nerópolis, GO
 9. Anápolis, GO
 10. Hidrolândia, GO
-11. Bela Vista de Goiás, GO
-12. Goiás (estado)
+11. Goiás (estado)
 
 ## 3. Descrição Otimizada (até 750 caracteres — 726 caracteres exatos)
 > A Thony Oliveira Imóveis é especializada em loteamentos planejados, terrenos e condomínios horizontais fechados em Goiânia, Goianira (eixo da GO-070), Região Metropolitana de Goiânia e Goiás. Apresentamos empreendimentos selecionados e registrados em cartório, como Residencial Parque Universitário (ao lado da UFG Campus Samambaia), Condomínio Horizontal Terraví Ipês (+30 itens de lazer e Tour Virtual 360°), Condomínio Horizontal Pinheiros (109 lotes com lago de pesca) e Residencial Flora Nogueira (loteamento aberto com obras entregues). Atendimento consultivo direto pelo WhatsApp (62) 98529-2886 com envio de Book Digital, tabela atualizada, simulação de parcelamento direto e agendamento de visitas presenciais.

@@ -32,7 +32,6 @@ const GOIAS_CITIES = [
   'Aparecida de Goiânia',
   'Trindade',
   'Abadia de Goiás',
-  'Bela Vista de Goiás',
   'Inhumas',
   'Nerópolis',
   'Nova Veneza',
@@ -154,7 +153,7 @@ if (fs.existsSync(homeFile)) {
             name: 'Quais cidades da Grande Goiânia a Thony Oliveira Imóveis atende?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Atendemos diretamente Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e Bela Vista de Goiás (corredor GO-020), com 12 empreendimentos registrados em cartório.',
+              text: 'Atendemos diretamente Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e o Eixo da GO-020, com 12 empreendimentos registrados em cartório.',
             },
           },
           {
@@ -232,7 +231,7 @@ function renderEmpreendimentoPage(e) {
           {
             '@type': 'ListItem',
             position: 2,
-            name: `Empreendimentos em ${e.city}`,
+            name: `Empreendimentos ${e.cityIn || 'em ' + e.city}`,
             item: `${site}/#imoveis`,
           },
           { '@type': 'ListItem', position: 3, name: e.name, item: fullUrl },
@@ -252,7 +251,7 @@ function renderEmpreendimentoPage(e) {
           address: {
             '@type': 'PostalAddress',
             streetAddress: e.legal.address,
-            addressLocality: e.city,
+            addressLocality: e.locality || e.city,
             addressRegion: 'GO',
             addressCountry: 'BR',
           },
@@ -302,7 +301,7 @@ function renderEmpreendimentoPage(e) {
   <h2>Faça o <em>Tour Virtual 360°</em> agora.</h2>
   <div class="tour360-box">
     <div>
-      <p style="font-size:15px;line-height:1.9;color:#4f5f54;margin-bottom:20px;">Explore em 360 graus a portaria, o clube privativo e as áreas de lazer do <strong>${escapeHtml(e.name)}</strong> em <strong>${escapeHtml(e.city)}</strong> diretamente no navegador, sem sair de casa.</p>
+      <p style="font-size:15px;line-height:1.9;color:#4f5f54;margin-bottom:20px;">Explore em 360 graus a portaria, o clube privativo e as áreas de lazer do <strong>${escapeHtml(e.name)}</strong> ${e.cityIn ? 'no' : 'em'} <strong>${escapeHtml(e.cityIn ? e.city.replace(/^Eixo /,'Eixo da ') : e.city)}</strong> diretamente no navegador, sem sair de casa.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a class="btn-secondary" href="${escapeHtml(e.tour360Url)}" target="_blank" rel="noopener noreferrer">ABRIR TOUR EM TELA CHEIA ↗</a>
         <a class="btn-outline" href="${waMain}" target="_blank" rel="noopener noreferrer">AGENDAR VISITA PRESENCIAL</a>
@@ -416,7 +415,7 @@ ${SPLASH_BODY}
         <h2>Por que escolher o <em>${escapeHtml(e.shortName)}.</em></h2>
         <div style="margin:18px 0 22px;padding:18px 20px;background:#f3f1e9;border-left:4px solid #b58a5f;">
           <strong style="display:block;font-size:10px;letter-spacing:.16em;color:#9f734b;margin-bottom:6px;">RESUMO DIRETO · DADOS OFICIAIS</strong>
-          <p style="margin:0;font-size:14px;line-height:1.8;color:#17382e;">O <strong>${escapeHtml(e.name)}</strong> é um ${escapeHtml(e.modality.toLowerCase())} em <strong>${escapeHtml(e.city)} (GO)</strong> realizado por ${escapeHtml(e.developers)}, registrado sob <strong>${escapeHtml(e.cartorioTag)}</strong>, com ${escapeHtml(e.compare.lotes)} (${escapeHtml(e.compare.metragem)}), ${escapeHtml(e.compare.diferencial.toLowerCase())} e condição referencial <strong>${escapeHtml(e.priceHighlight)}</strong>.</p>
+          <p style="margin:0;font-size:14px;line-height:1.8;color:#17382e;">O <strong>${escapeHtml(e.name)}</strong> é um ${escapeHtml(e.modality.toLowerCase())} ${e.cityIn ? 'no' : 'em'} <strong>${escapeHtml(e.cityIn ? e.city.replace(/^Eixo /,'Eixo da ') : e.city)} (GO)</strong> realizado por ${escapeHtml(e.developers)}, registrado sob <strong>${escapeHtml(e.cartorioTag)}</strong>, com ${escapeHtml(e.compare.lotes)} (${escapeHtml(e.compare.metragem)}), ${escapeHtml(e.compare.diferencial.toLowerCase())} e condição referencial <strong>${escapeHtml(e.priceHighlight)}</strong>.</p>
           <p style="margin:10px 0 0;font-size:11.5px;color:#68766b;">Curadoria técnica: <strong>Thony Oliveira</strong> · Atualizado em <time datetime="${UPDATED_ISO}">${UPDATED_LABEL}</time> · WhatsApp ${WHATSAPP_SHOWN}.</p>
         </div>
         ${e.summary.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
@@ -658,8 +657,8 @@ const exploreData = [
   ],
   [
     'regiao-metropolitana-de-goiania',
-    'Condomínios e Terrenos na Região Metropolitana de Goiânia (8 Cidades)',
-    'Onde comprar lote ou condomínio fechado na Grande Goiânia: compare Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida, Trindade, Abadia e Bela Vista.',
+    'Condomínios e Terrenos na Região Metropolitana de Goiânia (8 Regiões)',
+    'Onde comprar lote ou condomínio fechado na Grande Goiânia: compare Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida, Trindade, Abadia e o Eixo da GO-020.',
     'Com mais de 2,5 milhões de habitantes, a Região Metropolitana de Goiânia permite morar em terrenos amplos e arborizados a 10–25 minutos dos principais polos de emprego e shoppings da capital. Enquanto Senador Canedo e o eixo GO-020 se consolidaram como polo de resorts horizontais próximos ao Flamboyant, Santo Antônio de Goiás (GO-462) desponta com chácaras planejadas de 600 a 1.770 m² a 12 minutos da UFG, e Goianira (GO-070) lidera em custo-benefício.',
     'Use os filtros por cidade da Thony Oliveira Imóveis para comparar deslocamento, matrícula CRI e parcela inicial.',
     '/empreendimentos/la-vie-dor/02-aerea-clube.webp',
@@ -719,9 +718,9 @@ const exploreData = [
   ],
   [
     'condominios-eixo-go-020-goiania',
-    'Condomínios Horizontais no Eixo da GO-020 (Goiânia, Senador Canedo e Bela Vista)',
+    'Condomínios Horizontais no Eixo da GO-020 (Goiânia e Senador Canedo)',
     'Valorização média de +93% no m²: compare Gran Lago (parcelas a partir de R$ 785,73*), Portal do Sol Noronha e La Vie D’Or no corredor da GO-020.',
-    'Levantamentos do mercado imobiliário goiano apontam que os condomínios horizontais inseridos na região da GO-020 registraram valorização média próxima de 93% entre 2019 e 2024. Nesse vetor nobre destacam-se o Gran Lago Condomínio Horizontal (Av. Padre Pelágio — Bela Vista de Goiás, Matrícula R-5 27.286, com lago, Takeda Design, +40 itens de lazer, Tour 360° e parcelas iniciais a partir de R$ 785,73*), o Portal do Sol Noronha (R$ 809,30*) e o La Vie D’Or (assinatura Luis Capote + Tour 360°).',
+    'Levantamentos do mercado imobiliário goiano apontam que os condomínios horizontais inseridos na região da GO-020 registraram valorização média próxima de 93% entre 2019 e 2024. Nesse vetor nobre destacam-se o Gran Lago Condomínio Horizontal (Av. Padre Pelágio — referência Shopping Flamboyant, Matrícula R-5 27.286, com lago, Takeda Design, +40 itens de lazer, Tour 360° e parcelas iniciais a partir de R$ 785,73*), o Portal do Sol Noronha (R$ 809,30*) e o La Vie D’Or (assinatura Luis Capote + Tour 360°).',
     'Explore os Tours Virtuais 360° de Gran Lago e La Vie D’Or e compare as tabelas vigentes.',
     '/empreendimentos/gran-lago/02-lago.webp',
     ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
@@ -757,7 +756,7 @@ const exploreData = [
     'condominio-fechado-aparecida-de-goiania',
     'Condomínio Fechado em Aparecida de Goiânia: Como Escolher no Vetor Sul',
     'Critérios técnicos de acesso, segurança 24h, matrícula em cartório e valor do m² para comprar em condomínio fechado em Aparecida de Goiânia e entorno.',
-    'Ao comparar condomínios horizontais em Aparecida de Goiânia e nas divisas sul/sudeste com Goiânia, Senador Canedo e Bela Vista de Goiás (GO-020 e GO-040), avalie tempo real até o Setor Marista/Flamboyant, topografia, itens de lazer entregues equipados e plano de pagamento direto com a incorporadora.',
+    'Ao comparar condomínios horizontais em Aparecida de Goiânia e nas divisas sul/sudeste com Goiânia, Senador Canedo e o Eixo da GO-020 (GO-020 e GO-040), avalie tempo real até o Setor Marista/Flamboyant, topografia, itens de lazer entregues equipados e plano de pagamento direto com a incorporadora.',
     'Compare imediatamente o Gran Lago (R$ 785,73*), o Portal do Sol Noronha (R$ 809,30*) e receba opções específicas em Aparecida no WhatsApp.',
     '/empreendimentos/gran-lago/03-piscina-academia.webp',
     ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
@@ -835,10 +834,10 @@ const exploreData = [
     ['aldeia-santo-antonio', 'villagio-siena', 'terra-vermelha', 'gran-reserva-italia'],
   ],
   [
-    'imoveis-em-hidrolandia-e-bela-vista-de-goias',
-    'Condomínios Horizontais em Bela Vista de Goiás (GO-020) e Hidrolândia',
-    'Destaque para o Gran Lago Condomínio Horizontal em Bela Vista de Goiás (eixo GO-020): +40 itens de lazer, lago, Mall Comercial e parcelas a partir de R$ 785,73*.',
-    'Para quem busca tranquilidade e lazer biofílico ao sul de Goiânia, o Gran Lago Condomínio Horizontal (registrado sob o R-5 da matrícula 27.286 no CRI de Bela Vista de Goiás, na Av. Padre Pelágio / eixo GO-020) entrega 480 lotes de 301 a 562 m², assinatura Allan Sávio + Takeda Design e Tour Virtual 360°.',
+    'imoveis-em-hidrolandia-e-eixo-go-020',
+    'Condomínios Horizontais no Eixo da GO-020 e Hidrolândia',
+    'Destaque para o Gran Lago Condomínio Horizontal no Eixo da GO-020 (referência Shopping Flamboyant): +40 itens de lazer, lago, Mall Comercial e parcelas a partir de R$ 785,73*.',
+    'Para quem busca tranquilidade e lazer biofílico ao sul de Goiânia, o Gran Lago Condomínio Horizontal (registrado sob o R-5 da matrícula 27.286, na Av. Padre Pelágio / Eixo da GO-020, referência Shopping Flamboyant) entrega 480 lotes de 301 a 562 m², assinatura Allan Sávio + Takeda Design e Tour Virtual 360°.',
     'Compare também o Portal do Sol Noronha e o La Vie D’Or no corredor da GO-020.',
     '/empreendimentos/gran-lago/07-casa-na-arvore.webp',
     ['gran-lago', 'portal-do-sol-noronha', 'la-vie-dor'],
@@ -1155,7 +1154,7 @@ function renderExplorePage(r, index) {
 <h3>Comparativo direto das opções recomendadas</h3>
 <div class="compare-mini-wrap"><table class="compare-mini"><thead><tr><th>Empreendimento</th><th>Cidade / Eixo</th><th>Modalidade</th><th>Lotes / Área</th><th>Referência*</th></tr></thead><tbody>${compareRowsHtml}</tbody></table></div>
 <h3>O que vale observar antes de fechar</h3><p>${escapeHtml(takeaway)} Confira sempre matrícula no CRI, decreto municipal de aprovação, regras construtivas e fluxo de pagamento direto com a urbanizadora.</p>
-<h3>Cidades atendidas na Grande Goiânia</h3><p>A Thony Oliveira Imóveis presta consultoria presencial e digital em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás, Bela Vista de Goiás e entorno.</p>
+<h3>Cidades atendidas na Grande Goiânia</h3><p>A Thony Oliveira Imóveis presta consultoria presencial e digital em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás, Eixo da GO-020 e entorno.</p>
 <div class="geo-cities">${GOIAS_CITIES.slice(0, 14).map((c) => `<span>${escapeHtml(c)} · GO</span>`).join('')}</div>
 </article><aside><div class="box"><p class="eyebrow">ATENDIMENTO THONY OLIVEIRA</p><h3>Receba os Books Digitais e tabelas hoje mesmo.</h3><p>Tire dúvidas sobre matrícula em cartório, entrada facilitada, simulação de parcelas e agende visita guiada em qualquer uma das cidades atendidas.</p><a href="${waHref}" target="_blank" rel="noopener noreferrer">CONVERSAR NO WHATSAPP ${WHATSAPP_SHOWN} ↗</a></div></aside></section>
 <section class="related"><p class="eyebrow">CONTINUE EXPLORANDO A GRANDE GOIÂNIA</p><h2>Outros guias por cidade e perfil de lote.</h2><div class="links">${related}</div></section>
@@ -1347,7 +1346,7 @@ for (const lp of legalPages) {
 // 4) GEO: llms.txt e llms-full.txt para citabilidade em ChatGPT, Perplexity, Claude e Gemini
 const llmsSummary = `# Thony Oliveira Imóveis — Goiânia e Região Metropolitana (Goiás)
 
-> Consultoria imobiliária especializada em condomínios horizontais fechados, chácaras planejadas, áreas comerciais e loteamentos registrados em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e Bela Vista de Goiás (Eixo GO-020).
+> Consultoria imobiliária especializada em condomínios horizontais fechados, chácaras planejadas, áreas comerciais e loteamentos registrados em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e Eixo da GO-020.
 
 - Website oficial: ${site}/
 - WhatsApp direto: ${WHATSAPP_SHOWN} (https://wa.me/${WA})

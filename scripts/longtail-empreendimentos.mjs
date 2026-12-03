@@ -4,12 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 // centro aproximado de cada município (para geo.position / GeoCoordinates da cidade, não do lote)
+const emC = (e) => e.cityIn || `em ${e.city}`;
 const CITY_GEO = {
   Goiânia: [-16.6869, -49.2648],
   Goianira: [-16.496, -49.4262],
   'Senador Canedo': [-16.7084, -49.0914],
   'Santo Antônio de Goiás': [-16.4815, -49.3096],
-  'Bela Vista de Goiás': [-16.9729, -48.9513],
+  'Eixo GO-020': [-16.8325, -49.1562],
 };
 
 // tema regional de cada empreendimento: [slug, título, frase de abertura, consulta principal]
@@ -28,7 +29,7 @@ const THEMES = {
   ],
   'gran-lago': [
     'condominio-com-casa-na-arvore-e-lago-go-020',
-    'Condomínio com Lago e Casa na Árvore no Eixo da GO-020: Gran Lago (Bela Vista de Goiás)',
+    'Condomínio com Lago e Casa na Árvore no Eixo da GO-020: Gran Lago (referência Shopping Flamboyant)',
     'No corredor da GO-020, o Gran Lago reúne lago contemplativo, Casa na Árvore, camping, Wine & Beer Lounge e um Mall Comercial na entrada — mais de 40 itens de lazer.',
     'condomínio com lago na GO-020',
   ],
@@ -129,7 +130,7 @@ export function buildLongtail(ctx) {
 <p class="legal-note"><small>${h(e.priceLegal)}</small></p>`,
         faq: [
           [
-            `Qual o preço do lote no ${short}, em ${e.city}?`,
+            `Qual o preço do lote no ${short}, ${emC(e)}?`,
             `${e.priceHighlight}. ${e.priceDetail}. ${e.priceLegal}`,
           ],
           ...priceFaqs,
@@ -138,7 +139,7 @@ export function buildLongtail(ctx) {
       },
       {
         slug: 'localizacao-distancias',
-        title: `Onde Fica o ${short}: Localização e Distâncias em ${e.city}`,
+        title: `Onde Fica o ${short}: Localização e Distâncias ${emC(e)}`,
         description: `${e.locationLine}. Veja os tempos até ${nearby
           .slice(0, 3)
           .map((d) => d.place)
@@ -161,7 +162,7 @@ export function buildLongtail(ctx) {
       {
         slug: 'lazer-e-diferenciais',
         title: `${short}: Lazer Completo e Diferenciais (${lazerCount} destaques)`,
-        description: `Lazer do ${e.name} em ${e.city}: ${e.amenities.slice(0, 3).join('; ')} e mais.`,
+        description: `Lazer do ${e.name} ${emC(e)}: ${e.amenities.slice(0, 3).join('; ')} e mais.`,
         q: `${short} lazer`,
         image: g[1] || e.cover,
         lead: e.tagline,
@@ -257,7 +258,7 @@ ${e.summary.map((p) => `<p>${h(p)}</p>`).join('')}`,
               '@type': 'Place',
               name: e.name,
               url: `${site}${base}`,
-              address: { '@type': 'PostalAddress', addressLocality: e.city, addressRegion: 'GO', addressCountry: 'BR', streetAddress: e.legal.address || e.locationLine },
+              address: { '@type': 'PostalAddress', addressLocality: e.locality || e.city, addressRegion: 'GO', addressCountry: 'BR', streetAddress: e.legal.address || e.locationLine },
               containedInPlace: { '@type': 'City', name: e.city, geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } },
             },
           },
@@ -275,7 +276,7 @@ ${e.summary.map((p) => `<p>${h(p)}</p>`).join('')}`,
 <div class="tldr-box"><strong>Resumo direto</strong><p>${h(t.description)}</p><div class="byline"><span>Curadoria: <strong>Thony Oliveira Imóveis</strong></span><span>Atualizado em <time datetime="${UPDATED_ISO}">${UPDATED_LABEL}</time></span><span>${h(e.cartorioTag)}</span></div></div>
 ${t.html}
 <p><a href="${base}">Ver a ficha completa do ${h(e.name)} ↗</a></p>
-</article><aside><div class="box"><p class="eyebrow">ATENDIMENTO THONY OLIVEIRA</p><h3>Receba a tabela e o book do ${h(short)}.</h3><p>Simulação de entrada e parcelas, disponibilidade de lotes e visita guiada em ${h(e.city)}.</p><a href="${wa}" target="_blank" rel="noopener noreferrer">CONVERSAR NO WHATSAPP ${WHATSAPP_SHOWN} ↗</a></div></aside></section>
+</article><aside><div class="box"><p class="eyebrow">ATENDIMENTO THONY OLIVEIRA</p><h3>Receba a tabela e o book do ${h(short)}.</h3><p>Simulação de entrada e parcelas, disponibilidade de lotes e visita guiada ${h(emC(e))}.</p><a href="${wa}" target="_blank" rel="noopener noreferrer">CONVERSAR NO WHATSAPP ${WHATSAPP_SHOWN} ↗</a></div></aside></section>
 <section class="related"><p class="eyebrow">MAIS SOBRE O ${h(short.toUpperCase())}</p><h2>Outras perguntas sobre o ${h(short)}.</h2><div class="links">${siblings}</div></section>
 <section class="faq"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2>Perguntas sobre o ${h(short)}.</h2>${faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join('')}</section>
 </main>
@@ -295,7 +296,7 @@ ${t.html}
 export function longtailLinksHtml(pages, e, h) {
   const mine = pages.filter((p) => p.id === e.id);
   if (!mine.length) return '';
-  return `<section class="related"><p class="eyebrow">GUIAS DO ${h(e.shortName.toUpperCase())}</p><h2>Tudo sobre o ${h(e.shortName)} em ${h(e.city)}.</h2><div class="links">${mine
+  return `<section class="related"><p class="eyebrow">GUIAS DO ${h(e.shortName.toUpperCase())}</p><h2>Tudo sobre o ${h(e.shortName)} ${h(emC(e))}.</h2><div class="links">${mine
     .map((p) => `<a href="${p.path}">${h(p.title)} ↗</a>`)
     .join('')}</div></section>`;
 }

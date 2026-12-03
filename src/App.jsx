@@ -56,7 +56,7 @@ const keywordGroups = [
       ['Aparecida de Goiânia — Condomínios e Terrenos no Eixo Sul', '/explorar/imoveis-em-aparecida-de-goiania/'],
       ['Trindade — Condomínios Fechados e Lotes (GO-060 / GO-070)', '/explorar/imoveis-em-trindade-goias/'],
       ['Abadia de Goiás — Condomínios e Terrenos no Eixo Sudoeste', '/explorar/condominios-e-lotes-em-abadia-de-goias/'],
-      ['Corredor GO-020 (Goiânia, Senador Canedo e Bela Vista)', '/explorar/condominios-eixo-go-020-goiania/'],
+      ['Corredor GO-020 (Goiânia, Senador Canedo e referência Shopping Flamboyant)', '/explorar/condominios-eixo-go-020-goiania/'],
     ],
   },
   {
@@ -940,7 +940,7 @@ function Categories() {
           Atuamos nos eixos urbanos de maior crescimento e liquidez da Região Metropolitana de
           Goiânia — da Região Norte da capital (Passeio das Águas, GO-080 e UFG) aos corredores de
           condomínios em Senador Canedo, Goianira, Santo Antônio de Goiás, Aparecida de Goiânia,
-          Trindade, Abadia de Goiás e Bela Vista / GO-020.
+          Trindade, Abadia de Goiás e o Eixo da GO-020.
         </p>
         <a href="/explorar/regiao-metropolitana-de-goiania/" className="inline-light">
           VER GUIA DA REGIÃO METROPOLITANA <ArrowUpRight size={17} />
@@ -1064,7 +1064,7 @@ function FAQ() {
   const faqs = [
     [
       'Quais cidades da Grande Goiânia a Thony Oliveira Imóveis atende?',
-      'Atendemos diretamente Goiânia (Região Norte, Passeio das Águas, GO-080 e UFG), Goianira (eixo duplicado GO-070), Senador Canedo (Av. Progresso e Região da GO-020), Santo Antônio de Goiás (eixo GO-462), Bela Vista de Goiás (corredor GO-020 Sul), Aparecida de Goiânia, Trindade e Abadia de Goiás.',
+      'Atendemos diretamente Goiânia (Região Norte, Passeio das Águas, GO-080 e UFG), Goianira (eixo duplicado GO-070), Senador Canedo (Av. Progresso e Região da GO-020), Santo Antônio de Goiás (eixo GO-462), Eixo da GO-020 (referência Shopping Flamboyant), Aparecida de Goiânia, Trindade e Abadia de Goiás.',
     ],
     [
       'Quais condomínios possuem terrenos grandes de 600 m² a mais de 1.000 m²?',
@@ -1076,7 +1076,7 @@ function FAQ() {
     ],
     [
       'Os 12 empreendimentos anunciados têm documentação e matrícula registrada em cartório?',
-      'Sim. Todas as 12 fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira, CRI de Santo Antônio de Goiás e CRI de Bela Vista de Goiás).',
+      'Sim. Todas as 12 fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira e CRI de Santo Antônio de Goiás, entre outros).',
     ],
     [
       'É possível visitar em 360° ou financiar direto com a urbanizadora sem banco?',
