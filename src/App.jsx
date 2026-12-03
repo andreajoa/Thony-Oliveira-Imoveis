@@ -56,7 +56,7 @@ const keywordGroups = [
       ['Aparecida de Goiânia — Condomínios e Terrenos no Eixo Sul', '/explorar/imoveis-em-aparecida-de-goiania/'],
       ['Trindade — Condomínios Fechados e Lotes (GO-060 / GO-070)', '/explorar/imoveis-em-trindade-goias/'],
       ['Abadia de Goiás — Condomínios e Terrenos no Eixo Sudoeste', '/explorar/condominios-e-lotes-em-abadia-de-goias/'],
-      ['Corredor GO-020 (Goiânia, Senador Canedo e referência Shopping Flamboyant)', '/explorar/condominios-eixo-go-020-goiania/'],
+      ['Corredor GO-020 (Goiânia, Senador Canedo e 8 min do Flamboyant)', '/explorar/condominios-eixo-go-020-goiania/'],
     ],
   },
   {
@@ -1064,7 +1064,7 @@ function FAQ() {
   const faqs = [
     [
       'Quais cidades da Grande Goiânia a Thony Oliveira Imóveis atende?',
-      'Atendemos diretamente Goiânia (Região Norte, Passeio das Águas, GO-080 e UFG), Goianira (eixo duplicado GO-070), Senador Canedo (Av. Progresso e Região da GO-020), Santo Antônio de Goiás (eixo GO-462), Eixo da GO-020 (referência Shopping Flamboyant), Aparecida de Goiânia, Trindade e Abadia de Goiás.',
+      'Atendemos diretamente Goiânia (Região Norte, Passeio das Águas, GO-080 e UFG), Goianira (eixo duplicado GO-070), Senador Canedo (Av. Progresso e Região da GO-020), Santo Antônio de Goiás (eixo GO-462), Eixo da GO-020 (8 min do Shopping Flamboyant), Aparecida de Goiânia, Trindade e Abadia de Goiás.',
     ],
     [
       'Quais condomínios possuem terrenos grandes de 600 m² a mais de 1.000 m²?',

@@ -29,8 +29,8 @@ const THEMES = {
   ],
   'gran-lago': [
     'condominio-com-casa-na-arvore-e-lago-go-020',
-    'Condomínio com Lago e Casa na Árvore no Eixo da GO-020: Gran Lago (referência Shopping Flamboyant)',
-    'No corredor da GO-020, o Gran Lago reúne lago contemplativo, Casa na Árvore, camping, Wine & Beer Lounge e um Mall Comercial na entrada — mais de 40 itens de lazer.',
+    'Condomínio com Lago e Casa na Árvore no Eixo da GO-020: Gran Lago (8 min do Flamboyant)',
+    'No Eixo da GO-020, a 8 minutos do Oscar Niemeyer e do Shopping Flamboyant, o Gran Lago reúne lago contemplativo, Casa na Árvore, camping, Wine & Beer Lounge e um Mall Comercial na entrada — mais de 40 itens de lazer.',
     'condomínio com lago na GO-020',
   ],
   'villagio-siena': [

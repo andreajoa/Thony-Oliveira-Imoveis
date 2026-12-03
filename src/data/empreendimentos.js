@@ -440,7 +440,7 @@ export const EMPREENDIMENTOS = [
     emailLoopGif: '/empreendimentos/gran-lago/01-portaria.webp',
     popupVideo: '/email/popup-loop.mp4',
     popupHook:
-      'No eixo da GO-020: +40 itens de lazer, lago contemplativo, Mall Comercial, Casa na Árvore, Tour Virtual 360° e parcelas a partir de R$ 785,73*.',
+      'No Eixo da GO-020, a 8 min do Oscar Niemeyer e do Shopping Flamboyant: terrenos a partir de 300 m², +40 itens de lazer, lago, Mall Comercial e parcelas a partir de R$ 785,73*.',
     name: 'Gran Lago Condomínio Horizontal',
     shortName: 'Gran Lago',
     badge: '★ NOVO · EIXO GO-020 · +40 ITENS + TOUR 360°',
@@ -452,15 +452,15 @@ export const EMPREENDIMENTOS = [
     city: 'Eixo GO-020',
     cityIn: 'no Eixo da GO-020',
     locality: 'Região Metropolitana de Goiânia',
-    region: 'Eixo GO-020 · Av. Padre Pelágio',
+    region: 'Eixo GO-020 · 8 min do Flamboyant',
     regionFilter: 'Eixo GO-020',
     locationLine:
-      'Av. Padre Pelágio · No Eixo da GO-020 (referências: Shopping Flamboyant e Centro Cultural Oscar Niemeyer, Grande Goiânia)',
+      'Av. Padre Pelágio · No Eixo da GO-020, a 8 min do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant',
     developers: 'Vale do Jordão Empreendimentos · Arq. Allan Sávio & Takeda Design',
     tagline:
       'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
     shortDescription:
-      'Condomínio horizontal fechado no eixo da GO-020 com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
+      'O Gran Lago é referência no Eixo da GO-020: condomínio horizontal fechado a 8 min do Oscar Niemeyer e do Shopping Flamboyant, com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
     quickBullets: [
       '480 lotes (301 a 562 m²) + Mall Comercial na entrada',
       '+40 itens de lazer: lago, Casa na Árvore, Wine & Beer Lounge',
@@ -554,10 +554,10 @@ export const EMPREENDIMENTOS = [
     ],
     distances: [
       { time: 'Eixo nobre', place: 'Corredor de expansão da GO-020' },
-      { time: 'Referência', place: 'Shopping Flamboyant (BR-153, região sul de Goiânia)' },
-      { time: 'Referência', place: 'Centro Cultural Oscar Niemeyer' },
+      { time: '8 min', place: 'Shopping Flamboyant (BR-153, região sul de Goiânia)' },
+      { time: '8 min', place: 'Centro Cultural Oscar Niemeyer' },
       { time: 'Conexão rápida', place: 'Senador Canedo e Aparecida de Goiânia' },
-      { time: 'Acesso direto', place: 'Polo Alphaville / Jardim Goiás / Shopping Flamboyant' },
+      { time: 'Acesso direto', place: 'Polo Alphaville / Jardim Goiás' },
     ],
     legal: {
       incorporadoras:
@@ -565,7 +565,7 @@ export const EMPREENDIMENTOS = [
       registro:
         'Registrado sob o R-5 da Matrícula nº 27.286 no Cartório de Registro de Imóveis competente.',
       entrega: 'Consulte cronograma atualizado de obras e condições dos planos Gradiente, Price e Construtor.',
-      address: 'Avenida Padre Pelágio, Eixo da GO-020 – GO (referências: Shopping Flamboyant e Centro Cultural Oscar Niemeyer)',
+      address: 'Avenida Padre Pelágio, Eixo da GO-020 – GO (8 min do Shopping Flamboyant e do Centro Cultural Oscar Niemeyer)',
       disclaimer:
         'Perspectivas artísticas ilustrativas. Equipamentos de lazer e paisagismo entregues conforme Memorial Descritivo registrado.',
     },
@@ -576,11 +576,11 @@ export const EMPREENDIMENTOS = [
     seoTitle:
       'Gran Lago Condomínio Horizontal GO-020 | +40 Itens de Lazer e Parcelas R$ 785*',
     seoDescription:
-      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio, referências Shopping Flamboyant e Centro Cultural Oscar Niemeyer): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 785,73*.',
+      'Condomínio fechado Gran Lago no eixo da GO-020 (Av. Padre Pelágio, a 8 min do Oscar Niemeyer e do Shopping Flamboyant): 480 lotes de 301 a 562 m², lago, Mall Comercial, +40 itens de lazer, Tour 360° e parcelas a partir de R$ 785,73*.',
     faqs: [
       [
         'Onde fica o Condomínio Gran Lago e qual é o registro em cartório?',
-        'Fica na Avenida Padre Pelágio, no Eixo da GO-020, vetor de condomínios horizontais da Grande Goiânia, com o Shopping Flamboyant (o maior de Goiás, na BR-153) e o Centro Cultural Oscar Niemeyer como referências. É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286.',
+        'Fica na Avenida Padre Pelágio, no Eixo da GO-020, vetor de condomínios horizontais da Grande Goiânia, a 8 minutos do Centro Cultural Oscar Niemeyer e do Shopping Flamboyant (o maior de Goiás, na BR-153). É realizado pela Vale do Jordão Empreendimentos Ltda (CNPJ 50.215.980/0001-18) e registrado sob o R-5 da matrícula nº 27.286.',
       ],
       [
         'Como funcionam as parcelas a partir de R$ 785,73* no Gran Lago?',
