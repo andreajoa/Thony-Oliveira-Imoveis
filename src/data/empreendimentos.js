@@ -440,7 +440,7 @@ export const EMPREENDIMENTOS = [
     emailLoopGif: '/empreendimentos/gran-lago/01-portaria.webp',
     popupVideo: '/email/popup-loop.mp4',
     popupHook:
-      'No Eixo da GO-020, a 8 min do Oscar Niemeyer e do Shopping Flamboyant: terrenos a partir de 300 m², +40 itens de lazer, lago, Mall Comercial e parcelas a partir de R$ 785,73*.',
+      'Na região mais valorizada de Goiânia, no Eixo da GO-020, a 8 min do Oscar Niemeyer: terrenos a partir de 300 m² e parcelas a partir de R$ 785,73*. O Gran Lago é referência deste segmento. Fale com o Thony ainda hoje.',
     name: 'Gran Lago Condomínio Horizontal',
     shortName: 'Gran Lago',
     badge: '★ NOVO · EIXO GO-020 · +40 ITENS + TOUR 360°',
@@ -460,7 +460,7 @@ export const EMPREENDIMENTOS = [
     tagline:
       'Mais de 40 experiências de lazer com lago, paisagismo biofílico Takeda Design, Mall Comercial e Tour 360° no eixo da GO-020.',
     shortDescription:
-      'O Gran Lago é referência no Eixo da GO-020: condomínio horizontal fechado a 8 min do Oscar Niemeyer e do Shopping Flamboyant, com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
+      'Na região mais valorizada de Goiânia, no Eixo da GO-020, o Gran Lago é referência em condomínio horizontal fechado: a 8 min do Oscar Niemeyer e do Shopping Flamboyant, com 480 lotes residenciais (301 a 562 m²), lago, Casa na Árvore, Wine & Beer Lounge, Mall Comercial, Tour 360° e parcelas a partir de R$ 785,73*.',
     quickBullets: [
       '480 lotes (301 a 562 m²) + Mall Comercial na entrada',
       '+40 itens de lazer: lago, Casa na Árvore, Wine & Beer Lounge',
