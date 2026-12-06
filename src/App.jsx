@@ -43,7 +43,7 @@ const creci = (import.meta.env.VITE_CRECI || '').trim();
 
 const keywordGroups = [
   {
-    title: '12 Empreendimentos em Comercialização',
+    title: `${EMPREENDIMENTOS.length} Empreendimentos em Comercialização`,
     links: EMPREENDIMENTOS.map((e) => [`${e.shortName} (${e.city})`, `/empreendimentos/${e.slug}/`]),
   },
   {
@@ -51,7 +51,7 @@ const keywordGroups = [
     links: [
       ['Goiânia — Condomínios Villagio e Lotes na UFG', '/explorar/imoveis-em-goiania/'],
       ['Goianira — Condomínios e Lotes no Eixo GO-070', '/explorar/imoveis-em-goianira/'],
-      ['Senador Canedo — Condomínios Resort (Av. Progresso / GO-020)', '/explorar/imoveis-em-senador-canedo/'],
+      ['Senador Canedo — Condomínios Resort e Bairro Planejado', '/explorar/imoveis-em-senador-canedo/'],
       ['Santo Antônio de Goiás — Chácaras e Lotes de 600 a 1.770 m² (GO-462)', '/explorar/condominios-e-lotes-em-santo-antonio-de-goias/'],
       ['Aparecida de Goiânia — Condomínios e Terrenos no Eixo Sul', '/explorar/imoveis-em-aparecida-de-goiania/'],
       ['Trindade — Condomínios Fechados e Lotes (GO-060 / GO-070)', '/explorar/imoveis-em-trindade-goias/'],
@@ -62,6 +62,8 @@ const keywordGroups = [
   {
     title: 'Buscas Long-Tail & Perfis Específicos',
     links: [
+      ['Lotes e terrenos à venda em Senador Canedo (comparativo)', '/explorar/lotes-a-venda-em-senador-canedo/'],
+      ['Loteamento aberto sem condomínio em Senador Canedo (Porto Seguro II)', '/explorar/loteamento-aberto-em-senador-canedo/'],
       ['Condomínio fechado perto do Passeio das Águas em Goiânia', '/explorar/condominio-fechado-regiao-norte-goiania-passeio-das-aguas/'],
       ['Chácaras e lotes de 1.000 m² em condomínio fechado perto de Goiânia', '/explorar/chacaras-lotes-1000m2-condominio-fechado-perto-de-goiania/'],
       ['Condomínio fechado em Senador Canedo perto do Flamboyant', '/explorar/condominio-fechado-senador-canedo-flamboyant/'],
@@ -239,7 +241,7 @@ function Hero({ onQuickSelectCity }) {
               className={'eyebrow hero-fade-item ' + (heroSlide === 2 ? 'is-active' : '')}
               aria-hidden={heroSlide !== 2}
             >
-              12 CONDOMÍNIOS E LOTEAMENTOS REGISTRADOS NA GRANDE GOIÂNIA
+              {EMPREENDIMENTOS.length} CONDOMÍNIOS E LOTEAMENTOS REGISTRADOS NA GRANDE GOIÂNIA
             </span>
           </div>
 
@@ -378,13 +380,21 @@ function Hero({ onQuickSelectCity }) {
 function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
   const change = (k, v) => setFilters((s) => ({ ...s, [k]: v }));
 
+  const closedCount = EMPREENDIMENTOS.filter((e) => e.modality === 'Condomínio Fechado').length;
+  const openCount = EMPREENDIMENTOS.filter((e) => e.modality === 'Loteamento Aberto').length;
+  const largeCount = EMPREENDIMENTOS.filter(
+    (e) => e.tags.includes('Lotes Grandes') || e.tags.includes('Lotes 1000m²')
+  ).length;
+  const commCount = EMPREENDIMENTOS.filter((e) => e.hasCommercial).length;
+  const houseCount = EMPREENDIMENTOS.filter((e) => e.hasHouseOption).length;
+
   const modalityTabs = [
     ['Todos', `Todos (${EMPREENDIMENTOS.length})`],
-    ['Condomínio Fechado', 'Condomínio Fechado'],
-    ['Loteamento Aberto', 'Loteamento Aberto'],
-    ['Lotes Grandes', 'Lotes Amplos (600–1.770 m²)'],
-    ['Comercial', 'Com Área Comercial'],
-    ['Lote + Casa', 'Lote + Casa'],
+    ['Condomínio Fechado', `Condomínio Fechado (${closedCount})`],
+    ['Loteamento Aberto', `Loteamento Aberto (${openCount})`],
+    ['Lotes Grandes', `Lotes Amplos (${largeCount})`],
+    ['Comercial', `Com Área Comercial (${commCount})`],
+    ['Lote + Casa', `Lote + Casa (${houseCount})`],
   ];
 
   return (
@@ -562,6 +572,10 @@ function PropertyCard({ e, idx }) {
           <span className="dev-tour-pill">
             <Store size={13} /> RESIDENCIAL + COMERCIAL
           </span>
+        ) : e.customPill ? (
+          <span className="dev-tour-pill">
+            <ShieldCheck size={13} /> {e.customPill}
+          </span>
         ) : null}
         <span className="property-arrow">
           <ArrowUpRight size={20} />
@@ -632,6 +646,7 @@ function PropertyCard({ e, idx }) {
 }
 
 function Listings({ applied, onReset, onQuickCity, countsByCity }) {
+  const [viewMode, setViewMode] = useState('destaques');
   const result = useMemo(
     () =>
       EMPREENDIMENTOS.filter((e) => {
@@ -652,6 +667,27 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
       }),
     [applied]
   );
+
+  const groupedByCity = useMemo(() => {
+    const order = ['Senador Canedo', 'Goiânia', 'Eixo GO-020', 'Goianira', 'Santo Antônio de Goiás'];
+    const cityMeta = Object.fromEntries(CIDADES_ATENDIDAS.map((c) => [c.name, c]));
+    const groups = [];
+    for (const cityName of order) {
+      const items = result.filter((e) => e.city === cityName);
+      if (items.length > 0) {
+        groups.push({
+          city: cityName,
+          meta: cityMeta[cityName] || null,
+          items,
+        });
+      }
+    }
+    const remaining = result.filter((e) => !order.includes(e.city));
+    if (remaining.length > 0) {
+      groups.push({ city: 'Outras Regiões', meta: null, items: remaining });
+    }
+    return groups;
+  }, [result]);
 
   const selectedCityObj = useMemo(
     () => CIDADES_ATENDIDAS.find((c) => c.name === applied.city) || null,
@@ -686,7 +722,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
               </>
             ) : (
               <>
-                Doze endereços
+                Treze endereços
                 <br />
                 <em>com propósito.</em>
               </>
@@ -711,29 +747,50 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
         </div>
       </div>
 
-      {/* BARRA RÁPIDA DE ORGANIZAÇÃO POR CIDADE */}
-      <div className="listings-city-digest" role="navigation" aria-label="Atalho por cidade">
-        <span className="listings-city-digest-label">VER POR CIDADE:</span>
-        <button
-          type="button"
-          className={'listings-digest-chip ' + (applied.city === 'Todas' ? 'is-active' : '')}
-          onClick={() => onQuickCity('Todas')}
-        >
-          Todas <em>{EMPREENDIMENTOS.length}</em>
-        </button>
-        {CIDADES_ATENDIDAS.map((c) => {
-          const n = countsByCity[c.name] || 0;
-          return (
+      {/* BARRA RÁPIDA DE ORGANIZAÇÃO POR CIDADE + SELETOR DE VISÃO EDITORIAL */}
+      <div className="listings-toolbar">
+        <div className="listings-city-digest" role="navigation" aria-label="Atalho por cidade">
+          <span className="listings-city-digest-label">VER POR CIDADE:</span>
+          <button
+            type="button"
+            className={'listings-digest-chip ' + (applied.city === 'Todas' ? 'is-active' : '')}
+            onClick={() => onQuickCity('Todas')}
+          >
+            Todas <em>{EMPREENDIMENTOS.length}</em>
+          </button>
+          {CIDADES_ATENDIDAS.map((c) => {
+            const n = countsByCity[c.name] || 0;
+            return (
+              <button
+                key={c.name}
+                type="button"
+                className={'listings-digest-chip ' + (applied.city === c.name ? 'is-active' : '')}
+                onClick={() => onQuickCity(c.name)}
+              >
+                {c.shortLabel} <em>{n > 0 ? n : 'Consulta'}</em>
+              </button>
+            );
+          })}
+        </div>
+
+        {applied.city === 'Todas' && result.length > 3 && (
+          <div className="listings-view-switch" role="group" aria-label="Modo de organização">
             <button
-              key={c.name}
               type="button"
-              className={'listings-digest-chip ' + (applied.city === c.name ? 'is-active' : '')}
-              onClick={() => onQuickCity(c.name)}
+              className={viewMode === 'destaques' ? 'is-active' : ''}
+              onClick={() => setViewMode('destaques')}
             >
-              {c.shortLabel} <em>{n > 0 ? n : 'Consulta'}</em>
+              Vitrine Geral
             </button>
-          );
-        })}
+            <button
+              type="button"
+              className={viewMode === 'regioes' ? 'is-active' : ''}
+              onClick={() => setViewMode('regioes')}
+            >
+              Por Cidade &amp; Eixo
+            </button>
+          </div>
+        )}
       </div>
 
       {result.length === 0 ? (
@@ -787,7 +844,12 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
                     Compare também empreendimentos próximos a <em>{selectedCityObj.name}.</em>
                   </h3>
                 </div>
-                <div className="dev-grid">
+                <div
+                  className={
+                    'dev-grid' +
+                    (nearbyDevs.length >= 3 && nearbyDevs.length % 2 === 1 ? ' has-odd' : '')
+                  }
+                >
                   {nearbyDevs.map((e, idx) => (
                     <PropertyCard key={e.id} e={e} idx={idx} />
                   ))}
@@ -817,9 +879,59 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
             </div>
           </div>
         )
+      ) : viewMode === 'regioes' && applied.city === 'Todas' && groupedByCity.length > 1 ? (
+        <>
+          <div className="city-chapters">
+            {groupedByCity.map((g, gIdx) => (
+              <div className="city-chapter" key={g.city}>
+                <div className="city-chapter-head">
+                  <div>
+                    <span className="city-chapter-num">
+                      {String(gIdx + 1).padStart(2, '0')} · VETOR REGIONAL
+                    </span>
+                    <h3>
+                      {g.city}{' '}
+                      <em>
+                        ({g.items.length} {g.items.length === 1 ? 'empreendimento' : 'empreendimentos'})
+                      </em>
+                    </h3>
+                    {g.meta && <p>{g.meta.axis}</p>}
+                  </div>
+                  {g.meta && (
+                    <a className="city-chapter-link" href={`/explorar/${g.meta.guideSlug}/`}>
+                      Guia de {g.meta.shortLabel} <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </div>
+                <div
+                  className={
+                    'dev-grid' + (g.items.length >= 3 && g.items.length % 2 === 1 ? ' has-odd' : '')
+                  }
+                >
+                  {g.items.map((e, idx) => (
+                    <PropertyCard key={e.id} e={e} idx={idx} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="dev-legal-note">
+            <ShieldCheck size={15} />
+            <span>
+              *Valores e parcelas referenciais extraídos das tabelas e lâminas comerciais oficiais
+              das incorporadoras (sujeitos a alteração e disponibilidade de unidade). Confirme a
+              tabela vigente e o espelho de quadras diretamente pelo WhatsApp {WHATSAPP_SHOWN}.
+            </span>
+          </p>
+        </>
       ) : (
         <>
-          <div className="dev-grid">
+          <div
+            className={
+              'dev-grid' + (result.length >= 3 && result.length % 2 === 1 ? ' has-odd' : '')
+            }
+          >
             {result.map((e, idx) => (
               <PropertyCard key={e.id} e={e} idx={idx} />
             ))}
@@ -915,7 +1027,7 @@ function CompareSection() {
         </span>
         <ContactButton
           className="button dark-button"
-          message="Olá, Thony! Vi o quadro comparativo dos 12 empreendimentos no site e quero ajuda para escolher a melhor opção dentro do meu orçamento."
+          message={`Olá, Thony! Vi o quadro comparativo dos ${EMPREENDIMENTOS.length} empreendimentos no site e quero ajuda para escolher a melhor opção dentro do meu orçamento.`}
         >
           COMPARAR COM THONY NO WHATSAPP <ArrowUpRight size={17} />
         </ContactButton>
@@ -995,14 +1107,15 @@ function About() {
           seu trabalho e fluxo de pagamento que caiba com tranquilidade no planejamento da família.
         </p>
         <p>
-          Com a Thony Oliveira Imóveis, você compara 12 empreendimentos reais em Goiânia, Goianira,
-          Senador Canedo, Santo Antônio de Goiás, Eixo GO-020 — além de atendimento consultivo em
-          Aparecida de Goiânia, Trindade e Abadia de Goiás — recebe o Book Digital e a tabela
-          vigente direto no WhatsApp e faz visita presencial acompanhada.
+          Com a Thony Oliveira Imóveis, você compara {EMPREENDIMENTOS.length} empreendimentos reais
+          em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de
+          atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás — recebe o Book
+          Digital e a tabela vigente direto no WhatsApp e faz visita presencial acompanhada.
         </p>
         <ul className="about-pillars">
           <li>
-            <CheckCircle2 size={16} /> 12 empreendimentos com decreto municipal e matrícula CRI verificável
+            <CheckCircle2 size={16} /> {EMPREENDIMENTOS.length} empreendimentos com decreto
+            municipal e matrícula CRI verificável
           </li>
           <li>
             <CheckCircle2 size={16} /> Envio imediato de espelho de quadras, book digital e simulação
@@ -1071,16 +1184,16 @@ function FAQ() {
       'No eixo verde da GO-462 em Santo Antônio de Goiás (a 12–18 min da UFG), temos três condomínios fechados especializados em lotes amplos: Aldeia Santo Antônio — Residencial dos Ipês (Tropical Urbanismo, lotes de 600 a 1.770 m²), Fazenda Terra Vermelha (Grupo Orla + legado Orlando Morais e Gloria Pires, lotes de 1.000 a 1.472 m²) e Gran Reserva Itália (Rizzo Urbanismo, lotes de 900 a 1.334 m²).',
     ],
     [
-      'Quais opções existem dentro de Goiânia e no eixo da GO-020 / Senador Canedo?',
-      'Em Goiânia Capital temos o Villagio Vêneto (ao lado do Passeio das Águas), o Villagio Siena (GO-080, com piscina coberta aquecida) e o loteamento aberto Parque Universitário (colado à UFG). Já em Senador Canedo e no eixo GO-020 contamos com o Portal do Sol Noronha Condomínio Resort (com opção Lote + Casa e Áreas Comerciais), o La Vie D’Or (arq. Luis Capote + Tour 360°) e o Gran Lago (+40 itens de lazer, Mall Comercial e Tour 360°).',
+      'Quais opções existem dentro de Goiânia e em Senador Canedo / Eixo GO-020?',
+      'Em Goiânia Capital temos o Villagio Vêneto (ao lado do Passeio das Águas), o Villagio Siena (GO-080, com piscina coberta aquecida) e o loteamento aberto Parque Universitário (colado à UFG). Já em Senador Canedo e no Eixo GO-020 contamos com o Portal do Sol Noronha Condomínio Resort (com opção Lote + Casa e Áreas Comerciais), o La Vie D’Or (arq. Luis Capote + Tour 360°), o Residencial Porto Seguro II (bairro planejado sem taxa de condomínio da Castel Urbanismo, com lotes de 250 e 252 m², Complexo Esportivo e câmeras 24h SSP) e o Gran Lago (+40 itens de lazer, Mall Comercial e Tour 360°).',
     ],
     [
-      'Os 12 empreendimentos anunciados têm documentação e matrícula registrada em cartório?',
-      'Sim. Todas as 12 fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira e CRI de Santo Antônio de Goiás, entre outros).',
+      `Os ${EMPREENDIMENTOS.length} empreendimentos anunciados têm documentação e matrícula registrada em cartório?`,
+      `Sim. Todas as ${EMPREENDIMENTOS.length} fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira e CRI de Santo Antônio de Goiás, entre outros).`,
     ],
     [
       'É possível visitar em 360° ou financiar direto com a urbanizadora sem banco?',
-      'Sim! Três condomínios contam com Tour Virtual 360° interativo direto no site (Gran Lago, La Vie D’Or e Terraví Ipês), e todos os 12 empreendimentos oferecem financiamento próprio direto com a urbanizadora/incorporadora em até 240 a 360 meses, sem burocracia bancária.',
+      `Sim! Três condomínios contam com Tour Virtual 360° interativo direto no site (Gran Lago, La Vie D’Or e Terraví Ipês), e todos os ${EMPREENDIMENTOS.length} empreendimentos oferecem financiamento próprio direto com a urbanizadora/incorporadora em até 240 a 360 meses, sem burocracia bancária.`,
     ],
   ];
 
@@ -1285,7 +1398,7 @@ export default function App() {
       <WhatsAppFloat
         current={current}
         href={waLink(
-          'Olá, Thony! Vim pelo site e quero conhecer os 12 condomínios e terrenos disponíveis em Goiânia e Região Metropolitana.',
+          `Olá, Thony! Vim pelo site e quero conhecer os ${EMPREENDIMENTOS.length} condomínios e terrenos disponíveis em Goiânia e Região Metropolitana.`,
           wa
         )}
         number={WHATSAPP_SHOWN}

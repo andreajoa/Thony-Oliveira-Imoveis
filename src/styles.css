@@ -1144,15 +1144,141 @@ h2 em{letter-spacing:-.045em}
   letter-spacing: 0.02em;
 }
 
+.listings-toolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
 .listings-city-digest {
+  flex: 1 1 640px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding: 14px 18px;
-  margin-bottom: 28px;
+  margin-bottom: 0;
   background: #ffffff;
   border: 1px solid #dcded4;
+}
+.listings-view-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid #dcded4;
+  gap: 4px;
+}
+.listings-view-switch button {
+  padding: 9px 15px;
+  border: 0;
+  background: transparent;
+  color: #5b6a60;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.listings-view-switch button:hover {
+  color: #17382e;
+}
+.listings-view-switch button.is-active {
+  background: #17382e;
+  color: #f6f5f0;
+}
+
+/* Destaque horizontal editorial quando a vitrine possui contagem ímpar (elimina buracos na grade) */
+@media (min-width: 961px) {
+  .dev-grid.has-odd > .dev-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 52% 48%;
+    align-items: stretch;
+  }
+  .dev-grid.has-odd > .dev-card:first-child .dev-media {
+    aspect-ratio: auto;
+    min-height: 440px;
+    height: 100%;
+  }
+  .dev-grid.has-odd > .dev-card:first-child .dev-content {
+    padding: 36px 40px;
+    justify-content: center;
+  }
+  .dev-grid.has-odd > .dev-card:first-child .dev-content h3 {
+    font-size: clamp(26px, 2.5vw, 34px);
+  }
+}
+
+/* Capítulos editoriais quando organizado por Cidade & Eixo */
+.city-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  margin-top: 40px;
+}
+.city-chapter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d7dad0;
+}
+.city-chapter-num {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #a57852;
+  margin-bottom: 8px;
+}
+.city-chapter-head h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(24px, 2.8vw, 36px);
+  letter-spacing: -0.04em;
+  color: #17382e;
+  line-height: 1.15;
+}
+.city-chapter-head h3 em {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: 0.78em;
+  color: #8b6a47;
+}
+.city-chapter-head p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #637267;
+}
+.city-chapter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  background: #ffffff;
+  border: 1px solid #d4d7cc;
+  color: #17382e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.city-chapter-link:hover {
+  background: #17382e;
+  border-color: #17382e;
+  color: #f6f5f0;
+}
+.city-chapter .dev-grid {
+  margin-top: 28px;
 }
 .listings-city-digest-label {
   font-family: 'Manrope', sans-serif;

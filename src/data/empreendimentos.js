@@ -37,12 +37,12 @@ export const CIDADES_ATENDIDAS = [
   {
     name: 'Senador Canedo',
     shortLabel: 'Senador Canedo',
-    axis: 'Região dos Condomínios · Av. Progresso & Eixo GO-020',
+    axis: 'Av. Progresso, Região GO-020 & Eixo GO-403 / Boa Vista',
     guideSlug: 'imoveis-em-senador-canedo',
     coords: { lat: -16.7083, lng: -49.0917 },
     highlight:
-      'Polo consolidado de condomínios horizontais de alto padrão na Av. Progresso e Região da GO-020, a 8–15 min do Alpha Mall e Shopping Flamboyant, com piscinas tipo praia/orla, Lote + Casa e áreas comerciais.',
-    nearbyIds: ['portal-do-sol-noronha', 'la-vie-dor', 'gran-lago'],
+      'Três opções complementares registradas no CRI de Senador Canedo: condomínios resort de alto padrão na Av. Progresso e Região da GO-020 (Portal do Sol Noronha e La Vie D’Or) e bairro planejado sem taxa de condomínio na GO-403 / Boa Vista (Residencial Porto Seguro II, com Complexo Esportivo e monitoramento 24h pela SSP).',
+    nearbyIds: ['portal-do-sol-noronha', 'porto-seguro-ii', 'la-vie-dor', 'gran-lago'],
   },
   {
     name: 'Santo Antônio de Goiás',
@@ -428,6 +428,180 @@ export const EMPREENDIMENTOS = [
       [
         'O Portal do Sol Noronha possui decreto e matrícula registrada em cartório?',
         'Sim. Projeto aprovado pelo Decreto Municipal nº 1.740/2023 da Prefeitura de Senador Canedo e devidamente registrado sob o R-4 da Matrícula nº 57.849 no Cartório de Registro de Imóveis de Senador Canedo – GO, com realização da Rizzo Urbanismo e Trinus.Co.',
+      ],
+    ],
+  },
+
+  {
+    id: 'porto-seguro-ii',
+    slug: 'residencial-porto-seguro-ii-senador-canedo',
+    addedAt: '2026-12-06T16:00:00Z',
+    featuredInPopup: true,
+    emailLoopGif: '/empreendimentos/porto-seguro-ii/01-complexo-esportivo-aereo.webp',
+    popupVideo: null,
+    popupHook:
+      'Novo no portfólio em Senador Canedo (Castel Urbanismo): terrenos a partir de 250 m² (10×25 m) e 252 m² (12×21 m) sem taxa de condomínio, com Complexo Esportivo pronto, ciclovia e monitoramento 24h pela SSP.',
+    name: 'Residencial Porto Seguro II',
+    shortName: 'Porto Seguro II',
+    badge: '★ NOVO · BAIRRO PLANEJADO · SENADOR CANEDO',
+    modality: 'Loteamento Aberto',
+    usage: 'Bairro Planejado · Sem Taxa de Condomínio',
+    customPill: 'COMPLEXO ESPORTIVO + CÂMERAS 24H',
+    hasCommercial: false,
+    hasHouseOption: false,
+    cartorioTag: 'CRI Senador Canedo · Registro R-63.441',
+    city: 'Senador Canedo',
+    region: 'Senador Canedo · 4 min do Sesi Senai',
+    regionFilter: 'Senador Canedo · Eixo GO-403 / Boa Vista',
+    locationLine:
+      'Acesso pela GO-403 e Rotatória das Mãos Postas (Av. Terezinha Gonçalves), Senador Canedo – GO · 4 min do Sesi Senai e 6 min do Costa Atacadão',
+    developers: 'Castel Urbanismo (Grupo Castel — +40 anos)',
+    tagline:
+      'A nova etapa de um dos bairros planejados mais procurados de Senador Canedo: lotes de 250 e 252 m², Complexo Esportivo entregue e monitoramento 24h pela SSP.',
+    shortDescription:
+      'Bairro planejado aberto da Castel Urbanismo em Senador Canedo com terrenos a partir de 250 m² (10×25 m) e 252 m² (12×21 m), Complexo Esportivo exclusivo da associação de moradores, ciclovia em avenida duplicada e câmeras 24h integradas à Secretaria de Segurança Pública.',
+    quickBullets: [
+      'Terrenos de 250 m² (10×25 m) e 252 m² (12×21 m de frente ampla)',
+      'Complexo Esportivo pronto (Society, Areia, Academia e Vestiários)',
+      'Monitoramento 24h SSP · 4 min Sesi Senai e 6 min Costa Atacadão',
+    ],
+    summary: [
+      'Assinado pela Castel Urbanismo — braço urbanístico do Grupo Castel, referência com mais de 40 anos de atuação, mais de 10 mil unidades lançadas e R$ 1,5 bilhão em VGV realizado —, o Residencial Porto Seguro II chega como a nova etapa de um dos bairros planejados de maior sucesso e valorização em Senador Canedo.',
+      'Com acesso rápido pela Rodovia GO-403 e pela Rotatória das Mãos Postas (R. MC 1 / Av. Terezinha Gonçalves), coloca sua família perto de tudo no dia a dia: a 4 minutos do novo Complexo Sesi Senai, 5 minutos da UPA 24h, 6 minutos do Costa Atacadão, 7 minutos do Parque Ambiental Boa Vista e 10 minutos do Centro de Senador Canedo, da Faculdade IFG (Campus Senador Canedo) e do Novo Complexo de Saúde Salutis.',
+      'Mesmo sendo um loteamento aberto (sem taxa obrigatória de condomínio fechado), entrega diferenciais raros de segurança e lazer já implantados: monitoramento 24 horas por câmeras nas avenidas pela Secretaria de Segurança Pública (doadas pela Castel Urbanismo), avenida duplicada com ciclovia central, pista de caminhada e o Complexo Esportivo de acesso exclusivo dos moradores do Residencial Porto Seguro I e II integrantes da associação (com campo society, quadra poliesportiva de areia, vestiários, academia ao ar livre e playground). Projeto aprovado pelo Decreto nº 2.359 e registrado sob o nº R-63.441 (Livro 02) no CRI de Senador Canedo.',
+    ],
+    priceHighlight: 'Lotes a partir de 250 m² · Consulte tabela*',
+    priceDetail:
+      'Opções 250 m² (10×25 m) e 252 m² (12×21 m) · Condições especiais de lançamento Castel',
+    priceLegal:
+      '*Condições especiais de lançamento e parcelamento direto com a Castel Urbanismo (Grupo Castel). Consulte pelo WhatsApp o espelho atualizado das Etapas 1, 2 e 3 e a simulação personalizada de entrada e parcelas.',
+    metrics: [
+      { label: 'METRAGENS', value: '250 e 252 m²', sub: '10×25 m ou 12×21 m (frente 12 m)' },
+      { label: 'SEGURANÇA PÚBLICA', value: 'Câmeras 24h', sub: 'monitoramento nas avenidas pela SSP' },
+      { label: 'LAZER ENTREGUE', value: 'Clube Assoc.', sub: 'society, quadra de areia e ciclovia' },
+      { label: 'TRADIÇÃO CASTEL', value: '+40 anos', sub: 'Registro R-63.441 · CRI Sen. Canedo' },
+    ],
+    compare: {
+      perfil: 'Bairro planejado sem condomínio em Senador Canedo com Complexo Esportivo e câmeras 24h',
+      lotes: 'Masterplan 3 etapas',
+      metragem: '250 m² (10×25) e 252 m² (12×21)',
+      diferencial: 'Complexo Esportivo da associação + Monitoramento 24h SSP + Ciclovia',
+      condicao: 'Lotes 250 m²+ · Consulte tabela*',
+    },
+    tags: [
+      'Loteamento Aberto',
+      'Senador Canedo',
+      'Obras Avançadas',
+      'Parcela Acessível',
+      'Investimento',
+      'Moradia',
+    ],
+    goals: ['Moradia', 'Investimento', 'Obras Avançadas'],
+    cover: '/empreendimentos/porto-seguro-ii/01-complexo-esportivo-aereo.webp',
+    coverAlt:
+      'Vista aérea real do Complexo Esportivo e avenida duplicada com ciclovia do Residencial Porto Seguro II em Senador Canedo',
+    implantationImage: '/empreendimentos/porto-seguro-ii/08-implantacao.webp',
+    implantationNote:
+      'Mapa oficial de implantação do Residencial Porto Seguro II (1ª, 2ª e 3ª Etapas), destacando o Complexo Esportivo, a ciclovia central na Av. Terezinha Gonçalves, os pontos de câmeras 24h e as áreas verdes junto ao Córrego Estivado.',
+    tour360Url: null,
+    gallery: [
+      {
+        src: '/empreendimentos/porto-seguro-ii/01-complexo-esportivo-aereo.webp',
+        title: 'Foto aérea real do Complexo Esportivo e avenida',
+        caption: 'Estrutura já implantada com campo society, quadra de areia, vestiários, academia e ciclovia.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/02-fotomontagem-aerea.webp',
+        title: 'Masterplan aéreo integrado ao Porto Seguro I',
+        caption: 'Continuação de um dos bairros planejados mais procurados de Senador Canedo, cercado de verde.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/03-drone-regiao-senador-canedo.webp',
+        title: 'Conexão rápida pela GO-403 e Rotatória das Mãos Postas',
+        caption: 'Vista aérea real destacando o Morro do Cristo, o Costa Atacadão (6 min) e o acesso ao bairro.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/04-avenida-ciclovia.webp',
+        title: 'Avenida duplicada pavimentada com ciclovia central',
+        caption: 'Mobilidade ativa, iluminação pública e pista de caminhada entregues para a rotina da família.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/05-campo-society.webp',
+        title: 'Campo Society iluminado no Complexo Esportivo',
+        caption: 'Acesso exclusivo para moradores do Residencial Porto Seguro I e II associados.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/06-quadra-areia.webp',
+        title: 'Quadra Poliesportiva de Areia cercada e iluminada',
+        caption: 'Espaço completo para futevôlei, beach tennis e vôlei de praia ao lado dos vestiários.',
+      },
+      {
+        src: '/empreendimentos/porto-seguro-ii/07-academia-ar-livre.webp',
+        title: 'Academia ao ar livre, vestiários e praça de convivência',
+        caption: 'Equipamentos de ginástica, playground infantil e apoio completo para todas as idades.',
+      },
+    ],
+    amenities: [
+      'Monitoramento 24 horas por câmeras nas avenidas pela Secretaria de Segurança Pública (SSP)',
+      'Complexo Esportivo exclusivo dos moradores do Porto Seguro I e II (integrantes da associação)',
+      'Campo de Futebol Society gramado, cercado e com iluminação em refletores',
+      'Quadra Poliesportiva de Areia cercada e iluminada',
+      'Vestiários estruturados de apoio no Complexo Esportivo',
+      'Academia ao ar livre equipada e Playground infantil',
+      'Ciclovia central em avenida duplicada + Pista de caminhada',
+      'Duas opções inteligentes de terreno: 250 m² (10×25 m) e 252 m² (12×21 m de frente ampla)',
+      'Infraestrutura completa de bairro planejado sem taxa de condomínio fechado',
+    ],
+    distances: [
+      { time: '4 min', place: 'Novo Complexo Sesi Senai (Senador Canedo)' },
+      { time: '5 min', place: 'UPA 24h de Senador Canedo' },
+      { time: '6 min', place: 'Costa Atacadão e Rotatória das Mãos Postas (GO-403)' },
+      { time: '7 min', place: 'Parque Ambiental Boa Vista' },
+      { time: '10 min', place: 'Centro de Senador Canedo' },
+      { time: '10 min', place: 'Faculdade IFG — Campus Senador Canedo' },
+      { time: '10 min', place: 'Novo Complexo de Saúde Salutis' },
+      { time: 'Acesso direto', place: 'Rodovia GO-403 (ligação rápida a Goiânia)' },
+    ],
+    legal: {
+      incorporadoras:
+        'Castel Urbanismo · Castel Imobiliária (Grupo Castel — +40 anos de atuação, +10 mil unidades lançadas e R$ 1,5 bilhão em VGV realizado).',
+      registro:
+        'Loteamento aberto devidamente aprovado pelo Decreto Municipal nº 2.359 (Prefeitura de Senador Canedo – GO) e registrado sob o nº R-63.441, Livro 02, do Cartório de Registro de Imóveis de Senador Canedo.',
+      entrega:
+        'Complexo Esportivo, avenida principal, ciclovia e câmeras já implantados; consulte disponibilidade e estágio das Etapas 1, 2 e 3.',
+      address:
+        'Avenida Terezinha Gonçalves / Av. Antônio Monteiro Mascarenhas (acesso via R. MC 1 e Rotatória das Mãos Postas / GO-403), Senador Canedo – GO',
+      disclaimer:
+        'Fotos reais das estruturas implantadas e fotomontagens ilustrativas de implantação. O acesso ao Complexo Esportivo é exclusivo dos moradores do Residencial Porto Seguro I e II integrantes da associação dos moradores.',
+    },
+    whatsappMessage:
+      'Olá, Thony! Vi o Residencial Porto Seguro II (Senador Canedo · Castel Urbanismo) no site e quero receber a tabela de lançamento, os lotes de 250 e 252 m² disponíveis e agendar visita.',
+    bookWhatsappMessage:
+      'Olá, Thony! Pode me enviar o Book Digital completo (19 páginas), o mapa das Etapas 1, 2 e 3 e a tabela atualizada do Residencial Porto Seguro II em Senador Canedo?',
+    seoTitle:
+      'Residencial Porto Seguro II Senador Canedo | Lotes 250 e 252 m²',
+    seoDescription:
+      'Residencial Porto Seguro II em Senador Canedo (Castel Urbanismo, R-63.441): lotes de 250 e 252 m² sem condomínio, Complexo Esportivo e câmeras 24h SSP.',
+    faqs: [
+      [
+        'Onde fica o Residencial Porto Seguro II em Senador Canedo e quais as distâncias?',
+        'Fica na continuação do Residencial Porto Seguro I, com acesso rápido pela Rodovia GO-403 e Rotatória das Mãos Postas (R. MC 1 / Av. Terezinha Gonçalves), em Senador Canedo – GO: a 4 minutos do novo Complexo Sesi Senai, 5 minutos da UPA 24h, 6 minutos do Costa Atacadão, 7 minutos do Parque Ambiental Boa Vista e 10 minutos do Centro, IFG Campus Senador Canedo e Complexo de Saúde Salutis.',
+      ],
+      [
+        'Qual a diferença entre os lotes de 250 m² e 252 m² no Porto Seguro II?',
+        'O empreendimento oferece duas metragens estratégicas: o lote de 250 m² (10 × 25 m), medida tradicional prática para qualquer projeto residencial, e o lote de 252 m² (12 × 21 m), que entrega 12 metros de frente — ideal para valorizar a fachada, construir garagem lado a lado confortável e ampliar a iluminação natural.',
+      ],
+      [
+        'O Porto Seguro II é condomínio fechado ou loteamento aberto? Como funciona o Complexo Esportivo?',
+        'É um loteamento aberto planejado (sem taxa obrigatória de condomínio fechado), mas com dois diferenciais exclusivos: monitoramento 24h por câmeras nas avenidas pela Secretaria de Segurança Pública (SSP) e o Complexo Esportivo (campo society, quadra de areia, vestiários, academia ao ar livre e playground) de acesso exclusivo dos moradores do Residencial Porto Seguro I e II que fazem parte da associação dos moradores.',
+      ],
+      [
+        'O Residencial Porto Seguro II tem aprovação na Prefeitura e registro em cartório?',
+        'Sim. É realizado pela Castel Urbanismo (Grupo Castel, mais de 40 anos de mercado e mais de 10 mil unidades lançadas), aprovado pelo Decreto Municipal nº 2.359 e registrado sob o nº R-63.441, Livro 02, do Cartório de Registro de Imóveis de Senador Canedo – GO.',
+      ],
+      [
+        'Como consultar o preço, entrada e valor das parcelas do Porto Seguro II?',
+        'O Porto Seguro II conta com condições especiais de lançamento e parcelamento direto com a Castel Urbanismo, sem burocracia bancária. Chame Thony Oliveira no WhatsApp (62) 98529-2886 para receber a tabela vigente e simular entrada e parcelas no lote de 250 m² ou 252 m².',
       ],
     ],
   },
