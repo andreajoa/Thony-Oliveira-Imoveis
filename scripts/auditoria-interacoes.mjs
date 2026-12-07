@@ -64,6 +64,14 @@ for (const t of TELAS) {
         vw: innerWidth, vh: innerHeight,
         clicavel: !!topo && !!topo.closest('.lead-popup-close'),
         scrollX: document.documentElement.scrollWidth > innerWidth + 1,
+        titulo: (() => {
+          const h = document.querySelector('#lead-popup-title');
+          if (!h) return null;
+          const t = h.getBoundingClientRect();
+          const col = h.closest('.lead-popup-content')?.getBoundingClientRect() || card;
+          const sob = !(t.right < b.left || t.left > b.right || t.bottom < b.top || t.top > b.bottom);
+          return { cortado: t.top < col.top - 1, sobFechar: sob };
+        })(),
       };
     });
     if (r.b.t < 0 || r.b.l < 0 || r.b.r > r.vw || r.b.bo > r.vh) erro(`FECHAR fora da tela (${JSON.stringify(r.b)})`);
@@ -71,6 +79,11 @@ for (const t of TELAS) {
     if (!r.clicavel) erro('FECHAR coberto por outro elemento');
     if (r.card.t < 0 || r.card.bo > r.vh + 1) erro(`cartão do popup passa da tela (topo ${Math.round(r.card.t)}, fim ${Math.round(r.card.bo)}, tela ${r.vh})`);
     if (r.scrollX) erro('rolagem lateral com o popup aberto');
+    if (!r.titulo) erro('título do popup não encontrado');
+    else {
+      if (r.titulo.cortado) erro('título do popup cortado no topo ao abrir');
+      if (r.titulo.sobFechar) erro('título do popup fica embaixo do botão FECHAR');
+    }
 
     // 3) Clica no FECHAR (toque no celular) e confere que fechou.
     if (t.mobile) await page.locator('.lead-popup-close').tap();
