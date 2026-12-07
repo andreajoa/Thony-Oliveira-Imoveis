@@ -1351,3 +1351,55 @@ h2 em{letter-spacing:-.045em}
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   CORREÇÕES 07/12 — topo sem cobrir a seção seguinte, popup sempre cabendo
+   na tela com o FECHAR visível, botão de e-mail compacto
+   ========================================================================== */
+
+/* Topo: cresce com o conteúdo em vez de transbordar por cima de "Escolha a cidade". */
+.hero{height:auto;min-height:clamp(820px,100svh,880px)}
+@media(max-width:1220px){.hero{height:auto;min-height:740px}}
+@media(max-width:900px){.hero{min-height:700px}}
+@media(max-width:650px){.hero{min-height:0}}
+
+/* Popup: o cartão nunca passa da altura da tela; só o formulário rola por dentro. */
+.lead-popup-backdrop{align-items:center;padding:16px;overflow:hidden}
+.lead-popup-card{
+  display:flex;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:hidden;
+}
+.lead-popup-media{flex:0 0 46%;min-height:0;max-height:none}
+.lead-popup-content{flex:1 1 54%;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.lead-popup-close{
+  top:14px;right:14px;
+  height:44px;min-width:44px;
+  padding:0 16px 0 18px;
+  gap:8px;
+  font-size:11px;
+  touch-action:manipulation;
+}
+.lead-popup-close svg{width:20px;height:20px;flex:0 0 auto}
+.lead-popup-close:focus-visible{outline:3px solid #e3bc88;outline-offset:2px}
+@media(max-width:860px){
+  .lead-popup-backdrop{padding:12px}
+  .lead-popup-card{
+    flex-direction:column;
+    max-width:400px;
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - 24px);
+    border-radius:10px;
+  }
+  .lead-popup-media{flex:0 0 150px;min-height:150px;max-height:150px}
+  .lead-popup-content{flex:1 1 auto}
+  .lead-popup-close{top:10px;right:10px;height:44px;padding:0 14px 0 16px;font-size:10.5px}
+}
+
+/* Botão "Receber imóveis no e-mail": redondo e compacto (não cobre o conteúdo); o texto aparece ao passar o mouse. */
+@media(min-width:861px){
+  .popup-trigger-pill{padding:13px;border-radius:999px;gap:0}
+  .popup-trigger-pill span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s ease,margin .3s ease}
+  .popup-trigger-pill:hover span,.popup-trigger-pill:focus-visible span{max-width:260px;margin-left:9px}
+}
