@@ -1,25 +1,33 @@
 // Auditoria do site no ar (roda no GitHub Actions, nunca no Mac).
 // Abre cada página do sitemap em celular pequeno, celular, tablet e desktop e reprova se houver:
 // rolagem lateral, imagem quebrada, erro de JavaScript, arquivo com erro HTTP ou página fora do ar.
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://www.thonyoliveiraimoveis.online').replace(/\/$/, '');
-const VIEWPORTS = [
+const RAPIDO = process.env.MODO === 'rapido';
+const TODAS_TELAS = [
   { name: 'celular-360', width: 360, height: 740, isMobile: true, hasTouch: true },
   { name: 'celular-390', width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: 'tablet-768', width: 768, height: 1024, isMobile: true, hasTouch: true },
   { name: 'desktop-1440', width: 1440, height: 900, isMobile: false, hasTouch: false },
 ];
 // Domínios de terceiros que não dependem do site (análise, mapas): não reprovam a auditoria.
+// Modo rápido (diário): celular e desktop.
+const VIEWPORTS = RAPIDO ? TODAS_TELAS.filter((v) => ['celular-390', 'desktop-1440'].includes(v.name)) : TODAS_TELAS;
 const IGNORE = /google-analytics|googletagmanager|doubleclick|facebook|clarity|hotjar|\/_nc\/insights/i;
 
 const sitemap = await (await fetch(`${SITE}/sitemap.xml`)).text();
 const urls = [...new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()))]
   .map((u) => u.replace(/^https?:\/\/[^/]+/, SITE));
 if (!urls.length) throw new Error('sitemap.xml sem URLs');
+// Modo rápido: início + 1 empreendimento + 1 página por cidade.
+if (RAPIDO) {
+  const pick = (re) => urls.find((u) => re.test(u.replace(SITE, '')));
+  urls.splice(0, urls.length, ...[SITE + '/', pick(/^\/empreendimentos\/[^/]+\/$/), pick(/^\/explorar\/[^/]+\/$/)].filter(Boolean));
+}
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' }); // Chrome já instalado no servidor do GitHub
 const failures = [];
 const slow = [];
 let checks = 0;
@@ -108,7 +116,7 @@ for (const vp of VIEWPORTS) {
 await browser.close();
 
 const lines = [
-  `# Auditoria do site — ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+  `# Auditoria do site (${RAPIDO ? 'rápida' : 'completa'}) — ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
   '',
   `- Páginas no sitemap: **${urls.length}** · telas: ${VIEWPORTS.map((v) => v.name).join(', ')}`,
   `- Verificações: **${checks}** · com problema: **${failures.length}** · lentas (>8 s): **${slow.length}**`,

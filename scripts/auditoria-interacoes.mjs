@@ -1,10 +1,11 @@
 // Testes de interação no site no ar (GitHub Actions): popup fecha pelo botão FECHAR em toda tela,
 // e o topo da página não cobre a seção "Escolha a cidade". Salva prints em ./prints.
-import { chromium, devices } from 'playwright';
+import { chromium, devices } from 'playwright-core';
 import fs from 'node:fs';
 
 const SITE = (process.env.SITE_URL || 'https://www.thonyoliveiraimoveis.online').replace(/\/$/, '');
-const TELAS = [
+const RAPIDO = process.env.MODO === 'rapido';
+const TODAS_TELAS = [
   { name: 'iphone-se', width: 375, height: 560, mobile: true },
   { name: 'celular-360', width: 360, height: 640, mobile: true },
   { name: 'iphone-14', width: 390, height: 664, mobile: true },
@@ -14,8 +15,10 @@ const TELAS = [
   { name: 'notebook-1366', width: 1366, height: 657, mobile: false },
   { name: 'desktop-1920', width: 1920, height: 960, mobile: false },
 ];
+// Modo rápido (diário): um celular e um notebook.
+const TELAS = RAPIDO ? TODAS_TELAS.filter((t) => ['iphone-14', 'notebook-1366'].includes(t.name)) : TODAS_TELAS;
 fs.mkdirSync('prints', { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 const falhas = [];
 const ok = [];
 

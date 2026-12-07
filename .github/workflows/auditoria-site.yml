@@ -5,8 +5,13 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    - cron: "17 9 * * *" # todo dia às 06:17 de Brasília
+    - cron: "17 9 * * *" # todo dia 06:17 (Brasília): teste rápido (< 1 min)
+    - cron: "47 9 * * 1" # segunda 06:47 (Brasília): teste completo
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "rapido ou completo"
+        default: completo
 permissions:
   contents: read
 concurrency:
@@ -14,11 +19,13 @@ concurrency:
   cancel-in-progress: true
 env:
   SITE_URL: https://www.thonyoliveiraimoveis.online
+  # Completo depois de cada publicação e às segundas; rápido nos outros dias.
+  MODO: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 9 * * *') && 'rapido' || (github.event.inputs.modo || 'completo') }}
 jobs:
   paginas:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,11 +33,10 @@ jobs:
       - name: Esperar a nova versão entrar no ar
         if: github.event_name == 'workflow_run'
         run: sleep 60
-      - name: Instalar navegador de teste
+      - name: Preparar teste (usa o Chrome já instalado no servidor)
         run: |
           mkdir -p "$RUNNER_TEMP/aud" && cd "$RUNNER_TEMP/aud"
-          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
-          npx playwright install --with-deps chromium
+          npm init -y >/dev/null && npm i playwright-core@1.49.1 >/dev/null
       - name: Abrir todas as páginas do sitemap em 4 tamanhos de tela
         run: |
           cp scripts/auditoria-site.mjs "$RUNNER_TEMP/aud/"
@@ -46,11 +52,10 @@ jobs:
       - name: Esperar a nova versão entrar no ar
         if: github.event_name == 'workflow_run'
         run: sleep 60
-      - name: Instalar navegador de teste
+      - name: Preparar teste (usa o Chrome já instalado no servidor)
         run: |
           mkdir -p "$RUNNER_TEMP/aud" && cd "$RUNNER_TEMP/aud"
-          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
-          npx playwright install --with-deps chromium
+          npm init -y >/dev/null && npm i playwright-core@1.49.1 >/dev/null
       - name: Popup fecha pelo FECHAR em 8 telas e topo não cobre a busca
         run: |
           cp scripts/auditoria-interacoes.mjs "$RUNNER_TEMP/aud/"
@@ -62,7 +67,7 @@ jobs:
           path: ${{ runner.temp }}/aud/prints/
           retention-days: 14
   velocidade:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'schedule' && github.event.schedule == '17 9 * * *') && github.event.inputs.modo != 'rapido'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
