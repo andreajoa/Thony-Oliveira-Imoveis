@@ -65,3 +65,16 @@ jobs:
               jq -r --arg t "$tela" '"| \(.finalDisplayedUrl|sub("https://[^/]+";"")) | \($t) | \((.categories.performance.score*100)|round) | \((.categories.accessibility.score*100)|round) | \((.categories["best-practices"].score*100)|round) | \((.categories.seo.score*100)|round) | \(.audits["largest-contentful-paint"].displayValue) | \(.audits["cumulative-layout-shift"].displayValue) |"' "$f"
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          {
+            echo
+            echo "### Maior conteúdo da tela (LCP) no celular"
+            for f in m_*.json; do
+              [ -s "$f" ] || continue
+              jq -r '"- \(.finalDisplayedUrl|sub("https://[^/]+";"")): `\(.audits["largest-contentful-paint-element"].details.items[0].items[0].node.snippet // "?" | .[0:160])`"' "$f"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: "*.json"
+          retention-days: 14

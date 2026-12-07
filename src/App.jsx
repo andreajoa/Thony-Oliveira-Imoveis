@@ -38,6 +38,11 @@ import {
   Teaser,
 } from './retention.jsx';
 
+// Fotos do topo em tamanho de celular via redimensionamento da NexaCloud (/_nc/image, cache na Cloudflare).
+// O srcset precisa ser idêntico ao <link rel="preload"> do index.html para o navegador reaproveitar o download.
+const HERO_SRCSET_PINHEIROS = '/_nc/image?url=/empreendimentos/condominio-pinheiros/01-portaria.webp&w=480&q=72 480w, /_nc/image?url=/empreendimentos/condominio-pinheiros/01-portaria.webp&w=828&q=72 828w, /_nc/image?url=/empreendimentos/condominio-pinheiros/01-portaria.webp&w=1280&q=72 1280w, /empreendimentos/condominio-pinheiros/01-portaria.webp 1600w';
+const HERO_SRCSET_NORONHA = '/_nc/image?url=/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp&w=480&q=72 480w, /_nc/image?url=/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp&w=828&q=72 828w, /_nc/image?url=/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp&w=1280&q=72 1280w, /empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp 1600w';
+
 const wa = (import.meta.env.VITE_WHATSAPP_NUMBER || WHATSAPP_DEFAULT).replace(/\D/g, '');
 const creci = (import.meta.env.VITE_CRECI || '').trim();
 
@@ -328,14 +333,20 @@ function Hero({ onQuickSelectCity }) {
         <img
           className={'hero-door hero-door-layer ' + (!showNoronhaPhoto ? 'is-visible' : '')}
           src="/empreendimentos/condominio-pinheiros/01-portaria.webp"
+          srcSet={HERO_SRCSET_PINHEIROS}
+          sizes="(max-width: 960px) 100vw, 50vw"
           alt="Portaria com segurança 24h do Condomínio Horizontal Pinheiros em Goianira"
           fetchPriority="high"
+          decoding="async"
         />
         <img
           className={'hero-door hero-door-layer ' + (showNoronhaPhoto ? 'is-visible' : '')}
           src="/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp"
+          srcSet={HERO_SRCSET_NORONHA}
+          sizes="(max-width: 960px) 100vw, 50vw"
           alt="Piscina adulto tipo praia do Portal do Sol Noronha Condomínio Resort em Senador Canedo"
-          loading="eager"
+          fetchPriority="low"
+          decoding="async"
         />
         <div className="hero-photo-shade" />
         <div className="hero-topmark">
