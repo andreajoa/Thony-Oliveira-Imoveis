@@ -1397,9 +1397,31 @@ h2 em{letter-spacing:-.045em}
   .lead-popup-close{top:10px;right:10px;height:44px;padding:0 14px 0 16px;font-size:10.5px}
 }
 
+/* Coluna do formulário: centraliza só quando sobra espaço (com justify-content:center o topo ficava cortado e inalcançável). */
+.lead-popup-content{justify-content:flex-start;padding-top:66px}
+.lead-popup-content>:first-child{margin-top:auto}
+.lead-popup-content>:last-child{margin-bottom:auto}
+@media(max-width:860px){
+  .lead-popup-content{padding-top:16px}
+  /* Faixa da foto no celular: só nome e preço do destaque, sem selo escondido atrás do FECHAR. */
+  .lead-popup-media-overlay{justify-content:flex-end;padding:10px 12px}
+  .lead-popup-top-badges{display:none}
+  .lead-popup-featured-box small{display:none}
+  .lead-popup-featured-box h3{margin:0 0 2px}
+}
+
 /* Botão "Receber imóveis no e-mail": redondo e compacto (não cobre o conteúdo); o texto aparece ao passar o mouse. */
 @media(min-width:861px){
   .popup-trigger-pill{padding:13px;border-radius:999px;gap:0}
   .popup-trigger-pill span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s ease,margin .3s ease}
   .popup-trigger-pill:hover span,.popup-trigger-pill:focus-visible span{max-width:260px;margin-left:9px}
 }
+
+/* Velocidade no celular (07/12): seções abaixo da dobra só são montadas quando chegam perto da tela.
+   "auto" faz o navegador lembrar a altura real depois da primeira vez, para a rolagem não pular. */
+.listings-section{content-visibility:auto;contain-intrinsic-size:auto 2400px}
+.compare-section{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.categories-section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.about-section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.keyword-section{content-visibility:auto;contain-intrinsic-size:auto 1300px}
+.faq-section{content-visibility:auto;contain-intrinsic-size:auto 1100px}
