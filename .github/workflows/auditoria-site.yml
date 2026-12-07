@@ -1,0 +1,67 @@
+name: Auditoria do site (celular, tablet, desktop e velocidade)
+on:
+  workflow_run:
+    workflows: [Deploy NexaCloud]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *" # todo dia às 06:17 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auditoria-site
+  cancel-in-progress: true
+env:
+  SITE_URL: https://www.thonyoliveiraimoveis.online
+jobs:
+  paginas:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Esperar a nova versão entrar no ar
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Instalar navegador de teste
+        run: |
+          mkdir -p "$RUNNER_TEMP/aud" && cd "$RUNNER_TEMP/aud"
+          npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: Abrir todas as páginas do sitemap em 4 tamanhos de tela
+        run: |
+          cp scripts/auditoria-site.mjs "$RUNNER_TEMP/aud/"
+          cd "$RUNNER_TEMP/aud" && node auditoria-site.mjs
+  velocidade:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Esperar a nova versão entrar no ar
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Lighthouse (celular e desktop)
+        run: |
+          npm i -g lighthouse@12.2.1 >/dev/null
+          run() { lighthouse "$1" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,accessibility,best-practices,seo $2 --output=json --output-path="$3.json" >/dev/null || true; }
+          for p in "/" "/empreendimentos/condominio-pinheiros-goianira/" "/explorar/imoveis-em-goiania/"; do
+            slug=$(echo "$p" | tr '/' '_')
+            run "$SITE_URL$p" "--form-factor=mobile" "m$slug"
+            run "$SITE_URL$p" "--preset=desktop" "d$slug"
+          done
+          {
+            echo "# Velocidade (Lighthouse)"
+            echo
+            echo "| Página | Tela | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS |"
+            echo "|---|---|---|---|---|---|---|---|"
+            for f in m_*.json d_*.json; do
+              [ -s "$f" ] || continue
+              tela=$([ "${f:0:1}" = m ] && echo celular || echo desktop)
+              jq -r --arg t "$tela" '"| \(.finalDisplayedUrl|sub("https://[^/]+";"")) | \($t) | \((.categories.performance.score*100)|round) | \((.categories.accessibility.score*100)|round) | \((.categories["best-practices"].score*100)|round) | \((.categories.seo.score*100)|round) | \(.audits["largest-contentful-paint"].displayValue) | \(.audits["cumulative-layout-shift"].displayValue) |"' "$f"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
