@@ -136,7 +136,7 @@ if (fs.existsSync(homeFile)) {
       },
       {
         '@type': 'ItemList',
-        name: `${EMPREENDIMENTOS.length} Empreendimentos Imobiliários em Goiânia e Região Metropolitana — Thony Oliveira Imóveis`,
+        name: `Empreendimentos Imobiliários em Goiânia e Região Metropolitana — Thony Oliveira Imóveis`,
         itemListElement: EMPREENDIMENTOS.map((e, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
@@ -154,7 +154,7 @@ if (fs.existsSync(homeFile)) {
             name: 'Quais cidades da Grande Goiânia a Thony Oliveira Imóveis atende?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Atendemos diretamente Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e o Eixo da GO-020, com ${EMPREENDIMENTOS.length} empreendimentos registrados em cartório.`,
+              text: `Atendemos diretamente Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e o Eixo da GO-020, com empreendimentos registrados em cartório.`,
             },
           },
           {
@@ -178,7 +178,7 @@ if (fs.existsSync(homeFile)) {
             name: 'É possível comprar lote com parcelamento direto com a urbanizadora sem banco?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Sim. Todos os ${EMPREENDIMENTOS.length} empreendimentos contam com matrícula registrada no CRI competente e financiamento direto com a urbanizadora em até 240 a 360 meses, sem burocracia bancária.`,
+              text: `Sim. Todos os empreendimentos contam com matrícula registrada no CRI competente e financiamento direto com a urbanizadora em até 240 a 360 meses, sem burocracia bancária.`,
             },
           },
         ],
@@ -205,7 +205,7 @@ if (fs.existsSync(homeFile)) {
 
   homeHtml = homeHtml.replace(
     '<div id="root"></div>',
-    `<div id="root"><main><section><h1>Thony Oliveira Imóveis: ${EMPREENDIMENTOS.length} Condomínios Fechados e Loteamentos em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Região</h1><p>Consultoria imobiliária com registro em cartório verificável em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e Eixo GO-020. Curadoria: Thony Oliveira · Atualizado em <time datetime="${UPDATED_ISO}">${UPDATED_LABEL}</time> · WhatsApp ${WHATSAPP_SHOWN}.</p><h2>Quadro comparativo dos ${EMPREENDIMENTOS.length} empreendimentos em comercialização</h2><table><thead><tr><th>Empreendimento</th><th>Cidade / Região</th><th>Modalidade</th><th>Lotes e Metragem</th><th>Condição Referencial</th></tr></thead><tbody>${devRowsHtml}</tbody></table><h2>Cidades atendidas na Região Metropolitana de Goiânia</h2><ul>${cityLinksHtml}</ul></section></main></div>`
+    `<div id="root"><main><section><h1>Condomínios Fechados e Loteamentos Abertos em Goiânia e Região Metropolitana — Thony Oliveira Imóveis</h1><p>Consultoria imobiliária com registro em cartório verificável em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de Goiás e Eixo GO-020. Curadoria: Thony Oliveira · Atualizado em <time datetime="${UPDATED_ISO}">${UPDATED_LABEL}</time> · WhatsApp ${WHATSAPP_SHOWN}.</p><h2>Quadro comparativo dos empreendimentos em comercialização</h2><table><thead><tr><th>Empreendimento</th><th>Cidade / Região</th><th>Modalidade</th><th>Lotes e Metragem</th><th>Condição Referencial</th></tr></thead><tbody>${devRowsHtml}</tbody></table><h2>Cidades atendidas na Região Metropolitana de Goiânia</h2><ul>${cityLinksHtml}</ul></section></main></div>`
   );
   fs.writeFileSync(homeFile, homeHtml);
 }
@@ -634,9 +634,9 @@ const exploreData = [
   [
     'imoveis-em-goias',
     'Imóveis, Lotes e Condomínios Fechados em Goiás (Guia Completo)',
-    'Compare 13 condomínios horizontais fechados, chácaras planejadas e loteamentos registrados em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020.',
+    'Compare condomínios horizontais fechados, chácaras planejadas e loteamentos registrados em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020.',
     'O mercado imobiliário de Goiás lidera a valorização no Centro-Oeste com quatro eixos complementares na Grande Goiânia: (1) Região Norte de Goiânia (Villagio Siena na GO-080, Villagio Vêneto ao lado do Passeio das Águas e Parque Universitário colado à UFG), (2) Senador Canedo e Corredor GO-020 / GO-403 (Portal do Sol Noronha Resort, La Vie D’Or, Residencial Porto Seguro II da Castel Urbanismo e Gran Lago), (3) Eixo verde da GO-462 em Santo Antônio de Goiás (terrenos de 600 a 1.770 m² no Aldeia Santo Antônio, Fazenda Terra Vermelha e Gran Reserva Itália) e (4) Eixo duplicado da GO-070 em Goianira (Condomínio Pinheiros, Terraví Ipês e Flora Nogueira).',
-    'Todos os 13 empreendimentos da curadoria Thony Oliveira contam com matrícula registrada em Cartório de Registro de Imóveis e financiamento direto com a urbanizadora.',
+    'Todos os empreendimentos da curadoria Thony Oliveira contam com matrícula registrada em Cartório de Registro de Imóveis e financiamento direto com a urbanizadora.',
     '/empreendimentos/portal-do-sol-noronha/01-portaria.webp',
     [
       'portal-do-sol-noronha',
@@ -651,7 +651,7 @@ const exploreData = [
     'loteamentos-em-goias',
     'Loteamentos Planejados e Condomínios Fechados em Goiás',
     'Diferenças entre loteamento aberto sem taxa condominial e condomínio fechado de alto padrão em Goiás, com parcelas referenciais a partir de R$ 481,76*.',
-    'Em Goiás, a escolha entre loteamento aberto sem taxa obrigatória de condomínio (Residencial Porto Seguro II em Senador Canedo, Residencial Parque Universitário em Goiânia e Residencial Flora Nogueira em Goianira) e condomínio horizontal fechado (10 opções como Portal do Sol Noronha, Gran Lago, La Vie D’Or, Villagio Siena, Villagio Vêneto, Aldeia Santo Antônio, Fazenda Terra Vermelha, Gran Reserva Itália, Pinheiros e Terraví Ipês) define custo mensal, regras construtivas e potencial de valorização.',
+    'Em Goiás, a escolha entre loteamento aberto sem taxa obrigatória de condomínio (Residencial Porto Seguro II em Senador Canedo, Residencial Parque Universitário em Goiânia e Residencial Flora Nogueira em Goianira) e condomínio horizontal fechado (como Portal do Sol Noronha, Gran Lago, La Vie D’Or, Villagio Siena, Villagio Vêneto, Aldeia Santo Antônio, Fazenda Terra Vermelha, Gran Reserva Itália, Pinheiros e Terraví Ipês) define custo mensal, regras construtivas e potencial de valorização.',
     'Compare infraestrutura já executada, metragem dos terrenos (de 230 m² até 1.770 m²) e planos diretos sem banco.',
     '/empreendimentos/porto-seguro-ii/01-complexo-esportivo-aereo.webp',
     ['porto-seguro-ii', 'flora-nogueira', 'parque-universitario', 'gran-lago', 'portal-do-sol-noronha', 'condominio-pinheiros'],
@@ -675,8 +675,8 @@ const exploreData = [
   [
     'imoveis-em-goiania',
     'Condomínios Fechados e Lotes em Goiânia (Passeio das Águas, GO-080 e UFG)',
-    'Conheça 3 empreendimentos registrados dentro do município de Goiânia: Condomínio Villagio Vêneto, Condomínio Villagio Siena e Residencial Parque Universitário.',
-    'Comprar terreno dentro do limite territorial de Goiânia tornou-se cada vez mais raro e valorizado. Na Região Norte da capital, três projetos registrados no 2º CRI de Goiânia atendem perfis distintos: o Villagio Vêneto (ao lado do Shopping Passeio das Águas e Havan, apenas 335 lotes com +201 mil m² de APP e verde), o Villagio Siena (na GO-080, com piscina coberta semiolímpica aquecida e 2 portarias faciais) e o loteamento aberto Parque Universitário (vizinho ao Campus Samambaia da UFG, com 480 lotes residenciais e 48 comerciais).',
+    'Conheça os empreendimentos registrados dentro do município de Goiânia: Condomínio Villagio Vêneto, Condomínio Villagio Siena e Residencial Parque Universitário.',
+    'Comprar terreno dentro do limite territorial de Goiânia tornou-se cada vez mais raro e valorizado. Na Região Norte da capital, os projetos registrados no 2º CRI de Goiânia atendem perfis distintos: o Villagio Vêneto (ao lado do Shopping Passeio das Águas e Havan, apenas 335 lotes com +201 mil m² de APP e verde), o Villagio Siena (na GO-080, com piscina coberta semiolímpica aquecida e 2 portarias faciais) e o loteamento aberto Parque Universitário (vizinho ao Campus Samambaia da UFG, com 480 lotes residenciais e 48 comerciais).',
     'Compare Villagio Siena (a partir de R$ 823,68*), Villagio Vêneto (a partir de R$ 1.061,77*) e Parque Universitário (a partir de R$ 990/m²).',
     '/empreendimentos/villagio-veneto/01-portaria.webp',
     ['villagio-siena', 'villagio-veneto', 'parque-universitario'],
@@ -693,9 +693,9 @@ const exploreData = [
   [
     'imoveis-em-senador-canedo',
     'Condomínios Fechados e Lotes em Senador Canedo (GO-020, Av. Progresso e GO-403)',
-    'Compare 3 empreendimentos registrados no CRI de Senador Canedo: Portal do Sol Noronha Resort, La Vie D’Or e o bairro planejado Residencial Porto Seguro II.',
+    'Compare os empreendimentos registrados no CRI de Senador Canedo: Portal do Sol Noronha Resort, La Vie D’Or e o bairro planejado Residencial Porto Seguro II.',
     'Senador Canedo reúne hoje dois vetores complementares para morar ou investir ao lado de Goiânia: na Av. Progresso e Região da GO-020 (a 8–15 min do Alpha Mall e Flamboyant), destacam-se os condomínios fechados de alto padrão Portal do Sol Noronha (Rizzo + Trinus.Co, Matrícula R-4 57.849, piscina praia, 6 quadras de areia, Lote + Casa e Áreas Comerciais) e La Vie D’Or (Teriva + Castel + Grupo Mauá, Matrícula 65.107, arquitetura de Luis Capote e Tour 360°). Já no eixo da GO-403 e Rotatória das Mãos Postas (a 4 min do Sesi Senai e 6 min do Costa Atacadão), o Residencial Porto Seguro II (Castel Urbanismo, Decreto 2.359 e Registro R-63.441 no CRI de Senador Canedo) entrega terrenos de 250 m² (10×25 m) e 252 m² (12×21 m) sem taxa de condomínio, com Complexo Esportivo exclusivo da associação de moradores, ciclovia e monitoramento 24h pela Secretaria de Segurança Pública.',
-    'Três opções com matrícula registrada em Senador Canedo — do bairro planejado sem condomínio ao resort de alto padrão a 15 min do Flamboyant.',
+    'Opções com matrícula registrada em Senador Canedo — do bairro planejado sem condomínio ao resort de alto padrão a 15 min do Flamboyant.',
     '/empreendimentos/portal-do-sol-noronha/02-piscina-praia.webp',
     ['portal-do-sol-noronha', 'porto-seguro-ii', 'la-vie-dor', 'gran-lago'],
   ],
@@ -747,8 +747,8 @@ const exploreData = [
   [
     'condominios-e-lotes-em-santo-antonio-de-goias',
     'Condomínios Fechados e Lotes em Santo Antônio de Goiás (Eixo GO-462)',
-    'Compare 3 condomínios fechados de terrenos amplos (600 a 1.770 m²) em Santo Antônio de Goiás, a 12–18 min da UFG: Aldeia Santo Antônio, Terra Vermelha e Gran Reserva Itália.',
-    'Impulsionada pelas obras de duplicação e restauração dos 16 km da GO-462 entre o Campus Samambaia da UFG e Santo Antônio de Goiás, a cidade tornou-se o principal polo de condomínios de campo e terrenos generosos da Grande Goiânia. Compare três projetos registrados em cartório: (1) Aldeia Santo Antônio — Residencial dos Ipês (Tropical Urbanismo, Matrícula R-4 4.313, lotes de 600 a 1.770 m², +183 mil m² de mata e 8.400 m² de lagos, a partir de R$ 523,43*), (2) Fazenda Terra Vermelha (Grupo Orla + legado Orlando Morais e Gloria Pires, Matrícula R6-786, lotes de 1.000 a 1.472 m², a partir de R$ 547,82*) e (3) Gran Reserva Itália (Rizzo Urbanismo, Matrícula R-6 nº 78, apenas 158 lotes de 900 a 1.334 m², a partir de R$ 523,37*).',
+    'Compare os condomínios fechados de terrenos amplos (600 a 1.770 m²) em Santo Antônio de Goiás, a 12–18 min da UFG: Aldeia Santo Antônio, Terra Vermelha e Gran Reserva Itália.',
+    'Impulsionada pelas obras de duplicação e restauração dos 16 km da GO-462 entre o Campus Samambaia da UFG e Santo Antônio de Goiás, a cidade tornou-se o principal polo de condomínios de campo e terrenos generosos da Grande Goiânia. Compare os projetos registrados em cartório: (1) Aldeia Santo Antônio — Residencial dos Ipês (Tropical Urbanismo, Matrícula R-4 4.313, lotes de 600 a 1.770 m², +183 mil m² de mata e 8.400 m² de lagos, a partir de R$ 523,43*), (2) Fazenda Terra Vermelha (Grupo Orla + legado Orlando Morais e Gloria Pires, Matrícula R6-786, lotes de 1.000 a 1.472 m², a partir de R$ 547,82*) e (3) Gran Reserva Itália (Rizzo Urbanismo, Matrícula R-6 nº 78, apenas 158 lotes de 900 a 1.334 m², a partir de R$ 523,37*).',
     'Terrenos 2x a 5x maiores que o padrão urbano com parcelas na faixa de R$ 523 a R$ 548* e a 12–18 minutos da UFG.',
     '/empreendimentos/aldeia-santo-antonio/01-portaria.webp',
     ['aldeia-santo-antonio', 'terra-vermelha', 'gran-reserva-italia'],
@@ -810,7 +810,7 @@ const exploreData = [
   [
     'lotes-regiao-norte-goiania',
     'Lotes e Condomínios na Região Norte de Goiânia (UFG, GO-080 e Passeio das Águas)',
-    'Compare 3 projetos registrados na Região Norte de Goiânia: Villagio Siena, Villagio Vêneto e Residencial Parque Universitário.',
+    'Compare os projetos registrados na Região Norte de Goiânia: Villagio Siena, Villagio Vêneto e Residencial Parque Universitário.',
     'A Região Norte é hoje o vetor mais completo dentro da capital goiana, reunindo o Campus Samambaia da UFG, o Shopping Passeio das Águas, o Aeroporto Santa Genoveva e fácil acesso à Perimetral Norte e GO-080. Aqui você encontra tanto condomínios fechados de alto padrão da linha Villagio (Siena e Vêneto) quanto lotes residenciais e comerciais sem taxa de condomínio no Parque Universitário.',
     'Alta liquidez para moradia própria, construção para venda ou renda universitária.',
     '/empreendimentos/parque-universitario/02-aerea-quadras.webp',
@@ -881,7 +881,7 @@ const exploreData = [
     'financiamento-direto-lote-goiania-goianira',
     'Lotes com Parcelamento Direto com a Urbanizadora (Sem Banco) na Grande Goiânia',
     'Veja como funciona a compra de lote financiado direto com a incorporadora em até 360 meses, com parcelas iniciais a partir de R$ 481,76* e condições especiais de lançamento.',
-    'Nos 13 empreendimentos comercializados pela Thony Oliveira Imóveis não há necessidade de financiamento bancário: o contrato é firmado diretamente com grandes urbanizadoras (Castel Urbanismo, Rizzo, Tropical, BrDU, Teriva, Grupo Orla, Urbanizamos, Terrano, Landcorp/Ética e MAC), com opções de planos Gradiente, Price, com ou sem balões anuais/semestrais, ou condições especiais de lançamento como no Residencial Porto Seguro II em Senador Canedo.',
+    'Nos empreendimentos comercializados pela Thony Oliveira Imóveis não há necessidade de financiamento bancário: o contrato é firmado diretamente com grandes urbanizadoras (Castel Urbanismo, Rizzo, Tropical, BrDU, Teriva, Grupo Orla, Urbanizamos, Terrano, Landcorp/Ética e MAC), com opções de planos Gradiente, Price, com ou sem balões anuais/semestrais, ou condições especiais de lançamento como no Residencial Porto Seguro II em Senador Canedo.',
     'Solicite simulação personalizada no WhatsApp (62) 98529-2886.',
     '/empreendimentos/gran-lago/06-espaco-gourmet.webp',
     ['porto-seguro-ii', 'flora-nogueira', 'gran-lago', 'gran-reserva-italia', 'aldeia-santo-antonio', 'condominio-pinheiros'],
@@ -889,8 +889,8 @@ const exploreData = [
   [
     'melhores-condominios-horizontais-goiania-regiao',
     'Melhores Condomínios Horizontais em Goiânia e Região Metropolitana (Comparativo)',
-    'Compare 10 condomínios fechados registrados em Goiânia, Senador Canedo, Goianira, Santo Antônio de Goiás e Eixo GO-020.',
-    'Reunimos em um só lugar 10 condomínios horizontais fechados para todos os estilos de vida: resorts urbanos próximos ao Flamboyant (Portal do Sol Noronha, La Vie D’Or e Gran Lago), alto padrão dentro de Goiânia (Villagio Siena e Villagio Vêneto), refúgios de lotes gigantes de 600 a 1.770 m² na GO-462 (Aldeia Santo Antônio, Fazenda Terra Vermelha e Gran Reserva Itália) e campeões de custo-benefício na GO-070 (Condomínio Pinheiros e Terraví Ipês).',
+    'Compare os condomínios fechados registrados em Goiânia, Senador Canedo, Goianira, Santo Antônio de Goiás e Eixo GO-020.',
+    'Reunimos em um só lugar condomínios horizontais fechados para todos os estilos de vida: resorts urbanos próximos ao Flamboyant (Portal do Sol Noronha, La Vie D’Or e Gran Lago), alto padrão dentro de Goiânia (Villagio Siena e Villagio Vêneto), refúgios de lotes gigantes de 600 a 1.770 m² na GO-462 (Aldeia Santo Antônio, Fazenda Terra Vermelha e Gran Reserva Itália) e campeões de custo-benefício na GO-070 (Condomínio Pinheiros e Terraví Ipês).',
     'Compare metragem, itens de lazer, Tour 360° e valor de parcela antes de agendar sua visita.',
     '/empreendimentos/portal-do-sol-noronha/03-quadras-areia.webp',
     [
@@ -905,7 +905,7 @@ const exploreData = [
   [
     'imoveis-em-goianira',
     'Imóveis, Condomínios e Lotes em Goianira (Eixo GO-070)',
-    'Conheça os 3 empreendimentos registrados no CRI de Goianira: Condomínio Pinheiros, Condomínio Terraví Ipês e Residencial Flora Nogueira.',
+    'Conheça os empreendimentos registrados no CRI de Goianira: Condomínio Pinheiros, Condomínio Terraví Ipês e Residencial Flora Nogueira.',
     'Goianira consolidou-se como o vetor noroeste preferido de quem busca proximidade ao Portal Shopping (15–19 min) e ao HUGOL (16–18 min) por pista duplicada, pagando muito menos por metro quadrado.',
     'Compare Pinheiros (R$ 654,19*), Terraví Ipês (R$ 697,76*) e Flora Nogueira (R$ 481,76*).',
     '/empreendimentos/condominio-pinheiros/01-portaria.webp',
@@ -951,7 +951,7 @@ const exploreData = [
     'casas-em-condominio-fechado-goiania',
     'Construir Casa ou Comprar Lote + Casa em Condomínio Fechado na Grande Goiânia',
     'Conheça a modalidade Lote + Casa de alto padrão no Portal do Sol Noronha (5 plantas de 125 a 190 m²) e terrenos prontos para projetar sua residência.',
-    'No Portal do Sol Noronha (Senador Canedo, a 15 min do Flamboyant) você pode adquirir apenas o lote ou contratar opcionalmente Lote + Casa com 5 plantas assinadas (3 ou 4 suítes e piscina aquecida), além de comparar mais 9 condomínios fechados na Grande Goiânia.',
+    'No Portal do Sol Noronha (Senador Canedo, a 15 min do Flamboyant) você pode adquirir apenas o lote ou contratar opcionalmente Lote + Casa com 5 plantas assinadas (3 ou 4 suítes e piscina aquecida), além de comparar outros condomínios fechados na Grande Goiânia.',
     'Veja em nossa página inicial a experiência interativa de construção em 2 pavimentos.',
     '/empreendimentos/portal-do-sol-noronha/05-salao-festas.webp',
     ['portal-do-sol-noronha', 'villagio-siena', 'la-vie-dor', 'condominio-pinheiros'],
@@ -1114,7 +1114,7 @@ function renderExplorePage(r, index) {
     ],
     [
       'Como funciona o parcelamento direto com a urbanizadora sem banco?',
-      `Todos os ${EMPREENDIMENTOS.length} empreendimentos do portfólio da Thony Oliveira Imóveis oferecem financiamento próprio direto com a incorporadora/urbanizadora (planos em até 240 a 360 meses, opções com ou sem balões e entrada facilitada), sem burocracia bancária.`,
+      `Todos os empreendimentos do portfólio da Thony Oliveira Imóveis oferecem financiamento próprio direto com a incorporadora/urbanizadora (planos em até 240 a 360 meses, opções com ou sem balões e entrada facilitada), sem burocracia bancária.`,
     ],
   ];
 
@@ -1163,7 +1163,7 @@ function renderExplorePage(r, index) {
   );
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17382e"><meta name="robots" content="${robots}"><meta name="author" content="Thony Oliveira Imóveis"><meta name="geo.region" content="BR-GO"><meta name="geo.placename" content="Goiânia e Região Metropolitana, Goiás"><meta name="geo.position" content="-16.6869;-49.2648"><title>${escapeHtml(title)} | Thony Oliveira Imóveis</title><meta name="description" content="${escapeHtml(description)}">${canonical}<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Thony Oliveira Imóveis"><meta property="og:url" content="${fullUrl}"><meta property="og:title" content="${escapeHtml(title)} | Thony Oliveira Imóveis"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:image" content="${site}${image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)} | Thony Oliveira Imóveis"><meta name="twitter:description" content="${escapeHtml(description)}"><meta name="twitter:image" content="${site}${image}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet"><link rel="stylesheet" href="/landing.css">${SPLASH_STYLE}<script type="application/ld+json">${schemaGraph}</script></head>
-<body>${SPLASH_BODY}<header><a href="/" class="brand"><span class="badge">T·O</span><span><b>THONY OLIVEIRA</b><small>IMÓVEIS · GOIÂNIA &amp; REGIÃO METROPOLITANA</small></span></a><nav><a href="/">Início</a><a href="/#imoveis">${EMPREENDIMENTOS.length} Empreendimentos</a><a href="/#comparativo">Comparativo</a><a href="${waHref}" class="nav-contact" target="_blank" rel="noopener noreferrer">WhatsApp ${WHATSAPP_SHOWN} ↗</a></nav></header>
+<body>${SPLASH_BODY}<header><a href="/" class="brand"><span class="badge">T·O</span><span><b>THONY OLIVEIRA</b><small>IMÓVEIS · GOIÂNIA &amp; REGIÃO METROPOLITANA</small></span></a><nav><a href="/">Início</a><a href="/#imoveis">Empreendimentos</a><a href="/#comparativo">Comparativo</a><a href="${waHref}" class="nav-contact" target="_blank" rel="noopener noreferrer">WhatsApp ${WHATSAPP_SHOWN} ↗</a></nav></header>
 <main>
 <section class="hero"><div class="hero-content"><p class="eyebrow">GRANDE GOIÂNIA &amp; GOIÁS · GUIA REGIONAL</p><p class="breadcrumbs"><a href="/">Início</a> / <a href="/explorar/imoveis-em-goias/">Goiás</a> / ${escapeHtml(title)}</p><h1>${escapeHtml(title)}<em>.</em></h1><p class="lead">${escapeHtml(description)}</p><a class="cta" href="${waHref}" target="_blank" rel="noopener noreferrer">RECEBER TABELAS NO WHATSAPP ↗</a></div><div class="hero-photo"><img src="${image}" alt="${escapeHtml(title)}"><span>THONY OLIVEIRA IMÓVEIS · GOIÁS</span></div></section>
 <section class="featured-devs"><p class="eyebrow">OPÇÕES REAIS REGISTRADAS EM CARTÓRIO</p><h2>Empreendimentos recomendados para este perfil.</h2><div class="dev-mini-grid">${devsHtml}</div></section>
@@ -1373,7 +1373,7 @@ const llmsSummary = `# Thony Oliveira Imóveis — Goiânia e Região Metropolit
 - Cobertura estadual: ${GOIAS_CITIES.join(', ')} (BR-GO)
 - Atualizado em: ${UPDATED_ISO}
 
-## ${EMPREENDIMENTOS.length} Empreendimentos Oficiais em Comercialização
+## Empreendimentos Oficiais em Comercialização
 
 ${EMPREENDIMENTOS.map(
   (e) =>
@@ -1391,10 +1391,10 @@ ${exploreData
 ${LONGTAIL.map((p) => `- [${p.title}](${site}${p.path}): ${p.description}`).join('\n')}
 
 ## Versão completa para modelos de IA
-- [llms-full.txt](${site}/llms-full.txt): fichas técnicas completas dos ${EMPREENDIMENTOS.length} empreendimentos, matrículas em cartório, decretos municipais, tempos de deslocamento e perguntas frequentes.
+- [llms-full.txt](${site}/llms-full.txt): fichas técnicas completas dos empreendimentos, matrículas em cartório, decretos municipais, tempos de deslocamento e perguntas frequentes.
 `;
 
-const llmsFull = `# Thony Oliveira Imóveis — Dossiê Técnico Completo (${EMPREENDIMENTOS.length} Empreendimentos · Grande Goiânia)
+const llmsFull = `# Thony Oliveira Imóveis — Dossiê Técnico Completo (Condomínios Fechados e Loteamentos Abertos · Goiânia e Região Metropolitana)
 
 Atualizado em: ${UPDATED_ISO}
 Website: ${site}/

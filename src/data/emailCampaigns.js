@@ -24,13 +24,13 @@ export const EMAIL_SEQUENCE = [
     devId: 'portal-do-sol-noronha',
     kicker: 'NOVO NO PORTFÓLIO · SENADOR CANEDO · 15 MIN DO FLAMBOYANT',
     subject:
-      'Portfólio atualizado: 13 condomínios e loteamentos registrados na Grande Goiânia (novo Porto Seguro II em Senador Canedo)',
+      'Portfólio atualizado: condomínios fechados e loteamentos abertos em Goiânia e Região Metropolitana (novo Porto Seguro II em Senador Canedo)',
     preheader:
       'Compare opções em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020.',
     hookTitle:
       'Condomínios resort e bairro planejado em Senador Canedo, além de mais 10 oportunidades registradas na Grande Goiânia.',
     hookLead:
-      'Ampliamos a curadoria oficial da Thony Oliveira Imóveis para 13 empreendimentos registrados em cartório em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás.',
+      'Ampliamos a curadoria oficial da Thony Oliveira Imóveis para empreendimentos registrados em cartório em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás.',
     bullets: [
       '★ Senador Canedo & Eixo GO-020: Portal do Sol Noronha (a partir de R$ 809,30*), Residencial Porto Seguro II (Castel Urbanismo, 250 e 252 m² sem condomínio c/ Complexo Esportivo e câmeras 24h), La Vie D’Or (arq. Luis Capote + Tour 360°) e Gran Lago (+40 itens + Tour 360°, a partir de R$ 785,73*).',
       '★ Goiânia Capital: Villagio Siena (piscina coberta aquecida, a partir de R$ 823,68*), Villagio Vêneto (ao lado do Passeio das Águas, a partir de R$ 1.061,77*) e Parque Universitário (UFG, R$ 990/m²).',
@@ -138,7 +138,7 @@ export const EMAIL_SEQUENCE = [
       'Quer clube resort completo com +30 itens de lazer para os filhos? → Terraví Ipês (a partir de R$ 697,76*).',
       'Quer silêncio, lotes grandes (287–486 m²) e lago de pesca para apenas 109 famílias? → Condomínio Pinheiros (a partir de R$ 654,19*).',
     ],
-    ctaLabel: 'COMPARAR OS 4 EMPREENDIMENTOS NO SITE',
+    ctaLabel: 'COMPARAR OS EMPREENDIMENTOS NO SITE',
     secondaryImg: '/empreendimentos/terravi-ipes/03-vista-geral.webp',
     secondaryCaption: 'Compare metragem, localização e condições comerciais lado a lado.',
   },
@@ -212,7 +212,7 @@ export const EMAIL_SEQUENCE = [
     preheader: 'Entrada facilitada e planos mensais ou com balões anuais direto com a loteadora.',
     hookTitle: 'Você não precisa de aprovação de banco para comprar seu lote registrado em Goiás.',
     hookLead:
-      'Nos 4 empreendimentos selecionados pela Thony Oliveira Imóveis, o financiamento é feito diretamente com a incorporadora/urbanizadora — com análise rápida e planos que se ajustam à sua renda.',
+      'Nos empreendimentos selecionados pela Thony Oliveira Imóveis, o financiamento é feito diretamente com a incorporadora/urbanizadora — com análise rápida e planos que se ajustam à sua renda.',
     bullets: [
       'Entrada facilitada (com possibilidade de parcelamento da entrada conforme tabela vigente).',
       'Opções de planos em até 240 meses, planos com intermediárias anuais ou até 36x fixas (no Terraví Ipês).',
@@ -368,7 +368,7 @@ export const EMAIL_SEQUENCE = [
     devId: 'parque-universitario',
     kicker: 'EMAIL 18/20 · COMO ESCOLHER O MELHOR LOTE NO MAPA',
     subject: 'Esquina, frente para a mata ou perto do lazer? Como escolher o lote mais valorizado',
-    preheader: 'Dicas práticas de curadoria sobre os mapas de implantação dos 4 empreendimentos.',
+    preheader: 'Dicas práticas de curadoria sobre os mapas de implantação dos empreendimentos.',
     hookTitle: 'Dentro do mesmo loteamento, a escolha certa da quadra pode render muito mais na revenda.',
     hookLead:
       'Quando abrimos o espelho de vendas atualizado, aplicamos três critérios técnicos para filtrar os melhores lotes disponíveis em cada faixa de preço:',
@@ -387,7 +387,7 @@ export const EMAIL_SEQUENCE = [
     dayOffset: 90,
     devId: 'flora-nogueira',
     kicker: 'EMAIL 19/20 · DOSSIÊ COMPLETO · 4 BOOKS DIGITAIS',
-    subject: 'Resumo executivo: baixe os Books Digitais e tabelas dos 4 empreendimentos em Goiás',
+    subject: 'Resumo executivo: baixe os Books Digitais e tabelas dos empreendimentos em Goiás',
     preheader: 'Parque Universitário, Terraví Ipês, Condomínio Pinheiros e Residencial Flora Nogueira.',
     hookTitle: 'Tudo o que você precisa para comparar com a família em uma única mensagem.',
     hookLead:
@@ -411,7 +411,7 @@ export const EMAIL_SEQUENCE = [
     preheader: 'Atendimento individual para montar sua proposta dentro da tabela vigente.',
     hookTitle: 'As melhores unidades não ficam paradas no espelho por muito tempo.',
     hookLead:
-      'Ao longo das últimas semanas você conheceu em detalhes os nossos 4 empreendimentos em Goiânia e Goianira. Agora quero ouvir você: qual é a parcela mensal ou o valor de entrada que fica confortável no seu planejamento?',
+      'Ao longo das últimas semanas você conheceu em detalhes os nossos empreendimentos em Goiânia e Goianira. Agora quero ouvir você: qual é a parcela mensal ou o valor de entrada que fica confortável no seu planejamento?',
     bullets: [
       'Montamos uma seleção sob medida com os 3 melhores lotes disponíveis hoje para o seu orçamento.',
       'Negociação direta de fluxo de entrada e parcelamento junto à urbanizadora.',
@@ -683,7 +683,7 @@ export function renderEmailHtml({
                 PORTFÓLIO OFICIAL · GOIÂNIA &amp; REGIÃO METROPOLITANA
               </div>
               <div style="font-family:Georgia,serif;font-size:20px;font-weight:600;color:#17382e;margin-bottom:14px;">
-                Compare os ${EMPREENDIMENTOS.length} empreendimentos disponíveis agora
+                Compare os empreendimentos disponíveis agora
               </div>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border:1px solid #dfe2d7;">
                 ${otherDevsHtml}

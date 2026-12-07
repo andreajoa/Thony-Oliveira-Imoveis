@@ -43,7 +43,7 @@ const creci = (import.meta.env.VITE_CRECI || '').trim();
 
 const keywordGroups = [
   {
-    title: `${EMPREENDIMENTOS.length} Empreendimentos em Comercialização`,
+    title: `Empreendimentos em Comercialização`,
     links: EMPREENDIMENTOS.map((e) => [`${e.shortName} (${e.city})`, `/empreendimentos/${e.slug}/`]),
   },
   {
@@ -102,7 +102,7 @@ function Header() {
 
   const nav = [
     [`Cidades (${CIDADES_ATENDIDAS.length})`, '#busca'],
-    [`Empreendimentos (${EMPREENDIMENTOS.length})`, '#imoveis'],
+    [`Empreendimentos`, '#imoveis'],
     ['Comparativo', '#comparativo'],
     ['Terreno → casa', '#terreno-ganha-vida'],
     ['Visita imersiva', '#visita-imersiva'],
@@ -154,7 +154,7 @@ function Header() {
 
 const heroIndex = [
   ['01', `${CIDADES_ATENDIDAS.length} Cidades & Busca`, '#busca'],
-  ['02', `${EMPREENDIMENTOS.length} Empreendimentos`, '#imoveis'],
+  ['02', `Empreendimentos`, '#imoveis'],
   ['03', 'Comparativo', '#comparativo'],
   ['04', 'Terreno → casa', '#terreno-ganha-vida'],
   ['05', 'Entre na casa', '#visita-imersiva'],
@@ -213,7 +213,6 @@ function Hero({ onQuickSelectCity }) {
   const activeHref = showNoronhaPhoto
     ? '/empreendimentos/portal-do-sol-noronha-senador-canedo/'
     : '/empreendimentos/condominio-pinheiros-goianira/';
-  const totalPadded = String(EMPREENDIMENTOS.length).padStart(2, '0');
   const citiesPadded = String(CIDADES_ATENDIDAS.length).padStart(2, '0');
 
   return (
@@ -223,7 +222,7 @@ function Hero({ onQuickSelectCity }) {
         <div className="hero-serial">
           <span className="tiny-circle" /> PORTFÓLIO OFICIAL · GRANDE GOIÂNIA{' '}
           <span className="serial-num">
-            {totalPadded} PROJETOS · {citiesPadded} CIDADES
+            {citiesPadded} CIDADES
           </span>
         </div>
         <div className="hero-headline">
@@ -241,7 +240,7 @@ function Hero({ onQuickSelectCity }) {
               className={'eyebrow hero-fade-item ' + (heroSlide === 2 ? 'is-active' : '')}
               aria-hidden={heroSlide !== 2}
             >
-              {EMPREENDIMENTOS.length} CONDOMÍNIOS E LOTEAMENTOS REGISTRADOS NA GRANDE GOIÂNIA
+              CONDOMÍNIOS FECHADOS E LOTEAMENTOS ABERTOS EM GOIÂNIA E REGIÃO METROPOLITANA
             </span>
           </div>
 
@@ -304,7 +303,7 @@ function Hero({ onQuickSelectCity }) {
               <ArrowUpRight size={18} />
             </a>
             <a className="text-link" href="#imoveis">
-              Explorar os {EMPREENDIMENTOS.length} empreendimentos <ArrowRight size={17} />
+              Explorar os empreendimentos <ArrowRight size={17} />
             </a>
           </div>
           <nav className="hero-index" aria-label="Nesta página" data-reveal="" style={{ '--d': 5 }}>
@@ -352,7 +351,7 @@ function Hero({ onQuickSelectCity }) {
         </div>
         <a className="hero-image-caption" href={activeHref}>
           <span className="image-caption-number">
-            {showNoronhaPhoto ? '02' : '01'} <i /> {totalPadded}
+            {showNoronhaPhoto ? '02' : '01'} <i /> 02
           </span>
           <div>
             <span className="hero-loop">
@@ -389,7 +388,7 @@ function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
   const houseCount = EMPREENDIMENTOS.filter((e) => e.hasHouseOption).length;
 
   const modalityTabs = [
-    ['Todos', `Todos (${EMPREENDIMENTOS.length})`],
+    ['Todos', `Todos`],
     ['Condomínio Fechado', `Condomínio Fechado (${closedCount})`],
     ['Loteamento Aberto', `Loteamento Aberto (${openCount})`],
     ['Lotes Grandes', `Lotes Amplos (${largeCount})`],
@@ -435,7 +434,6 @@ function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
             onClick={() => onInstantCity('Todas')}
           >
             <b>Todas as Cidades</b>
-            <span className="city-pill-badge">{EMPREENDIMENTOS.length} no site</span>
           </button>
           {CIDADES_ATENDIDAS.map((c) => {
             const count = countsByCity[c.name] || 0;
@@ -448,7 +446,7 @@ function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
               >
                 <b>{c.shortLabel}</b>
                 <span className={'city-pill-badge ' + (count === 0 ? 'is-consult' : '')}>
-                  {count > 0 ? `${count} ${count === 1 ? 'opção' : 'opções'}` : 'Sob consulta'}
+                  {count > 0 ? 'Disponível' : 'Sob consulta'}
                 </span>
               </button>
             );
@@ -490,7 +488,7 @@ function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
                   const n = countsByCity[c.name] || 0;
                   return (
                     <option key={c.name} value={c.name}>
-                      {c.name} {n > 0 ? `(${n} no site)` : '(Atendimento consultivo)'}
+                      {c.name} {n > 0 ? '' : '(Atendimento consultivo)'}
                     </option>
                   );
                 })}
@@ -519,7 +517,7 @@ function Finder({ onApply, filters, setFilters, onInstantCity, countsByCity }) {
             <div className="select-wrap">
               <Building2 size={19} />
               <select value={filters.selected} onChange={(e) => change('selected', e.target.value)}>
-                <option value="Todos">Todos os {EMPREENDIMENTOS.length} empreendimentos</option>
+                <option value="Todos">Todos os empreendimentos</option>
                 {EMPREENDIMENTOS.map((e) => (
                   <option key={e.id} value={e.id}>
                     {e.shortName} — {e.city}
@@ -713,7 +711,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
           <span className="eyebrow">
             <span className="tiny-circle" /> PORTFÓLIO OFICIAL EM COMERCIALIZAÇÃO
           </span>
-          <Title>
+          <Title className="listings-title">
             {applied.city !== 'Todas' ? (
               <>
                 Opções para
@@ -722,9 +720,9 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
               </>
             ) : (
               <>
-                Treze endereços
+                Condomínios Fechados e Loteamentos Abertos
                 <br />
-                <em>com propósito.</em>
+                <em>em Goiânia e Região Metropolitana.</em>
               </>
             )}
           </Title>
@@ -735,9 +733,11 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
             deslocamento, condições comerciais e número de matrícula no Cartório de Imóveis.
           </p>
           <div className="listings-meta-row">
-            <span className="listings-count">
-              {result.length} DE {EMPREENDIMENTOS.length} EMPREENDIMENTOS EXIBIDOS
-            </span>
+            {hasActiveFilter && (
+              <span className="listings-count">
+                {result.length} {result.length === 1 ? 'RESULTADO NO FILTRO' : 'RESULTADOS NO FILTRO'}
+              </span>
+            )}
             {hasActiveFilter && (
               <button type="button" className="reset-filter-link" onClick={onReset}>
                 Limpar filtros ×
@@ -756,7 +756,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
             className={'listings-digest-chip ' + (applied.city === 'Todas' ? 'is-active' : '')}
             onClick={() => onQuickCity('Todas')}
           >
-            Todas <em>{EMPREENDIMENTOS.length}</em>
+            Todas
           </button>
           {CIDADES_ATENDIDAS.map((c) => {
             const n = countsByCity[c.name] || 0;
@@ -767,7 +767,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
                 className={'listings-digest-chip ' + (applied.city === c.name ? 'is-active' : '')}
                 onClick={() => onQuickCity(c.name)}
               >
-                {c.shortLabel} <em>{n > 0 ? n : 'Consulta'}</em>
+                {c.shortLabel}{n > 0 ? null : <em>Consulta</em>}
               </button>
             );
           })}
@@ -828,7 +828,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
                     LER GUIA DE {selectedCityObj.shortLabel.toUpperCase()} <ArrowUpRight size={15} />
                   </a>
                   <button type="button" className="btn-reset-ghost" onClick={onReset}>
-                    Ver todos os {EMPREENDIMENTOS.length} projetos publicados
+                    Ver todos os projetos publicados
                   </button>
                 </div>
               </div>
@@ -862,13 +862,13 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
             <SlidersHorizontal size={24} />
             <h3>Nenhum empreendimento nessa combinação exata</h3>
             <p>
-              Limpe os filtros para ver todos os {EMPREENDIMENTOS.length} empreendimentos publicados
+              Limpe os filtros para ver todos os empreendimentos publicados
               ou chame o Thony no WhatsApp para receber uma seleção sob medida nas{' '}
               {CIDADES_ATENDIDAS.length} cidades da Grande Goiânia.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
               <button className="button dark-button" onClick={onReset}>
-                MOSTRAR OS {EMPREENDIMENTOS.length} EMPREENDIMENTOS <ArrowRight size={17} />
+                MOSTRAR OS EMPREENDIMENTOS <ArrowRight size={17} />
               </button>
               <ContactButton
                 className="dev-btn-wa"
@@ -890,10 +890,7 @@ function Listings({ applied, onReset, onQuickCity, countsByCity }) {
                       {String(gIdx + 1).padStart(2, '0')} · VETOR REGIONAL
                     </span>
                     <h3>
-                      {g.city}{' '}
-                      <em>
-                        ({g.items.length} {g.items.length === 1 ? 'empreendimento' : 'empreendimentos'})
-                      </em>
+                      {g.city}
                     </h3>
                     {g.meta && <p>{g.meta.axis}</p>}
                   </div>
@@ -960,7 +957,7 @@ function CompareSection() {
             <span className="tiny-circle" /> DECISÃO RÁPIDA E TRANSPARENTE
           </span>
           <Title>
-            Compare os {EMPREENDIMENTOS.length} imóveis
+            Compare os imóveis
             <br />
             <em>lado a lado.</em>
           </Title>
@@ -968,7 +965,7 @@ function CompareSection() {
         <div className="section-heading-right" data-reveal="">
           <p>
             Veja em uma única tabela a cidade, a modalidade, o tamanho dos lotes, o registro em
-            cartório e a condição inicial de cada um dos {EMPREENDIMENTOS.length} empreendimentos.
+            cartório e a condição inicial de cada um dos empreendimentos.
           </p>
           <span className="listings-count">QUADRO COMPARATIVO OFICIAL</span>
         </div>
@@ -1027,7 +1024,7 @@ function CompareSection() {
         </span>
         <ContactButton
           className="button dark-button"
-          message={`Olá, Thony! Vi o quadro comparativo dos ${EMPREENDIMENTOS.length} empreendimentos no site e quero ajuda para escolher a melhor opção dentro do meu orçamento.`}
+          message={`Olá, Thony! Vi o quadro comparativo dos empreendimentos no site e quero ajuda para escolher a melhor opção dentro do meu orçamento.`}
         >
           COMPARAR COM THONY NO WHATSAPP <ArrowUpRight size={17} />
         </ContactButton>
@@ -1107,14 +1104,14 @@ function About() {
           seu trabalho e fluxo de pagamento que caiba com tranquilidade no planejamento da família.
         </p>
         <p>
-          Com a Thony Oliveira Imóveis, você compara {EMPREENDIMENTOS.length} empreendimentos reais
+          Com a Thony Oliveira Imóveis, você compara empreendimentos reais
           em Goiânia, Goianira, Senador Canedo, Santo Antônio de Goiás e Eixo GO-020 — além de
           atendimento consultivo em Aparecida de Goiânia, Trindade e Abadia de Goiás — recebe o Book
           Digital e a tabela vigente direto no WhatsApp e faz visita presencial acompanhada.
         </p>
         <ul className="about-pillars">
           <li>
-            <CheckCircle2 size={16} /> {EMPREENDIMENTOS.length} empreendimentos com decreto
+            <CheckCircle2 size={16} /> Empreendimentos com decreto
             municipal e matrícula CRI verificável
           </li>
           <li>
@@ -1152,7 +1149,7 @@ function KeywordDirectory() {
           <em>ou perfil de lote.</em>
         </Title>
         <p>
-          Acesse diretamente a ficha completa de cada um dos {EMPREENDIMENTOS.length}{' '}
+          Acesse diretamente a ficha completa de cada um dos
           empreendimentos ou consulte nossos guias locais de valorização na Grande Goiânia.
         </p>
       </div>
@@ -1181,19 +1178,19 @@ function FAQ() {
     ],
     [
       'Quais condomínios possuem terrenos grandes de 600 m² a mais de 1.000 m²?',
-      'No eixo verde da GO-462 em Santo Antônio de Goiás (a 12–18 min da UFG), temos três condomínios fechados especializados em lotes amplos: Aldeia Santo Antônio — Residencial dos Ipês (Tropical Urbanismo, lotes de 600 a 1.770 m²), Fazenda Terra Vermelha (Grupo Orla + legado Orlando Morais e Gloria Pires, lotes de 1.000 a 1.472 m²) e Gran Reserva Itália (Rizzo Urbanismo, lotes de 900 a 1.334 m²).',
+      'No eixo verde da GO-462 em Santo Antônio de Goiás (a 12–18 min da UFG), temos condomínios fechados especializados em lotes amplos: Aldeia Santo Antônio — Residencial dos Ipês (Tropical Urbanismo, lotes de 600 a 1.770 m²), Fazenda Terra Vermelha (Grupo Orla + legado Orlando Morais e Gloria Pires, lotes de 1.000 a 1.472 m²) e Gran Reserva Itália (Rizzo Urbanismo, lotes de 900 a 1.334 m²).',
     ],
     [
       'Quais opções existem dentro de Goiânia e em Senador Canedo / Eixo GO-020?',
       'Em Goiânia Capital temos o Villagio Vêneto (ao lado do Passeio das Águas), o Villagio Siena (GO-080, com piscina coberta aquecida) e o loteamento aberto Parque Universitário (colado à UFG). Já em Senador Canedo e no Eixo GO-020 contamos com o Portal do Sol Noronha Condomínio Resort (com opção Lote + Casa e Áreas Comerciais), o La Vie D’Or (arq. Luis Capote + Tour 360°), o Residencial Porto Seguro II (bairro planejado sem taxa de condomínio da Castel Urbanismo, com lotes de 250 e 252 m², Complexo Esportivo e câmeras 24h SSP) e o Gran Lago (+40 itens de lazer, Mall Comercial e Tour 360°).',
     ],
     [
-      `Os ${EMPREENDIMENTOS.length} empreendimentos anunciados têm documentação e matrícula registrada em cartório?`,
-      `Sim. Todas as ${EMPREENDIMENTOS.length} fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira e CRI de Santo Antônio de Goiás, entre outros).`,
+      `Os empreendimentos anunciados têm documentação e matrícula registrada em cartório?`,
+      `Sim. Todas as fichas exibem abertamente a incorporadora e o registro oficial no Cartório de Registro de Imóveis competente (2º CRI de Goiânia, CRI de Senador Canedo, CRI de Goianira e CRI de Santo Antônio de Goiás, entre outros).`,
     ],
     [
       'É possível visitar em 360° ou financiar direto com a urbanizadora sem banco?',
-      `Sim! Três condomínios contam com Tour Virtual 360° interativo direto no site (Gran Lago, La Vie D’Or e Terraví Ipês), e todos os ${EMPREENDIMENTOS.length} empreendimentos oferecem financiamento próprio direto com a urbanizadora/incorporadora em até 240 a 360 meses, sem burocracia bancária.`,
+      `Sim! Três condomínios contam com Tour Virtual 360° interativo direto no site (Gran Lago, La Vie D’Or e Terraví Ipês), e todos os empreendimentos oferecem financiamento próprio direto com a urbanizadora/incorporadora em até 240 a 360 meses, sem burocracia bancária.`,
     ],
   ];
 
@@ -1252,7 +1249,7 @@ function Footer() {
           <span>IMÓVEIS · GOIÂNIA &amp; REGIÃO METROPOLITANA</span>
         </a>
         <div>
-          <span>EMPREENDIMENTOS ({EMPREENDIMENTOS.length})</span>
+          <span>EMPREENDIMENTOS</span>
           {EMPREENDIMENTOS.map((e) => (
             <a key={e.slug} href={`/empreendimentos/${e.slug}/`}>
               {e.shortName} ({e.city})
@@ -1398,7 +1395,7 @@ export default function App() {
       <WhatsAppFloat
         current={current}
         href={waLink(
-          `Olá, Thony! Vim pelo site e quero conhecer os ${EMPREENDIMENTOS.length} condomínios e terrenos disponíveis em Goiânia e Região Metropolitana.`,
+          `Olá, Thony! Vim pelo site e quero conhecer os condomínios e terrenos disponíveis em Goiânia e Região Metropolitana.`,
           wa
         )}
         number={WHATSAPP_SHOWN}

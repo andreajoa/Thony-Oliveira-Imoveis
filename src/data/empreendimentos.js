@@ -41,7 +41,7 @@ export const CIDADES_ATENDIDAS = [
     guideSlug: 'imoveis-em-senador-canedo',
     coords: { lat: -16.7083, lng: -49.0917 },
     highlight:
-      'Três opções complementares registradas no CRI de Senador Canedo: condomínios resort de alto padrão na Av. Progresso e Região da GO-020 (Portal do Sol Noronha e La Vie D’Or) e bairro planejado sem taxa de condomínio na GO-403 / Boa Vista (Residencial Porto Seguro II, com Complexo Esportivo e monitoramento 24h pela SSP).',
+      'Opções complementares registradas no CRI de Senador Canedo: condomínios resort de alto padrão na Av. Progresso e Região da GO-020 (Portal do Sol Noronha e La Vie D’Or) e bairro planejado sem taxa de condomínio na GO-403 / Boa Vista (Residencial Porto Seguro II, com Complexo Esportivo e monitoramento 24h pela SSP).',
     nearbyIds: ['portal-do-sol-noronha', 'porto-seguro-ii', 'la-vie-dor', 'gran-lago'],
   },
   {

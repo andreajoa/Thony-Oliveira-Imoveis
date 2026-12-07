@@ -227,7 +227,7 @@ export default function LeadPopup({ forceOpen = false }) {
               <p className="lead-popup-sub">
                 Cadastre seu e-mail para receber <strong>agora mesmo</strong> a apresentação
                 completa do <strong>{featured.shortName}</strong> e comparativos dos nossos{' '}
-                <strong>{EMPREENDIMENTOS.length} empreendimentos</strong> em Goiânia, Goianira,
+                <strong>empreendimentos</strong> em Goiânia, Goianira,
                 Senador Canedo, Santo Antônio de Goiás, Aparecida de Goiânia, Trindade, Abadia de
                 Goiás e Eixo GO-020.
               </p>
@@ -243,7 +243,7 @@ export default function LeadPopup({ forceOpen = false }) {
                         do <strong>{selectedDev.name}</strong>
                       </>
                     ) : (
-                      <>dos nossos {EMPREENDIMENTOS.length} empreendimentos</>
+                      <>dos nossos empreendimentos</>
                     )}{' '}
                     e o comparativo oficial da Grande Goiânia.
                   </p>
@@ -308,7 +308,7 @@ export default function LeadPopup({ forceOpen = false }) {
                         </option>
                       ))}
                       <option value="todos">
-                        Quero receber todos os {EMPREENDIMENTOS.length} empreendimentos
+                        Quero receber todos os empreendimentos
                       </option>
                     </select>
                   </label>

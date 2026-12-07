@@ -82,6 +82,7 @@ h2 em{letter-spacing:-.045em}
 .finder-section,.listings-section,.compare-section{padding:104px clamp(25px,7vw,120px)}
 .finder-section{background:#faf9f5}
 .finder-heading,.section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.section-heading h2.listings-title{font-size:clamp(36px,3.7vw,58px);max-width:820px}
 .finder-heading h2,.section-heading h2,.keyword-intro h2,.about-copy h2,.faq-section h2{margin-top:20px}
 .finder-intro{max-width:350px}
 .finder-intro p,.section-heading-right p{font-size:14px;line-height:1.85;color:#68746b}
@@ -292,6 +293,7 @@ h2 em{letter-spacing:-.045em}
   .finder-section,.listings-section,.compare-section{padding:70px 20px}
   .finder-heading,.section-heading{display:block}
   .finder-heading h2,.section-heading h2{font-size:clamp(40px,10.5vw,60px)}
+  .section-heading h2.listings-title{font-size:clamp(30px,8.2vw,44px)}
   .finder-intro,.section-heading-right{margin-top:20px}
   .finder-intro span{margin-top:14px}
   .search-panel{margin-top:26px}
