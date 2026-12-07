@@ -154,4 +154,11 @@ footer span,footer a{font-size:11px;letter-spacing:.1em;color:#cfd9cd}
   .wa-float{padding:8px}
   .lb-prev{left:10px}
   .lb-next{right:10px}
+  .site-header>*{min-width:0}
+  .nav-contact{padding:11px 13px;letter-spacing:.06em}
 }
+@media(max-width:480px){.nc-num{display:none}}
+body{overflow-x:clip}
+img,video{max-width:100%}
+@media(max-width:420px){.site-header .brand small{display:none}}
+code{overflow-wrap:anywhere}

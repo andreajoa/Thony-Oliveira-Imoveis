@@ -362,7 +362,7 @@ ${SPLASH_BODY}
     <a href="#implantacao">Implantação</a>
     <a href="#lazer">Lazer e Localização</a>
     <a href="#juridico">Documentação</a>
-    <a href="${waMain}" class="nav-contact" target="_blank" rel="noopener noreferrer">WHATSAPP ${WHATSAPP_SHOWN} ↗</a>
+    <a href="${waMain}" class="nav-contact" target="_blank" rel="noopener noreferrer">WHATSAPP<span class="nc-num"> ${WHATSAPP_SHOWN}</span> ↗</a>
   </nav>
 </header>
 
@@ -560,7 +560,7 @@ ${SPLASH_BODY}
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar">×</button>
   <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
   <div class="lightbox-inner">
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" alt="">
     <div class="lightbox-cap"><b id="lbTitle"></b><small id="lbDesc"></small></div>
   </div>
   <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próxima">›</button>
@@ -1526,6 +1526,24 @@ if (site.startsWith('https://') && site !== 'https://example.com' && active) {
     path.join(output, 'robots.txt'),
     `User-agent: *\nAllow: /\n# Modo demonstrativo: páginas com meta noindex.\n`
   );
+}
+
+// Cache na NexaCloud (nexacloud.json): JS/CSS do Vite têm hash no nome (cache de 1 ano);
+// fotos e quadros do scroll-film ficam 1 dia no navegador e são revalidados em segundo plano.
+// Páginas HTML continuam com o cache curto padrão, para que mudanças apareçam na hora.
+{
+  const PHOTO_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
+  const photoDirs = fs
+    .readdirSync(path.join(output, 'empreendimentos'), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !fs.existsSync(path.join(output, 'empreendimentos', d.name, 'index.html')))
+    .map((d) => `/empreendimentos/${d.name}/*`);
+  const rules = [
+    { source: '/assets/*', headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    { source: '/experience/*', headers: { 'cache-control': PHOTO_CACHE } },
+    { source: '/email/*', headers: { 'cache-control': PHOTO_CACHE } },
+    ...photoDirs.map((source) => ({ source, headers: { 'cache-control': PHOTO_CACHE } })),
+  ].slice(0, 20); // limite de 20 regras da NexaCloud
+  fs.writeFileSync(path.join(output, 'nexacloud.json'), JSON.stringify({ headers: rules }, null, 2));
 }
 
 console.log(
