@@ -110,10 +110,48 @@ for (const t of TELAS) {
   }
   await ctx.close();
 }
+
+// 3) Botões de WhatsApp: cada clique ganha o código "Ref. TO-XXXXX" na mensagem e o clique é
+//    enviado ao painel. O envio ao Worker é interceptado (não grava clique de teste no /dashboard)
+//    e o wa.me não é aberto.
+for (const alvo of [
+  { nome: 'home', url: '/', slug: null },
+  { nome: 'pagina-empreendimento', url: '/empreendimentos/condominio-pinheiros-goianira/', slug: 'condominio-pinheiros-goianira' },
+]) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true, userAgent: devices['iPhone 13'].userAgent });
+  const enviados = [];
+  await ctx.route('https://thony-whatsapp.andrealmeidashop.workers.dev/**', async (route) => {
+    try { enviados.push(JSON.parse(route.request().postData() || '{}')); } catch {}
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  });
+  await ctx.route(/https:\/\/(wa\.me|api\.whatsapp\.com)\//, (route) => route.abort());
+  const page = await ctx.newPage();
+  const erro = (m) => falhas.push(`whatsapp ${alvo.nome}: ${m}`);
+  try {
+    await page.goto(SITE + alvo.url, { waitUntil: 'load', timeout: 45000 });
+    await page.waitForSelector('#thony-splash', { state: 'detached', timeout: 8000 }).catch(() => {});
+    if (await page.locator('.lead-popup-close').count()) await page.locator('.lead-popup-close').click().catch(() => {});
+    const link = page.locator('a[href*="wa.me/"]:visible').first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click({ timeout: 8000 });
+    await page.waitForTimeout(1500);
+    const href = await link.getAttribute('href');
+    const texto = new URL(href).searchParams.get('text') || '';
+    const m = /Ref\. (TO-[A-HJ-NP-Z2-9]{5})$/.exec(texto);
+    if (!m) erro(`mensagem sem código Ref no fim: "${texto.slice(-60)}"`);
+    else if (!enviados.length) erro('clique não foi enviado ao painel');
+    else if (enviados[0].ref !== m[1]) erro(`código enviado (${enviados[0].ref}) diferente do da mensagem (${m[1]})`);
+    else if (alvo.slug && enviados[0].slug !== alvo.slug) erro(`empreendimento enviado "${enviados[0].slug}" ≠ "${alvo.slug}"`);
+    else ok.push(`WhatsApp (${alvo.nome}): mensagem termina com "Ref. ${m[1]}" e o clique foi registrado (empreendimento: ${enviados[0].slug || 'geral'}) ✓`);
+  } catch (e) {
+    erro(`falha no teste: ${e.message.split('\n')[0]}`);
+  }
+  await ctx.close();
+}
 await browser.close();
 
 const rel = [
-  '# Popup e topo da página',
+  '# Popup, topo da página e botões de WhatsApp',
   '',
   ...ok.map((l) => `- ✅ ${l}`),
   ...falhas.map((l) => `- ❌ ${l}`),
