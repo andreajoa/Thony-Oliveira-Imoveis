@@ -54,6 +54,7 @@ main{padding:22px 0 60px}
 .tag.no{background:#f1eee8;color:var(--muted)}
 .who{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 .who a{color:#fff;background:#25d366;text-decoration:none;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}td a{color:var(--ok);font-weight:700;text-decoration:none}td small{display:block;color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 @media (max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -77,23 +78,12 @@ main{padding:22px 0 60px}
   </form>
   <section id="app" hidden>
     <div id="banner"></div>
-    <div class="kpis">
-      <div class="kpi"><span>Cliques no WhatsApp</span><b id="k1">–</b></div>
-      <div class="kpi"><span>Pessoas diferentes</span><b id="k2">–</b></div>
-      <div class="kpi"><span>Enviaram a mensagem</span><b id="k3">–</b></div>
-      <div class="kpi"><span>Taxa clique → conversa</span><b id="k4">–</b></div>
-    </div>
-    <div class="grid2">
-      <div class="panel"><h2>Por empreendimento</h2><div id="bySlug"></div></div>
-      <div class="panel">
-        <h2>Cliques, do mais novo ao mais antigo</h2>
-        <div class="filter" id="filter">
-          <button type="button" class="chip on" data-f="all">Todos</button>
-          <button type="button" class="chip" data-f="chat">Só quem enviou mensagem</button>
-          <button type="button" class="chip" data-f="nochat">Clicou e não enviou</button>
-        </div>
-        <div id="list"></div>
-      </div>
+    <div class="panel">
+      <h2 id="resumo">Cliques no WhatsApp</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Horário do clique</th><th>Imóvel</th><th>Número que chamou</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table></div>
     </div>
   </section>
 </div></main>
@@ -121,28 +111,17 @@ main{padding:22px 0 60px}
   function render(){
     $('login').hidden=true;$('app').hidden=false;$('tools').hidden=false;
     var t=data.totals;
-    $('k1').textContent=t.clicks;$('k2').textContent=t.visitors;$('k3').textContent=t.chats;
-    $('k4').textContent=t.clicks?Math.round(t.chats*100/t.clicks)+'%':'–';
-    $('banner').innerHTML=data.inboundConnected
-      ?'<div class="banner ok">WhatsApp conectado. Última mensagem recebida com código: '+esc(when(data.lastInboundAt))+'.</div>'
-      :'<div class="banner warn">Os cliques já estão sendo registrados. O <b>número e o nome</b> de quem chamou aparecem aqui assim que o WhatsApp do Thony for conectado ao painel.</div>';
-    $('bySlug').innerHTML=data.bySlug.length?data.bySlug.map(function(s){return '<div class="bar"><span>'+esc(nice(s.slug))+'</span><em>'+s.clicks+' clique'+(s.clicks>1?'s':'')+' · '+s.chats+' conversa'+(s.chats===1?'':'s')+'</em></div>';}).join(''):'<div class="empty">Nenhum clique no período.</div>';
-    var rows=data.rows.filter(function(r){return filter==='all'||(filter==='chat'?!!r.phone:!r.phone);});
-    $('list').innerHTML=rows.length?rows.map(function(r){
-      var place=[r.city,r.region].filter(Boolean).join(' · ')+(r.country&&r.country!=='BR'?' ('+r.country+')':'');
-      var who=r.phone
-        ?'<div class="who"><b>'+esc(r.name||'Sem nome no WhatsApp')+'</b><span>'+esc(phoneFmt(r.phone))+'</span><a href="https://wa.me/'+esc(String(r.phone).replace(/\D/g,''))+'" target="_blank" rel="noopener">Abrir conversa</a><span class="meta">enviou '+esc(when(r.chat_at))+'</span></div>'
-        :'';
-      return '<div class="row"><div><div class="t">'+esc(nice(r.slug))+'</div><div class="meta">'+esc(when(r.at))+' · origem: '+esc(r.source||'Direto')+(place?' · '+esc(place):'')+' · '+esc(r.device||'')+' · botão “'+esc(r.label||'WhatsApp')+'” · '+esc(r.ref)+'</div></div>'
-        +'<span class="tag '+(r.phone?'ok">Chamou':'no">Só clicou')+'</span>'
-        +(r.msg?'<div class="msg">'+esc(r.msg)+'</div>':'')+who+'</div>';
-    }).join(''):'<div class="empty">Nada por aqui neste filtro.</div>';
+    $('resumo').textContent=t.clicks+' clique'+(t.clicks===1?'':'s')+' no WhatsApp · '+t.chats+' com número';
+    $('banner').innerHTML=data.inboundConnected?'':'<div class="banner warn">O número de quem chamou aparece aqui quando o WhatsApp do Thony estiver conectado ao painel.</div>';
+    $('list').innerHTML=data.rows.length?data.rows.map(function(r){
+      var num=r.phone?'<a href="https://wa.me/'+esc(String(r.phone).replace(/\D/g,''))+'" target="_blank" rel="noopener">'+esc(phoneFmt(r.phone))+'</a>'+(r.name?'<small>'+esc(r.name)+'</small>':''):'<small>—</small>';
+      return '<tr><td>'+esc(when(r.at))+'</td><td>'+esc(r.slug?nice(r.slug):(r.msg||'Botão do site').slice(0,90))+'</td><td>'+num+'</td></tr>';
+    }).join(''):'<tr><td colspan="3" class="empty">Nenhum clique no período.</td></tr>';
   }
   $('login').addEventListener('submit',function(e){e.preventDefault();pw=$('pw').value.trim();try{localStorage.setItem(KEY,pw);}catch(x){}load();});
   $('days').addEventListener('change',load);
   $('reload').addEventListener('click',load);
   $('logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}pw='';data=null;showLogin();});
-  $('filter').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;filter=b.getAttribute('data-f');[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});if(data)render();});
   load();
   setInterval(function(){if(pw&&data&&!document.hidden)load();},60000);
 })();
