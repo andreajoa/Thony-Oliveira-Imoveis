@@ -44,9 +44,7 @@
     var el = a.closest('[data-slug]');
     if (el) return el.getAttribute('data-slug');
     var m = /\/empreendimentos\/([^/]+)/.exec(location.pathname);
-    if (m) return m[1];
-    var card = a.closest('[id]');
-    return card && /^[a-z0-9-]{6,}$/.test(card.id) ? card.id : '';
+    return m ? m[1] : '';
   }
 
   function track(ev) {
