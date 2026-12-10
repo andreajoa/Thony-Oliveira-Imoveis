@@ -612,6 +612,7 @@ ${SPLASH_BODY}
   }
 })();
 </script>
+<script src="/wa-track.js" defer></script>
 </body>
 </html>`;
 }
@@ -1181,6 +1182,7 @@ function renderExplorePage(r, index) {
 </main>
 <footer><strong>THONY OLIVEIRA.</strong><span>GOIÂNIA &amp; REGIÃO METROPOLITANA · WHATSAPP ${WHATSAPP_SHOWN}${CRECI ? ` · CRECI ${escapeHtml(CRECI)}` : ''}</span><span style="display:flex;gap:12px;flex-wrap:wrap;"><a href="/?popup=1#receber-imoveis">RECEBER IMÓVEIS NO E-MAIL</a><a href="/privacidade/">PRIVACIDADE</a><a href="/termos/">TERMOS</a><a href="/cookies/">COOKIES</a><a href="/descadastrar/">DESCADASTRAR</a></span><a href="/">VOLTAR PARA INÍCIO ↑</a></footer>
 <a class="wa-float" href="${waHref}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com Thony no WhatsApp ${WHATSAPP_SHOWN}">${WA_ICON}<span>WhatsApp</span></a>
+<script src="/wa-track.js" defer></script>
 </body></html>`;
 }
 
@@ -1353,6 +1355,7 @@ function renderLegalPage(lp) {
 <section class="details" style="padding-top:64px;"><article><p class="eyebrow">TRANSPARÊNCIA &amp; CONFORMIDADE LEGAL</p><p class="breadcrumbs"><a href="/">Início</a> / ${escapeHtml(lp.title)}</p><h1 style="font-size:clamp(34px,4.5vw,56px);margin:14px 0 22px;">${escapeHtml(lp.title)}<em>.</em></h1>${lp.contentHtml}</article><aside><div class="box"><p class="eyebrow">PÁGINAS LEGAIS E PRIVACIDADE</p><h3>Transparência em cada etapa.</h3><p>Consulte todos os nossos documentos de conformidade e gestão de comunicação por e-mail:</p><a href="/privacidade/">POLÍTICA DE PRIVACIDADE (LGPD) ↗</a><a href="/termos/">TERMOS DE USO E CONDIÇÕES ↗</a><a href="/cookies/">POLÍTICA DE COOKIES ↗</a><a href="/descadastrar/">CANCELAR INSCRIÇÃO DE E-MAIL ↗</a><a href="/?popup=1#receber-imoveis">CADASTRAR E-MAIL NO POP-UP ↗</a></div></aside></section>
 </main>
 <footer><strong>THONY OLIVEIRA.</strong><span>GOIÂNIA &amp; REGIÃO METROPOLITANA · WHATSAPP ${WHATSAPP_SHOWN}</span><span style="display:flex;gap:12px;flex-wrap:wrap;"><a href="/privacidade/">PRIVACIDADE</a><a href="/termos/">TERMOS</a><a href="/cookies/">COOKIES</a><a href="/descadastrar/">DESCADASTRAR</a></span><a href="/">VOLTAR PARA INÍCIO ↑</a></footer>
+<script src="/wa-track.js" defer></script>
 </body></html>`;
 }
 
@@ -1500,6 +1503,7 @@ if (site.startsWith('https://') && site !== 'https://example.com' && active) {
     [
       'User-agent: *',
       'Allow: /',
+      'Disallow: /dashboard/',
       '',
       '# AI Search & Generative Engine Optimization (GEO)',
       'User-agent: GPTBot',
