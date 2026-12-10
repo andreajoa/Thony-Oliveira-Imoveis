@@ -1,0 +1,9 @@
+name = "thony-whatsapp"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thony-whatsapp"
+database_id = "30d9fedd-c97c-4d10-87e7-d26ef2d9c325"
